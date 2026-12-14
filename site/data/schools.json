@@ -509,7 +509,9 @@
         {"name": "Профил „Софтуерни и хардуерни науки“ (информатика и информационни технологии), интензивен английски", "code": "02574", "officialName": "Софтуерни и хардуерни науки - ИИЧЕ_АЕ- профил.предм. - ИНФ_ИТ", "minScore": 294.75, "maxScore": 375, "weights": {"bel": 3, "math": 1}, "certificateSubjects": ["Компютърно моделиране и информационни технологии", "Чужд език"], "source": "http://sou-ddeb.com/pages/priem-v-viii-klas.php"},
         {"name": "Профил „Предприемачески“ (предприемачество и информационни технологии), интензивен английски", "code": "02568", "officialName": "Предприемачески - ИИЧЕ_АЕ-профил.предм.- предприемачество_ИТ", "minScore": 291, "maxScore": 401, "weights": {"bel": 3, "math": 1}, "certificateSubjects": ["География и икономика", "Компютърно моделиране и информационни технологии"], "source": "http://sou-ddeb.com/pages/priem-v-viii-klas.php"}
       ],
-      "website": "http://sou-ddeb.com/"
+      "website": "http://sou-ddeb.com/",
+      "image": "debelyanov",
+      "imageCredit": {"author": "сайт на училището", "url": "http://sou-ddeb.com/"}
     },
     {
       "id": "elin-pelin",
