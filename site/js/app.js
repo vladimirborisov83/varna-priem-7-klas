@@ -13,6 +13,12 @@ const STORE_KEY = "varna-calc-v2";
 
 const $ = id => document.getElementById(id);
 
+/* Анонимно събитие в GoatCounter (скриптът е в index.html). Изпраща само име на действие –
+   никога въведените оценки или балове. Ако скриптът е блокиран или не е зареден, нищо не става. */
+function track(path, title = path) {
+    try { window.goatcounter?.count?.({ path, title, event: true }); } catch { /* статистиката не е важна за работата */ }
+}
+
 /** Създава елемент; текстът винаги е textContent (никога innerHTML). */
 function el(tag, className, text) {
     const e = document.createElement(tag);
@@ -255,7 +261,7 @@ function openSchool(id, { updateHash = true } = {}) {
         actions
     );
 
-    if (!dialog.open) dialog.showModal();
+    if (!dialog.open) { dialog.showModal(); track("school/" + school.id, school.name); }
     dialog.scrollTop = 0;
     if (updateHash) history.replaceState(null, "", "#school-" + encodeURIComponent(school.id));
 }
@@ -414,6 +420,7 @@ function calculate() {
         out.push(el("p", "verdict verdict-within", "За това училище няма въведени минимални балове за сравнение."));
     }
     result.replaceChildren(...out);
+    track("calc/" + (cls ? `${school.id}/${cls.code ?? cls.name}` : school.id), `Калкулатор: ${school.name}`);
 }
 
 function verdict(level, label, text) {
@@ -606,6 +613,7 @@ function showChances({ quiet = false } = {}) {
     chancesState.shown = true;
     renderChances(assessAll(data.schools, input));
     saveChances();
+    if (!quiet) track("chances/show", "Къде мога да вляза?");
 }
 
 function renderChances(rows) {
@@ -666,7 +674,7 @@ function renderChances(rows) {
 
 function toggleWish(key, on, rows) {
     const w = chancesState.wishes.filter(k => k !== key);
-    if (on) w.push(key);
+    if (on) { w.push(key); track("wish/" + key, "Желание: " + key); }
     chancesState.wishes = w;
     saveChances();
     const focusedTick = document.activeElement?.matches?.(".chance input[type=checkbox]");

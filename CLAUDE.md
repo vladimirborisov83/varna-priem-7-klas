@@ -34,6 +34,7 @@ GitHub repo `vladimirborisov83/varna-priem-7-klas` (public), live at https://vla
 - Score text shown to users is generated from `minScores` (`scoreSummary`), never stored as prose – don't reintroduce duplicated text.
 - Calculator: total = НВО БЕЛ × w + НВО мат × w + points for two certificate grades (6→50, 5→39, 4→26, 3→15); weights limited to 2+2, 3+1, 1+3 (max 500). Schools with `aptitudeExam` get a notice instead of a number. Weights and certificate-subject labels are set automatically by `formulaDefaults` (schools.js): from the selected class, else the school's common formula, else (mixed) the most common one with a hint listing the variants.
 - Details window is a native `<dialog>`; deep link `#school-<id>`, parsed with `parseSchoolHash` (tolerates malformed URI).
+- Analytics: GoatCounter (`vborisov.goatcounter.com`, no cookies, script in `index.html`; it ignores localhost). `track(path, title)` in app.js sends anonymous events only: `school/<id>`, `calc/<school>[/<class>]`, `chances/show`, `wish/<key>`. Never send grades, НВО or scores; the footer promises that input stays in the browser.
 - All DOM text goes through `textContent` (the `el()` helper) – no `innerHTML`.
 
 ## Conventions
