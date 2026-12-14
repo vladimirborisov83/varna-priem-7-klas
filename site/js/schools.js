@@ -23,6 +23,7 @@ export function prepareData(data) {
 
         return {
             aliases: [],
+            image: null,
             website: "",
             admission: "Провери актуалните паралелки, места и формулата за балообразуване в официалния план-прием.",
             minScores: null,

@@ -32,7 +32,15 @@ let schoolsById;   // Map id → училище
 
 /* ---------- Снимки ---------- */
 
+function imagePlaceholder(school) {
+    const ph = el("div", "image-placeholder", school.name);
+    ph.setAttribute("role", "img");
+    ph.setAttribute("aria-label", "Няма снимка на " + school.name);
+    return ph;
+}
+
 function schoolImage(school, sizes) {
+    if (!school.image) return imagePlaceholder(school);
     const img = el("img", "school-image");
     img.src = `images/${school.image}-600.jpg`;
     img.srcset = `images/${school.image}-600.jpg 600w, images/${school.image}-1200.jpg 1200w`;
@@ -42,12 +50,7 @@ function schoolImage(school, sizes) {
     img.decoding = "async";
     img.width = 600;
     img.height = 338;
-    img.addEventListener("error", () => {
-        const ph = el("div", "image-placeholder", school.name);
-        ph.setAttribute("role", "img");
-        ph.setAttribute("aria-label", "Няма снимка на " + school.name);
-        img.replaceWith(ph);
-    }, { once: true });
+    img.addEventListener("error", () => img.replaceWith(imagePlaceholder(school)), { once: true });
     return img;
 }
 

@@ -10,7 +10,7 @@ const data = prepareData(raw);
 const ids = list => list.map(s => s.id);
 
 test("реалните данни минават проверката", () => {
-    assert.equal(data.schools.length, 20);
+    assert.equal(data.schools.length, 27);
     for (const s of data.schools) {
         if (s.minScores) assert.ok(s.minScores.min <= s.minScores.max, s.id);
         if (s.aptitudeExam) assert.equal(s.minScores, null, `${s.id}: с изпит, но с минимален бал`);
@@ -19,7 +19,7 @@ test("реалните данни минават проверката", () => {
 });
 
 test("всяка снимка съществува в двата размера, с малки букви", () => {
-    for (const s of data.schools) {
+    for (const s of data.schools.filter(s => s.image)) {
         assert.equal(s.image, s.image.toLowerCase(), s.id);
         for (const size of [600, 1200]) {
             assert.ok(existsSync(`${root}images/${s.image}-${size}.jpg`), `${s.image}-${size}.jpg`);
@@ -47,7 +47,7 @@ test("търсене с няколко думи в произволен ред, 
     assert.deepEqual(ids(filterSchools(data.schools, { query: "пушкин езиково" })), ["pushkin"]);
     assert.deepEqual(ids(filterSchools(data.schools, { query: "„Яворов“" })), ["yavorov"]);
     assert.equal(filterSchools(data.schools, { query: "несъществуващо" }).length, 0);
-    assert.equal(filterSchools(data.schools, { query: "   " }).length, 20);
+    assert.equal(filterSchools(data.schools, { query: "   " }).length, data.schools.length);
 });
 
 test("подредба по минимален бал; училищата без данни са накрая", () => {
