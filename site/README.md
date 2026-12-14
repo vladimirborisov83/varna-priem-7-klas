@@ -70,4 +70,8 @@ pwsh site/tools/optimize-images.ps1 -Source archive -Destination site/images -Qu
 
 ## Публикуване
 
-Качи съдържанието на тази папка (без `tests/`, `tools/` и `package.json`, ако искаш) в GitHub Pages, Netlify или Cloudflare Pages. След като има адрес, добави в `index.html` таговете `og:url` и `og:image` с пълни адреси за хубав преглед при споделяне.
+Сайтът е на https://vladimirborisov83.github.io/varna-priem-7-klas/ (GitHub Pages).
+
+Всеки `git push` в `main` пуска `.github/workflows/pages.yml`: първо тестовете, и само ако минат – публикува `index.html`, `css/`, `js/`, `data/`, `images/` и `img/`. След около минута промяната е на сайта. Ход на публикуването: раздел **Actions** в хранилището.
+
+Ако адресът се смени (друго име на хранилището или собствен домейн), обнови `og:url`, `og:image` и `canonical` в `index.html`.

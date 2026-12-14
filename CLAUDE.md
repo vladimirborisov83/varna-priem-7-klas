@@ -8,6 +8,10 @@ A static Bulgarian-language site, "Кандидатстване след 7. кл
 
 `ANALIZ.md` is the review (in Bulgarian) that drove the current version: bug list, the legal formula (Наредба № 10, чл. 57–59), and improvement proposals.
 
+## Hosting
+
+GitHub repo `vladimirborisov83/varna-priem-7-klas` (public), live at https://vladimirborisov83.github.io/varna-priem-7-klas/. Every push to `main` runs `.github/workflows/pages.yml`: tests, then deploys only the public parts of `site/` (not `tests/`, `tools/`, `package.json`). A push therefore publishes – treat it as outward-facing. `gh` lives at `C:\Program Files\GitHub CLI\gh.exe` (not on the bash PATH).
+
 ## Layout
 
 - `site/` – **the current version**. Work here unless told otherwise. See `site/README.md` for the data-update workflow.
