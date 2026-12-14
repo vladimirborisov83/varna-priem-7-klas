@@ -35,10 +35,18 @@ export function prepareData(data) {
             minScores = { min: Math.min(...mins), max: Math.max(...mins) };
         }
         if (minScores && !(minScores.min <= minScores.max)) throw new Error(`${s.id}: min > max`);
+        // Чужда снимка (напр. от Wikimedia Commons) изисква автор, лиценз и връзка към източника.
+        if (s.imageCredit) {
+            const { author, license, licenseUrl, url } = s.imageCredit;
+            if (!s.image || !author || !license || !/^https:\/\//.test(licenseUrl ?? "") || !/^https:\/\//.test(url ?? "")) {
+                throw new Error(`${s.id}: imageCredit изисква image, author, license, licenseUrl и url`);
+            }
+        }
 
         return {
             aliases: [],
             image: null,
+            imageCredit: null,
             website: "",
             admission: "Провери актуалните паралелки, места и формулата за балообразуване в официалния план-прием.",
             aptitudeExam: false,
@@ -119,6 +127,37 @@ export function scoreSummary(school, meta) {
 
 export function scoreBadge(school) {
     return school.minScores ? `${formatRange(school.minScores)} т.` : null;
+}
+
+/**
+ * Коефициенти и предмети от свидетелството, които калкулаторът задава сам.
+ * С избрана паралелка – нейните. Без паралелка – общите за училището; ако са различни
+ * по паралелки, най-честите, а `variants` изрежда всички (за подсказката).
+ * Връща null, ако няма от какво да се вземат.
+ */
+export function formulaDefaults(school, cls = null) {
+    if (cls) {
+        if (cls.aptitudeExam) return { scope: "aptitude", weightsId: null, subjects: [], variants: [] };
+        if (!cls.weights) return null;
+        const id = findPreset(cls.weights.bel, cls.weights.math).id;
+        return { scope: "class", weightsId: id, subjects: cls.certificateSubjects, variants: [{ id, count: 1 }] };
+    }
+    const withWeights = (school?.classes ?? []).filter(c => c.weights);
+    if (withWeights.length === 0) return null;
+    const counts = new Map();
+    for (const c of withWeights) {
+        const id = findPreset(c.weights.bel, c.weights.math).id;
+        counts.set(id, (counts.get(id) ?? 0) + 1);
+    }
+    // Стабилно сортиране: при равен брой печели срещнатото първо.
+    const variants = [...counts].map(([id, count]) => ({ id, count })).sort((a, b) => b.count - a.count);
+    const subjectSets = new Set(withWeights.map(c => c.certificateSubjects.join("|")));
+    return {
+        scope: variants.length === 1 ? "school" : "mixed",
+        weightsId: variants[0].id,
+        subjects: subjectSets.size === 1 ? withWeights[0].certificateSubjects : [],
+        variants
+    };
 }
 
 /* „#school-mg“ → „mg“. Невалиден URI (напр. „#school-%E0“) не хвърля грешка. */

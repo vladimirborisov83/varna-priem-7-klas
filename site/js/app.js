@@ -1,9 +1,9 @@
 import {
     MAX_SCORE, GRADES, WEIGHT_PRESETS, EDGE_MARGIN,
-    computeScore, assessAgainstMinimum, assessAgainstRange, findPreset, formatPoints, formatRange
+    computeScore, assessAgainstMinimum, assessAgainstRange, formatPoints, formatRange
 } from "./calc.js";
 import {
-    prepareData, filterSchools, sortSchools, SORT_MODES, scoreSummary, scoreBadge, parseSchoolHash
+    prepareData, filterSchools, sortSchools, SORT_MODES, scoreSummary, scoreBadge, parseSchoolHash, formulaDefaults
 } from "./schools.js";
 
 const DATA_URL = "data/schools.json";
@@ -198,8 +198,17 @@ function openSchool(id, { updateHash = true } = {}) {
     actions.append(calcBtn);
     if (school.website) actions.append(externalLink(school.website, "Официален сайт", "button button-secondary"));
 
+    const credit = [];
+    if (school.imageCredit) {
+        const { author, license, licenseUrl, url } = school.imageCredit;
+        const p = el("p", "image-credit", `Снимка: ${author}, `);
+        p.append(externalLink(licenseUrl, license), document.createTextNode(", "), externalLink(url, "източник"));
+        credit.push(p);
+    }
+
     dialogBody.replaceChildren(
         schoolImage(school, "(max-width: 780px) 100vw, 760px"),
+        ...credit,
         el("p", "muted", school.typeName),
         detail("За училището", school.description),
         highlights,
@@ -234,8 +243,10 @@ const f = {
     school: $("calc-school"), cls: $("calc-class"), classField: $("calc-class-field"),
     weights: $("calc-weights"), bel: $("calc-bel"), math: $("calc-math"),
     grade1: $("calc-grade1"), grade2: $("calc-grade2"),
-    grade1Label: $("calc-grade1-label"), grade2Label: $("calc-grade2-label")
+    grade1Label: $("calc-grade1-label"), grade2Label: $("calc-grade2-label"),
+    weightsHint: $("calc-weights-hint")
 };
+const DEFAULT_WEIGHTS_HINT = f.weightsHint.textContent;
 const result = $("calc-result");
 
 const option = (value, text) => { const o = el("option", null, text); o.value = value; return o; };
@@ -262,13 +273,24 @@ function updateClassField() {
     applyClassDefaults();
 }
 
+const weightsText = id => {
+    const p = WEIGHT_PRESETS.find(x => x.id === id);
+    return `${p.bel} × БЕЛ + ${p.math} × мат.`;
+};
+
+/* Задава коефициентите и имената на предметите според училището или паралелката. */
 function applyClassDefaults() {
-    const cls = currentClass();
-    const [s1, s2] = cls?.certificateSubjects ?? [];
+    const d = formulaDefaults(currentSchool(), currentClass());
+    const [s1, s2] = d?.subjects ?? [];
     f.grade1Label.textContent = `Оценка от свидетелството – ${s1 ?? "1-ви предмет"}`;
     f.grade2Label.textContent = `Оценка от свидетелството – ${s2 ?? "2-ри предмет"}`;
-    // Справката на РУО няма коефициенти; ако за паралелката са въведени, задаваме ги.
-    if (cls?.weights) f.weights.value = findPreset(cls.weights.bel, cls.weights.math).id;
+    if (d?.weightsId) f.weights.value = d.weightsId;
+    f.weightsHint.textContent = !d ? DEFAULT_WEIGHTS_HINT
+        : d.scope === "aptitude" ? "Балът за тази паралелка включва изпит за проверка на способностите."
+        : d.scope === "class" ? `Зададени според план-приема на паралелката: ${weightsText(d.weightsId)}`
+        : d.scope === "school" ? `Зададени според план-приема – за всички паралелки на училището: ${weightsText(d.weightsId)}`
+        : "Различни по паралелки: " + d.variants.map(v => `${weightsText(v.id)} (${v.count} пар.)`).join("; ") +
+          ". Зададени са най-честите – избери паралелка за точния бал.";
 }
 
 function selectCalcSchool(id) {
@@ -346,7 +368,11 @@ function calculate() {
     } else if (school.minScores) {
         out.push(verdictForRange(score.total, school), rangeViz(score.total, school.minScores,
             `Оцветено: минималните балове на паралелките през ${year} г. (${formatRange(school.minScores)} т.); чертичката е твоят бал (${formatPoints(score.total)} т.).`));
-        if (school.classes.length) out.push(el("p", "hint", "За по-точно сравнение избери паралелка по-горе."));
+        if (formulaDefaults(school)?.scope === "mixed") {
+            out.push(el("p", "hint", "Коефициентите в това училище са различни по паралелки – избери паралелка по-горе, за да се изчисли точният бал."));
+        } else if (school.classes.length) {
+            out.push(el("p", "hint", "За по-точно сравнение избери паралелка по-горе."));
+        }
     } else {
         out.push(el("p", "verdict verdict-within", "За това училище няма въведени минимални балове за сравнение."));
     }

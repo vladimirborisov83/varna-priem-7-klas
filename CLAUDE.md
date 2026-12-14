@@ -30,7 +30,7 @@ GitHub repo `vladimirborisov83/varna-priem-7-klas` (public), live at https://vla
 - `js/calc.js` and `js/schools.js` are pure (no DOM) so tests import them directly; `js/app.js` is all DOM/UI. Keep that split.
 - `prepareData()` validates the JSON (unknown type, duplicate id, min > max, invalid weights) and throws – tests run it against the real file.
 - Score text shown to users is generated from `minScores` (`scoreSummary`), never stored as prose – don't reintroduce duplicated text.
-- Calculator: total = НВО БЕЛ × w + НВО мат × w + points for two certificate grades (6→50, 5→39, 4→26, 3→15); weights limited to 2+2, 3+1, 1+3 (max 500). Schools with `aptitudeExam` get a notice instead of a number.
+- Calculator: total = НВО БЕЛ × w + НВО мат × w + points for two certificate grades (6→50, 5→39, 4→26, 3→15); weights limited to 2+2, 3+1, 1+3 (max 500). Schools with `aptitudeExam` get a notice instead of a number. Weights and certificate-subject labels are set automatically by `formulaDefaults` (schools.js): from the selected class, else the school's common formula, else (mixed) the most common one with a hint listing the variants.
 - Details window is a native `<dialog>`; deep link `#school-<id>`, parsed with `parseSchoolHash` (tolerates malformed URI).
 - All DOM text goes through `textContent` (the `el()` helper) – no `innerHTML`.
 
@@ -39,4 +39,4 @@ GitHub repo `vladimirborisov83/varna-priem-7-klas` (public), live at https://vla
 - All user-visible text is Bulgarian; numbers use a decimal comma (`formatPoints`, Intl `bg-BG`). Score inputs are `type="text" inputmode="decimal"` and accept `,` or `.`.
 - A test rejects words mixing Latin and Cyrillic letters (an easy typo); keep it passing.
 - Keep the disclaimers: unofficial site, scores are approximate, check РУО – Варна.
-- Image names: lowercase, referenced in JSON without size/extension.
+- Image names: lowercase, referenced in JSON without size/extension. A photo that isn't the user's own needs `imageCredit` (author, license, licenseUrl, url), shown under it in the dialog; only use freely licensed photos (e.g. Wikimedia Commons), not ones copied from school websites.

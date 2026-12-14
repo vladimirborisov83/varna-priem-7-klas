@@ -69,6 +69,14 @@ pwsh site/tools/optimize-images.ps1 -Source archive -Destination site/images -Qu
 
 После в `schools.json` за `image` впиши името без размер и разширение, с малки букви (напр. `"morska"`).
 
+Снимка, която не е наша (напр. от Wikimedia Commons със свободен лиценз), изисква и `imageCredit` – показва се под снимката в прозореца с подробности:
+
+```json
+"imageCredit": {"author": "Powerfox", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "url": "https://commons.wikimedia.org/wiki/File:…"}
+```
+
+Не слагай снимки от сайтовете на училищата без разрешение – обикновено не са със свободен лиценз.
+
 ## Публикуване
 
 Сайтът е на https://vladimirborisov83.github.io/varna-priem-7-klas/ (GitHub Pages).

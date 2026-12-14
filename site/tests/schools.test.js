@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { prepareData, filterSchools, sortSchools, scoreSummary, parseSchoolHash, normalizeText } from "../js/schools.js";
+import { prepareData, filterSchools, sortSchools, scoreSummary, parseSchoolHash, normalizeText, formulaDefaults } from "../js/schools.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const raw = JSON.parse(readFileSync(root + "data/schools.json", "utf8"));
@@ -82,6 +82,7 @@ test("prepareData хваща грешки в данните", () => {
     assert.throws(() => prepareData({ ...base, schools: [{ ...school, type: "природо-математическа" }] }), /непознат вид/);
     assert.throws(() => prepareData({ ...base, schools: [school, school] }), /Повторено id/);
     assert.throws(() => prepareData({ ...base, schools: [{ ...school, minScores: { min: 5, max: 1 } }] }), /min > max/);
+    assert.throws(() => prepareData({ ...base, schools: [{ ...school, imageCredit: { author: "A", license: "CC BY 4.0" } }] }), /imageCredit/);
     const withClasses = classes => prepareData({ ...base, schools: [{ ...school, classes }] });
     assert.throws(() => withClasses([{ name: "A", minScore: 300, weights: { bel: 2, math: 3 } }]), /коефициенти/);
     assert.throws(() => withClasses([{ name: "A" }]), /минимален бал/);
@@ -144,4 +145,25 @@ test("няма думи със смесени латински и кирилск
             }
         });
     }
+});
+
+test("калкулаторът взема коефициентите от училището или паралелката", () => {
+    const byId = id => data.schools.find(s => s.id === id);
+    // МГ: всички паралелки са 1 × БЕЛ + 3 × мат.
+    const mg = formulaDefaults(byId("mg"));
+    assert.equal(mg.scope, "school");
+    assert.equal(mg.weightsId, "1-3");
+    // Паралелка – нейните коефициенти и предмети.
+    const cls = byId("mg").classes[0];
+    const d = formulaDefaults(byId("mg"), cls);
+    assert.equal(d.scope, "class");
+    assert.deepEqual(d.subjects, cls.certificateSubjects);
+    // ПГКМКС: различни по паралелки – най-честите и списък с вариантите.
+    const computer = formulaDefaults(byId("computer"));
+    assert.equal(computer.scope, "mixed");
+    assert.ok(computer.variants.length > 1);
+    assert.equal(computer.weightsId, computer.variants[0].id);
+    // Паралелка с изпит и училище без паралелки.
+    assert.equal(formulaDefaults(byId("karavelov"), byId("karavelov").classes.find(c => c.aptitudeExam)).scope, "aptitude");
+    assert.equal(formulaDefaults(byId("sports")), null);
 });

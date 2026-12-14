@@ -429,6 +429,8 @@
         {"name": "Банково, застрахователно и осигурително дело, разширен английски", "code": "29026", "officialName": "Банково, застрахователно и осигурително дело - РИЧЕ АЕ", "minScore": 314, "maxScore": 360.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Компютърно моделиране и информационни технологии"], "source": "https://pgi-varna.com/priem"},
         {"name": "Малък и среден бизнес, разширен английски", "code": "29038", "officialName": "Малък и среден бизнес - РИЧЕ АЕ", "minScore": 314, "maxScore": 392, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Компютърно моделиране и информационни технологии"], "source": "https://pgi-varna.com/priem"}
       ],
+      "image": "bogorov",
+      "imageCredit": {"author": "Powerfox", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "url": "https://commons.wikimedia.org/wiki/File:Bogorov%60s_economic_school,Varna.jpg"},
       "website": "https://pgi-varna.com/"
     },
     {
@@ -524,7 +526,8 @@
       "aptitudeExam": true,
       "description": "Специализирано училище със спортна подготовка и обучение по общообразователните предмети.",
       "admission": "Приемът може да включва специфични изисквания и изпити за проверка на спортните способности. Провери официалните условия.",
-      "specialties": ["Спортна подготовка", "Спортни направления според приема"]
+      "specialties": ["Спортна подготовка", "Спортни направления според приема"],
+      "website": "https://www.sportno-varna.com/"
     },
     {
       "id": "dobri-hristov",
@@ -535,7 +538,8 @@
       "aptitudeExam": true,
       "description": "Училище по изкуствата с обучение в различни направления на музикалното и сценичното изкуство.",
       "admission": "Приемът може да включва изпити за проверка на способности. Провери конкретните изисквания и срокове в официалната информация.",
-      "specialties": ["Музикално изкуство", "Изпълнителски изкуства", "Специалности според приема"]
+      "specialties": ["Музикално изкуство", "Изпълнителски изкуства", "Специалности според приема"],
+      "website": "https://artschool-varna.com/"
     }
   ]
 }
