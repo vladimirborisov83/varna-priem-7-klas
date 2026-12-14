@@ -401,6 +401,8 @@
         {"name": "Профил „Музика“ (музика и английски), интензивен английски", "code": "00069", "officialName": "Музика - ИИЧЕ_АЕ проф. предм. Муз_АЕ", "minScore": 330.5, "maxScore": 472.25, "aptitudeExam": true, "source": "https://hnivarna.eu/специалности-след-vii-клас-2/"},
         {"name": "Танцово изкуство – модерен танц, английски език", "code": "29842", "officialName": "Танцово изкуство - модерен танц - БИБРИЧЕ - АЕ", "minScore": 327.5, "maxScore": 487, "aptitudeExam": true, "source": "https://hnivarna.eu/специалности-след-vii-клас-2/"}
       ],
+      "image": "preslavski",
+      "imageCredit": {"author": "сайт на училището", "url": "https://hnivarna.eu/%d1%81%d1%83%d1%85%d0%bd%d0%b8-%d0%ba%d0%be%d0%bd%d1%81%d1%82%d0%b0%d0%bd%d1%82%d0%b8%d0%bd-%d0%bf%d1%80%d0%b5%d1%81%d0%bb%d0%b0%d0%b2%d1%81%d0%ba%d0%b8-%d0%b2%d1%8a%d0%b2-%d0%b2/"},
       "website": "https://hnivarna.eu/"
     },
     {
@@ -459,6 +461,8 @@
         {"name": "Екохимични, биологични продукти и битова химия, английски език, дуално обучение", "code": "29018", "officialName": "Екохимични, биологични продукти и битова химия_БИБРИЧЕ - АЕ - дуална", "minScore": 188.5, "maxScore": 360.5, "weights": {"bel": 3, "math": 1}, "certificateSubjects": ["Български език и литература", "Технологии и предприемачество"], "source": "https://pghhvt-varna.com/priem/"},
         {"name": "Неорганични и електрохимични процеси, английски език, дуално обучение", "code": "29032", "officialName": "Неорганични и електрохимични процеси_БИБРИЧЕ - АЕ - дуална", "minScore": 180.5, "maxScore": 279, "weights": {"bel": 3, "math": 1}, "certificateSubjects": ["Български език и литература", "Технологии и предприемачество"], "source": "https://pghhvt-varna.com/priem/"}
       ],
+      "image": "mendeleev",
+      "imageCredit": {"author": "сайт на училището", "url": "https://pghhvt-varna.com/"},
       "website": "https://pghhvt-varna.com/"
     },
     {
@@ -473,6 +477,8 @@
         {"name": "Анимация, интензивен английски", "code": "30089", "officialName": "Анимация - ИИЧЕ - АЕ", "minScore": 312.25, "maxScore": 434.5, "weights": {"bel": 1, "math": 3}, "certificateSubjects": ["Изобразително изкуство", "Компютърно моделиране и информационни технологии"], "source": "https://7suvarna.com/admission-7-class/"},
         {"name": "Профил „Софтуерни и хардуерни науки“ (информатика и информационни технологии), интензивен английски", "code": "01788", "officialName": "Софтуерни и хардуерни науки - ИИЧЕ_АЕ _профил. предм._ИНФ_ИТ", "minScore": 305.75, "maxScore": 397.75, "weights": {"bel": 1, "math": 3}, "certificateSubjects": ["Математика", "Компютърно моделиране и информационни технологии"], "source": "https://7suvarna.com/admission-7-class/"}
       ],
+      "image": "nayden-gerov",
+      "imageCredit": {"author": "сайт на училището", "url": "https://7suvarna.com/about/"},
       "website": "https://7suvarna.com/"
     },
     {
@@ -487,6 +493,8 @@
         {"name": "Рекламна графика, интензивен английски", "code": "29235", "officialName": "Рекламна графика - ИИЧЕ - АЕ", "minScore": 321.5, "maxScore": 424.75, "weights": {"bel": 3, "math": 1}, "certificateSubjects": ["Компютърно моделиране и информационни технологии", "Изобразително изкуство"], "source": "https://cko-varna.bg/wp-content/uploads/2026/05/ВИРТУАЛЕН-СПРАВОЧНИК-2026.pdf"},
         {"name": "Профил „Природни науки“ (биология и химия), интензивен руски", "code": "00341", "officialName": "Природни науки - профил. предм. - БЗО_ХООС - ИИЧЕ - РЕ", "minScore": 303.75, "maxScore": 397.25, "weights": {"bel": 3, "math": 1}, "certificateSubjects": ["Биология и здравно образование", "Компютърно моделиране и информационни технологии"], "source": "https://cko-varna.bg/wp-content/uploads/2026/05/ВИРТУАЛЕН-СПРАВОЧНИК-2026.pdf"}
       ],
+      "image": "geo-milev",
+      "imageCredit": {"author": "сайт на училището", "url": "https://www.geomilev.info/gallery"},
       "website": "https://www.geomilev.info/"
     },
     {
@@ -515,6 +523,8 @@
       "classes": [
         {"name": "Танцово изкуство – български народни танци, английски език", "code": "28579", "officialName": "Танцово изкуство - български народни танци - БИБРИЧЕ_АЕ", "minScore": 124, "maxScore": 401.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Музика", "Физическо възпитание и спорт"], "source": "https://drive.google.com/file/d/1Hjsx93ik6ilewKlekOe3Sydga2534d1y/view"}
       ],
+      "image": "elin-pelin",
+      "imageCredit": {"author": "сайт на училището", "url": "https://elinpelin-varna.com/"},
       "website": "https://elinpelin-varna.com/"
     },
     {

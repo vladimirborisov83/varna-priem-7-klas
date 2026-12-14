@@ -35,11 +35,13 @@ export function prepareData(data) {
             minScores = { min: Math.min(...mins), max: Math.max(...mins) };
         }
         if (minScores && !(minScores.min <= minScores.max)) throw new Error(`${s.id}: min > max`);
-        // Чужда снимка (напр. от Wikimedia Commons) изисква автор, лиценз и връзка към източника.
+        // Чужда снимка изисква автор и връзка към източника; лицензът (напр. от Wikimedia Commons)
+        // е по избор, но тогава и с адрес.
         if (s.imageCredit) {
             const { author, license, licenseUrl, url } = s.imageCredit;
-            if (!s.image || !author || !license || !/^https:\/\//.test(licenseUrl ?? "") || !/^https:\/\//.test(url ?? "")) {
-                throw new Error(`${s.id}: imageCredit изисква image, author, license, licenseUrl и url`);
+            const okLicense = license ? /^https:\/\//.test(licenseUrl ?? "") : !licenseUrl;
+            if (!s.image || !author || !okLicense || !/^https?:\/\//.test(url ?? "")) {
+                throw new Error(`${s.id}: imageCredit изисква image, author и url (и licenseUrl, ако има license)`);
             }
         }
 

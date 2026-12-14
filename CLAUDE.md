@@ -39,4 +39,4 @@ GitHub repo `vladimirborisov83/varna-priem-7-klas` (public), live at https://vla
 - All user-visible text is Bulgarian; numbers use a decimal comma (`formatPoints`, Intl `bg-BG`). Score inputs are `type="text" inputmode="decimal"` and accept `,` or `.`.
 - A test rejects words mixing Latin and Cyrillic letters (an easy typo); keep it passing.
 - Keep the disclaimers: unofficial site, scores are approximate, check РУО – Варна.
-- Image names: lowercase, referenced in JSON without size/extension. A photo that isn't the user's own needs `imageCredit` (author, license, licenseUrl, url), shown under it in the dialog; only use freely licensed photos (e.g. Wikimedia Commons), not ones copied from school websites.
+- Image names: lowercase, referenced in JSON without size/extension. A photo that isn't the user's own needs `imageCredit` (author + source url; license + licenseUrl for Commons photos), shown under it in the dialog. Photos come from Wikimedia Commons or, by the user's choice, from the schools' own websites (credited "сайт на училището" with the page url; remove on request). Prefer the building over photos where students are recognisable.

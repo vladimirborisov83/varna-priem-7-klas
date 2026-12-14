@@ -202,7 +202,8 @@ function openSchool(id, { updateHash = true } = {}) {
     if (school.imageCredit) {
         const { author, license, licenseUrl, url } = school.imageCredit;
         const p = el("p", "image-credit", `Снимка: ${author}, `);
-        p.append(externalLink(licenseUrl, license), document.createTextNode(", "), externalLink(url, "източник"));
+        if (license) p.append(externalLink(licenseUrl, license), document.createTextNode(", "));
+        p.append(externalLink(url, "източник"));
         credit.push(p);
     }
 
