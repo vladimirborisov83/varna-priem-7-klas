@@ -351,6 +351,15 @@ input:focus, select:focus { border-color: var(--blue); }
 .class-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .class-table tbody td.num:first-of-type { font-weight: bold; color: var(--text); }
 
+/* Минимален бал по години */
+.year-ranges { list-style: none; padding: 0; margin: 6px 0 10px; display: flex; flex-wrap: wrap; gap: 8px; }
+.year-ranges li { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; min-width: 120px; }
+.year-ranges .year { font-size: 12px; color: var(--muted); font-weight: bold; }
+.year-ranges .range { font-weight: bold; color: var(--blue); font-variant-numeric: tabular-nums; }
+.year-classes { margin: 6px 0; }
+.year-classes summary { cursor: pointer; font-weight: bold; color: var(--text-2); padding: 4px 0; }
+.year-classes .hint { margin: 4px 0 8px; }
+
 /* ---------- Долна част ---------- */
 
 .site-footer { text-align: center; color: var(--muted); padding: 10px 16px 36px; font-size: 13px; }

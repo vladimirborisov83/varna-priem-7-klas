@@ -9,6 +9,8 @@ import { findPreset, formatPoints, formatRange } from "./calc.js";
 export function prepareData(data) {
     const types = new Map(data.types.map(t => [t.id, t]));
     const ids = new Set();
+    const historyYears = new Set((data.meta.history ?? []).map(h => h.year));
+    if (historyYears.has(data.meta.minScores.year)) throw new Error("meta.history повтаря текущата година");
 
     const schools = data.schools.map(s => {
         if (ids.has(s.id)) throw new Error(`Повторено id: ${s.id}`);
@@ -35,6 +37,22 @@ export function prepareData(data) {
             minScores = { min: Math.min(...mins), max: Math.max(...mins) };
         }
         if (minScores && !(minScores.min <= minScores.max)) throw new Error(`${s.id}: min > max`);
+
+        // Предходни години: паралелките с имената им от онази година (кодовете и
+        // специалностите се сменят), за всяка година – източник в meta.history.
+        const history = (s.history ?? []).map(h => {
+            if (!historyYears.has(h.year)) throw new Error(`${s.id}: година ${h.year} липсва в meta.history`);
+            if (!h.classes?.length) throw new Error(`${s.id} / ${h.year}: няма паралелки`);
+            for (const c of h.classes) {
+                if (!c.name || !Number.isFinite(c.minScore) || !(c.maxScore == null || c.minScore <= c.maxScore)) {
+                    throw new Error(`${s.id} / ${h.year} / ${c.name}: невалиден бал`);
+                }
+            }
+            const mins = h.classes.map(c => c.minScore);
+            return { ...h, minScores: { min: Math.min(...mins), max: Math.max(...mins) } };
+        });
+        if (new Set(history.map(h => h.year)).size !== history.length) throw new Error(`${s.id}: повторена година в history`);
+        history.sort((a, b) => b.year - a.year);
         // Чужда снимка изисква автор и връзка към източника; лицензът (напр. от Wikimedia Commons)
         // е по избор, но тогава и с адрес.
         if (s.imageCredit) {
@@ -55,6 +73,7 @@ export function prepareData(data) {
             ...s,
             minScores,
             classes,
+            history,
             typeName: types.get(s.type).name
         };
     });
@@ -125,6 +144,13 @@ export function scoreSummary(school, meta) {
         ? `минималният бал след ${round}. класиране е ${formatPoints(min)} т.`
         : `минималните балове след ${round}. класиране са между ${formatPoints(min)} и ${formatPoints(max)} т. според паралелката`;
     return `През ${year} г. ${what}. Стойностите са ориентир, а не гаранция за прием.`;
+}
+
+/* Диапазон на минималните балове по години, от най-новата: текущата и предходните. */
+export function yearRanges(school, meta) {
+    const current = school.minScores && school.classes.length
+        ? [{ year: meta.minScores.year, ...school.minScores }] : [];
+    return [...current, ...school.history.map(h => ({ year: h.year, ...h.minScores }))];
 }
 
 export function scoreBadge(school) {

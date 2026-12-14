@@ -3,7 +3,8 @@ import {
     computeScore, assessAgainstMinimum, assessAgainstRange, formatPoints, formatRange
 } from "./calc.js";
 import {
-    prepareData, filterSchools, sortSchools, SORT_MODES, scoreSummary, scoreBadge, parseSchoolHash, formulaDefaults
+    prepareData, filterSchools, sortSchools, SORT_MODES, scoreSummary, scoreBadge, parseSchoolHash, formulaDefaults,
+    yearRanges
 } from "./schools.js";
 
 const DATA_URL = "data/schools.json";
@@ -120,31 +121,8 @@ function classTable(school) {
     const { year, round } = data.meta.minScores;
     const section = el("section", "detail");
     section.append(el("h3", null, `Паралелки и балове на приетите – ${round}. класиране ${year} г.`));
-
-    const wrap = el("div", "table-wrap");
-    const table = el("table", "class-table");
-    const head = el("tr");
-    for (const [text, cls] of [["Паралелка", null], ["Мин.", "num"], ["Макс.", "num"]]) {
-        const th = el("th", cls, text);
-        th.scope = "col";
-        head.append(th);
-    }
-    const tbody = el("tbody");
-    for (const c of school.classes) {
-        const tr = el("tr");
-        const name = el("th", null, c.name);
-        name.scope = "row";
-        name.title = `Официално: ${c.officialName ?? c.name}${c.code ? ` (код ${c.code})` : ""}`;
-        const formula = classFormula(c);
-        if (formula) name.append(el("span", "class-formula", formula));
-        tr.append(name, el("td", "num", formatPoints(c.minScore)), el("td", "num", c.maxScore != null ? formatPoints(c.maxScore) : "–"));
-        tbody.append(tr);
-    }
-    const thead = el("thead");
-    thead.append(head);
-    table.append(thead, tbody);
-    wrap.append(table);
-    section.append(wrap, el("p", "hint", "Мин. е балът на последния приет, макс. – на първия. Не са гаранция за следващата година."));
+    section.append(scoresTable(school.classes, { formulas: true }),
+        el("p", "hint", "Мин. е балът на последния приет, макс. – на първия. Не са гаранция за следващата година."));
 
     const sources = [...new Set(school.classes.map(c => c.source).filter(Boolean))];
     if (sources.length) {
@@ -155,6 +133,62 @@ function classTable(school) {
         });
         section.append(p);
     }
+    return section;
+}
+
+/* Таблица паралелка / мин. / макс.; с formulas – и формулата за бала под името. */
+function scoresTable(classes, { formulas = false } = {}) {
+    const wrap = el("div", "table-wrap");
+    const table = el("table", "class-table");
+    const head = el("tr");
+    for (const [text, cls] of [["Паралелка", null], ["Мин.", "num"], ["Макс.", "num"]]) {
+        const th = el("th", cls, text);
+        th.scope = "col";
+        head.append(th);
+    }
+    const tbody = el("tbody");
+    for (const c of classes) {
+        const tr = el("tr");
+        const name = el("th", null, c.name);
+        name.scope = "row";
+        name.title = `Официално: ${c.officialName ?? c.name}${c.code ? ` (код ${c.code})` : ""}`;
+        const formula = formulas ? classFormula(c) : "";
+        if (formula) name.append(el("span", "class-formula", formula));
+        tr.append(name, el("td", "num", formatPoints(c.minScore)), el("td", "num", c.maxScore != null ? formatPoints(c.maxScore) : "–"));
+        tbody.append(tr);
+    }
+    const thead = el("thead");
+    thead.append(head);
+    table.append(thead, tbody);
+    wrap.append(table);
+    return wrap;
+}
+
+/* Минималните балове по години + разгъваеми таблици с паралелките от предходните години. */
+function historySection(school) {
+    const section = el("section", "detail year-history");
+    section.append(el("h3", null, "Минимален бал по години"));
+    const list = el("ul", "year-ranges");
+    for (const r of yearRanges(school, data.meta)) {
+        const li = el("li");
+        li.append(el("span", "year", `${r.year} г.`), el("span", "range", `${formatRange(r)} т.`));
+        list.append(li);
+    }
+    section.append(list);
+
+    const sources = new Map((data.meta.history ?? []).map(h => [h.year, h]));
+    for (const h of school.history) {
+        const box = el("details", "year-classes");
+        box.append(el("summary", null, `Паралелки през ${h.year} г. (${h.classes.length})`), scoresTable(h.classes));
+        const src = sources.get(h.year);
+        if (src?.url) {
+            const p = el("p", "hint", `${src.round}. класиране, справка на РУО – Варна: `);
+            p.append(externalLink(src.url, "архивно копие"));
+            box.append(p);
+        }
+        section.append(box);
+    }
+    section.append(el("p", "hint", "Паралелките и специалностите се променят от година на година, затова сравнявай по профил или специалност, а не по точното име."));
     return section;
 }
 
@@ -214,6 +248,7 @@ function openSchool(id, { updateHash = true } = {}) {
         detail("За училището", school.description),
         highlights,
         ...(school.classes.length ? [classTable(school)] : []),
+        ...(school.history.length ? [historySection(school)] : []),
         detail("Прием след 7. клас", school.admission),
         detail("За бала", scoreSummary(school, data.meta)),
         actions

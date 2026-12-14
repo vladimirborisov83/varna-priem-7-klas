@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { prepareData, filterSchools, sortSchools, scoreSummary, parseSchoolHash, normalizeText, formulaDefaults } from "../js/schools.js";
+import { prepareData, filterSchools, sortSchools, scoreSummary, parseSchoolHash, normalizeText, formulaDefaults, yearRanges } from "../js/schools.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const raw = JSON.parse(readFileSync(root + "data/schools.json", "utf8"));
@@ -94,6 +94,34 @@ test("prepareData хваща грешки в данните", () => {
     assert.deepEqual(ok.schools[0].minScores, { min: 300, max: 310.5 });
     assert.deepEqual(ok.schools[0].classes[0], { name: "Информатика", minScore: 310.5, weights: null, certificateSubjects: [], maxScore: null, aptitudeExam: false, source: null });
     assert.throws(() => withClasses([{ name: "A", minScore: 300, aptitudeExam: true, weights: { bel: 2, math: 2 } }]), /изпит/);
+
+    const withHistory = history => prepareData({ ...base, schools: [{ ...school, history }] });
+    assert.throws(() => withHistory([{ year: 2019, classes: [{ name: "A", minScore: 300 }] }]), /meta\.history/);
+    assert.throws(() => withHistory([{ year: 2025, classes: [{ name: "A", minScore: 300, maxScore: 200 }] }]), /невалиден бал/);
+    assert.throws(() => withHistory([{ year: 2025, classes: [] }]), /няма паралелки/);
+    const h = withHistory([{ year: 2024, classes: [{ name: "A", minScore: 300 }] }, { year: 2025, classes: [{ name: "A", minScore: 310 }, { name: "B", minScore: 250 }] }]);
+    assert.deepEqual(h.schools[0].history.map(x => [x.year, x.minScores]), [[2025, { min: 250, max: 310 }], [2024, { min: 300, max: 300 }]]);
+});
+
+test("предходните години отговарят на архивните справки на РУО (1. класиране 2025 и 2024)", () => {
+    assert.deepEqual(data.meta.history.map(h => h.year), [2025, 2024]);
+    for (const h of data.meta.history) {
+        assert.match(h.url, /^https:\/\/web\.archive\.org\//);
+        assert.ok(data.meta.sources.some(s => s.url === h.url), `${h.year}: справката липсва в източниците`);
+    }
+    const count = year => data.schools.reduce((n, s) => n + (s.history.find(h => h.year === year)?.classes.length ?? 0), 0);
+    assert.equal(count(2025), 123);
+    assert.equal(count(2024), 120);
+    for (const s of data.schools.filter(s => s.classes.length)) {
+        assert.deepEqual(s.history.map(h => h.year), [2025, 2024], s.id);
+    }
+    const mg = data.schools.find(s => s.id === "mg");
+    assert.deepEqual(yearRanges(mg, data.meta), [
+        { year: 2026, min: 429.5, max: 474.25 }, { year: 2025, min: 442.5, max: 477.5 }, { year: 2024, min: 464, max: 477 }
+    ]);
+    const firstLang = data.schools.find(s => s.id === "first-language");
+    assert.deepEqual(firstLang.history[0].minScores, { min: 444, max: 452 });
+    assert.deepEqual(yearRanges(data.schools.find(s => s.id === "sports"), data.meta), []);
 });
 
 test("всяка паралелка има формула за бала с източник", () => {
