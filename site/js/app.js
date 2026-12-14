@@ -517,7 +517,9 @@ $("clear-filters").addEventListener("click", () => {
 
 async function init() {
     try {
-        const response = await fetch(DATA_URL);
+        // „no-cache“: браузърът винаги пита сървъра дали данните са нови (GitHub Pages ги кешира 10 мин.);
+        // ако не са, файлът не се тегли отново.
+        const response = await fetch(DATA_URL, { cache: "no-cache" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         data = prepareData(await response.json());
     } catch (err) {
