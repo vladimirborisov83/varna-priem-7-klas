@@ -135,6 +135,8 @@ function classTable(school) {
         const name = el("th", null, c.name);
         name.scope = "row";
         name.title = `Официално: ${c.officialName ?? c.name}${c.code ? ` (код ${c.code})` : ""}`;
+        const formula = classFormula(c);
+        if (formula) name.append(el("span", "class-formula", formula));
         tr.append(name, el("td", "num", formatPoints(c.minScore)), el("td", "num", c.maxScore != null ? formatPoints(c.maxScore) : "–"));
         tbody.append(tr);
     }
@@ -143,7 +145,26 @@ function classTable(school) {
     table.append(thead, tbody);
     wrap.append(table);
     section.append(wrap, el("p", "hint", "Мин. е балът на последния приет, макс. – на първия. Не са гаранция за следващата година."));
+
+    const sources = [...new Set(school.classes.map(c => c.source).filter(Boolean))];
+    if (sources.length) {
+        const p = el("p", "hint", "Формулите за бала са от: ");
+        sources.forEach((url, i) => {
+            if (i) p.append(", ");
+            p.append(externalLink(url, new URL(url).hostname.replace(/^www\./, "")));
+        });
+        section.append(p);
+    }
     return section;
+}
+
+/* „НВО: 1 × БЕЛ + 3 × мат.; свидетелство: математика и ИТ“ – само за въведените данни. */
+function classFormula(c) {
+    if (c.aptitudeExam) return "Балът включва изпит за проверка на способностите.";
+    const parts = [];
+    if (c.weights) parts.push(`НВО: ${c.weights.bel} × БЕЛ + ${c.weights.math} × мат.`);
+    if (c.certificateSubjects.length === 2) parts.push(`свидетелство: ${c.certificateSubjects.join(" и ").toLocaleLowerCase("bg")}`);
+    return parts.join("; ");
 }
 
 function openSchool(id, { updateHash = true } = {}) {
@@ -282,6 +303,14 @@ function calculate() {
         result.replaceChildren(el("p", "notice notice-info",
             `Балът в ${school.name} включва изпит за проверка на способностите, затова не може да се изчисли тук. ` +
             "Провери формулата и датите на изпита в обявата на училището."));
+        return;
+    }
+
+    const selected = currentClass();
+    if (selected?.aptitudeExam) {
+        result.replaceChildren(el("p", "notice notice-info",
+            "Балът за тази паралелка включва изпит за проверка на способностите, затова не може да се изчисли тук. " +
+            `Минималният бал през ${data.meta.minScores.year} г. е ${formatPoints(selected.minScore)} т. Провери формулата и датите на изпита в обявата на училището.`));
         return;
     }
 

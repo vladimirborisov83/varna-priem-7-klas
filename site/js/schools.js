@@ -23,7 +23,8 @@ export function prepareData(data) {
             if (c.maxScore != null && !(c.minScore <= c.maxScore)) throw new Error(`${where}: min > max`);
             // Коефициентите не са в справката на РУО; ако са въведени, трябва да са допустими.
             if (c.weights && !findPreset(c.weights.bel, c.weights.math)) throw new Error(`${where}: невалидни коефициенти`);
-            return { weights: null, certificateSubjects: [], maxScore: null, ...c };
+            if (c.aptitudeExam && c.weights) throw new Error(`${where}: паралелка с изпит не може да има само коефициенти на НВО`);
+            return { weights: null, certificateSubjects: [], maxScore: null, aptitudeExam: false, source: null, ...c };
         });
 
         // Диапазонът на училището се изчислява от паралелките – един източник на истина.

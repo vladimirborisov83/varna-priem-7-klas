@@ -91,7 +91,18 @@ test("prepareData хваща грешки в данните", () => {
 
     const ok = withClasses([{ name: "Информатика", minScore: 310.5 }, { name: "Математика", minScore: 300, maxScore: 420, weights: { bel: 1, math: 3 } }]);
     assert.deepEqual(ok.schools[0].minScores, { min: 300, max: 310.5 });
-    assert.deepEqual(ok.schools[0].classes[0], { name: "Информатика", minScore: 310.5, weights: null, certificateSubjects: [], maxScore: null });
+    assert.deepEqual(ok.schools[0].classes[0], { name: "Информатика", minScore: 310.5, weights: null, certificateSubjects: [], maxScore: null, aptitudeExam: false, source: null });
+    assert.throws(() => withClasses([{ name: "A", minScore: 300, aptitudeExam: true, weights: { bel: 2, math: 2 } }]), /изпит/);
+});
+
+test("всяка паралелка има формула за бала с източник", () => {
+    for (const s of data.schools) {
+        for (const c of s.classes) {
+            assert.ok(c.weights || c.aptitudeExam, `${s.id}/${c.code}: липсва формула`);
+            assert.ok(c.source?.startsWith("https://") || c.source?.startsWith("http://"), `${s.id}/${c.code}: липсва източник`);
+            if (c.weights) assert.equal(c.certificateSubjects.length, 2, `${s.id}/${c.code}: нужни са два предмета`);
+        }
+    }
 });
 
 test("паралелките отговарят на справката на РУО (1. класиране 2026)", () => {

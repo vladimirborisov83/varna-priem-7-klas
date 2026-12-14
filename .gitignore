@@ -1,4 +1,5 @@
 node_modules/
 .vscode/
+.claude/settings.local.json
 Thumbs.db
 Desktop.ini
