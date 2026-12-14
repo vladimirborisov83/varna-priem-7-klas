@@ -10,7 +10,7 @@ A static Bulgarian-language site, "Кандидатстване след 7. кл
 
 ## Hosting
 
-GitHub repo `vladimirborisov83/varna-priem-7-klas` (public), live at https://vladimirborisov83.github.io/varna-priem-7-klas/. Every push to `main` runs `.github/workflows/pages.yml`: tests, then deploys only the public parts of `site/` (not `tests/`, `tools/`, `package.json`). A push therefore publishes – treat it as outward-facing. `gh` lives at `C:\Program Files\GitHub CLI\gh.exe` (not on the bash PATH).
+GitHub repo `vladimirborisov83/varna-priem-7-klas` (public), live at https://varna.gimnazii.eu/ (custom domain set in the repo's Pages settings; DNS at SuperHosting.bg: CNAME `varna` → `vladimirborisov83.github.io`; the old github.io URL redirects there). Every push to `main` runs `.github/workflows/pages.yml`: tests, then deploys only the public parts of `site/` (not `tests/`, `tools/`, `package.json`). A push therefore publishes – treat it as outward-facing. `gh` lives at `C:\Program Files\GitHub CLI\gh.exe` (not on the bash PATH).
 
 ## Layout
 

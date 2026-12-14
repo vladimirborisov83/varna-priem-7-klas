@@ -103,7 +103,7 @@ pwsh site/tools/optimize-images.ps1 -Source archive -Destination site/images -Qu
 
 ## Публикуване
 
-Сайтът е на https://vladimirborisov83.github.io/varna-priem-7-klas/ (GitHub Pages).
+Сайтът е на https://varna.gimnazii.eu/ (GitHub Pages; домейнът е в SuperHosting.bg – CNAME запис `varna` → `vladimirborisov83.github.io`). Старият адрес https://vladimirborisov83.github.io/varna-priem-7-klas/ пренасочва към него.
 
 Всеки `git push` в `main` пуска `.github/workflows/pages.yml`: първо тестовете, и само ако минат – публикува `index.html`, `css/`, `js/`, `data/`, `images/` и `img/`. След около минута промяната е на сайта. Ход на публикуването: раздел **Actions** в хранилището.
 
