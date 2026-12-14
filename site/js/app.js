@@ -6,6 +6,7 @@ import {
     prepareData, filterSchools, sortSchools, SORT_MODES, scoreSummary, scoreBadge, parseSchoolHash, formulaDefaults,
     yearRanges
 } from "./schools.js";
+import { DIPLOMA_SUBJECTS, assessAll, countLevels, classKey } from "./chances.js";
 
 const DATA_URL = "data/schools.json";
 const STORE_KEY = "varna-calc-v2";
@@ -516,6 +517,271 @@ form.addEventListener("change", e => {
 });
 form.addEventListener("input", saveForm);
 
+/* ---------- Къде мога да вляза? ---------- */
+
+const CHANCES_KEY = "varna-chances-v1";
+const chancesForm = $("chances-form");
+const chancesResult = $("chances-result");
+const ch = { bel: $("chances-bel"), math: $("chances-math"), grades: new Map() };
+const LEVELS = {
+    above: { label: "Над минимума", filter: "Над" },
+    edge: { label: "Близо", filter: "Близо" },
+    below: { label: "Под минимума", filter: "Под" },
+    missing: { label: "Липсва оценка" },
+    unknown: { label: "Няма формула" },
+    aptitude: { label: "С изпит" }
+};
+let chancesState = { wishes: [], filter: "all", school: "all", shown: false };
+
+function fillChancesForm() {
+    const box = $("chances-grades");
+    for (const s of DIPLOMA_SUBJECTS) {
+        const field = el("div", "field");
+        const id = "chances-grade-" + s.id;
+        const label = el("label", null, s.name);
+        label.htmlFor = id;
+        const sel = el("select");
+        sel.id = id;
+        sel.name = "grade-" + s.id;
+        sel.append(option("", "Няма / не помня"), ...GRADES.map(g => option(String(g.value), g.label)));
+        field.append(label, sel);
+        box.append(field);
+        ch.grades.set(s.id, sel);
+    }
+}
+
+function chancesInput() {
+    const grades = {};
+    for (const [id, sel] of ch.grades) if (sel.value) grades[id] = Number(sel.value);
+    return { bel: readNumber(ch.bel), math: readNumber(ch.math), grades };
+}
+
+function saveChances() {
+    try {
+        const grades = Object.fromEntries([...ch.grades].map(([id, sel]) => [id, sel.value]));
+        localStorage.setItem(CHANCES_KEY, JSON.stringify({
+            bel: ch.bel.value, math: ch.math.value, grades,
+            wishes: chancesState.wishes, filter: chancesState.filter, school: chancesState.school, shown: chancesState.shown
+        }));
+    } catch { /* без localStorage работи, но не помни */ }
+}
+
+function loadChances() {
+    let saved;
+    try { saved = JSON.parse(localStorage.getItem(CHANCES_KEY) ?? "null"); } catch { return; }
+    if (!saved || typeof saved !== "object") return;
+    if (typeof saved.bel === "string") ch.bel.value = saved.bel;
+    if (typeof saved.math === "string") ch.math.value = saved.math;
+    for (const [id, sel] of ch.grades) {
+        const v = saved.grades?.[id];
+        if (typeof v === "string") { sel.value = v; if (sel.value !== v) sel.selectedIndex = 0; }
+    }
+    const keys = new Set(data.schools.flatMap(s => s.classes.map(c => classKey(s, c))));
+    chancesState.wishes = Array.isArray(saved.wishes) ? saved.wishes.filter(k => keys.has(k)) : [];
+    if (typeof saved.filter === "string" && (saved.filter === "all" || saved.filter === "wishes" || LEVELS[saved.filter])) chancesState.filter = saved.filter;
+    if (typeof saved.school === "string" && (saved.school === "all" || schoolsById.has(saved.school))) chancesState.school = saved.school;
+    if (saved.shown) showChances({ quiet: true });
+}
+
+function chancesError(field, message) {
+    field.setAttribute("aria-invalid", "true");
+    field.focus();
+    chancesResult.replaceChildren(el("p", "notice notice-error", message));
+}
+
+/* quiet: при автоматично обновяване (зареждане, промяна) не местим фокуса и не показваме грешки. */
+function showChances({ quiet = false } = {}) {
+    for (const e of chancesForm.elements) e.removeAttribute?.("aria-invalid");
+    const input = chancesInput();
+    const bad = !(input.bel >= 0 && input.bel <= 100) ? [ch.bel, "Резултатът от НВО по БЕЛ трябва да е число от 0 до 100."]
+        : !(input.math >= 0 && input.math <= 100) ? [ch.math, "Резултатът от НВО по математика трябва да е число от 0 до 100."]
+        : !Object.keys(input.grades).length ? [ch.grades.get("bel"), "Избери поне една оценка от свидетелството."]
+        : null;
+    if (bad) {
+        // Докато се пише („88,“) списъкът остава включен и се обновява щом данните станат валидни.
+        if (quiet) chancesResult.replaceChildren(el("p", "notice notice-info", bad[1]));
+        else chancesError(...bad);
+        return;
+    }
+    chancesState.shown = true;
+    renderChances(assessAll(data.schools, input));
+    saveChances();
+}
+
+function renderChances(rows) {
+    const byKey = new Map(rows.map(r => [classKey(r.school, r.cls), r]));
+    const wishes = chancesState.wishes.map(k => byKey.get(k)).filter(Boolean);
+    const counts = countLevels(rows);
+    const year = data.meta.minScores.year;
+
+    const summary = el("p", "chances-summary",
+        `Сравнено с минималните балове от ${year} г. (1. класиране): ` +
+        `над минимума – ${counts.above}, близо (±${EDGE_MARGIN} т.) – ${counts.edge}, под минимума – ${counts.below} паралелки.`);
+    if (counts.missing) summary.append(` За ${counts.missing} липсва оценка от свидетелството.`);
+
+    // Филтри: ниво и училище
+    const bar = el("div", "chances-filters");
+    const chips = el("div", "chip-group");
+    chips.setAttribute("role", "group");
+    chips.setAttribute("aria-label", "Покажи");
+    const chipDefs = [["all", `Всички (${rows.length})`], ["above", `Над (${counts.above})`], ["edge", `Близо (${counts.edge})`],
+        ["below", `Под (${counts.below})`], ["wishes", `Моите желания (${wishes.length})`]];
+    for (const [id, text] of chipDefs) {
+        const b = el("button", "chip", text);
+        b.type = "button";
+        b.setAttribute("aria-pressed", String(chancesState.filter === id));
+        b.addEventListener("click", () => { chancesState.filter = id; saveChances(); renderChances(rows); });
+        chips.append(b);
+    }
+    const schoolSel = el("select");
+    schoolSel.setAttribute("aria-label", "Училище");
+    schoolSel.append(option("all", "Всички училища"),
+        ...data.schools.filter(s => s.classes.length).map(s => option(s.id, s.name)));
+    schoolSel.value = chancesState.school;
+    schoolSel.addEventListener("change", () => { chancesState.school = schoolSel.value; saveChances(); renderChances(rows); });
+    bar.append(chips, schoolSel);
+
+    const out = [summary, bar];
+    if (wishes.length && chancesState.filter !== "wishes") out.push(wishesBox(wishes, rows));
+
+    let list = chancesState.filter === "wishes" ? wishes
+        : rows.filter(r => chancesState.filter === "all" || r.level === chancesState.filter);
+    if (chancesState.school !== "all") list = list.filter(r => r.school.id === chancesState.school);
+
+    if (chancesState.filter === "wishes") {
+        out.push(wishes.length ? wishesBox(wishes, rows) : el("p", "notice notice-info", "Още нямаш избрани паралелки. Отметни квадратчето пред паралелка, за да я добавиш."));
+    } else if (!list.length) {
+        out.push(el("p", "notice notice-info", "Няма паралелки с този филтър."));
+    } else {
+        const ul = el("ul", "chance-list");
+        ul.append(...list.map(r => chanceRow(r, rows)));
+        out.push(ul);
+    }
+    const otherAptitude = data.schools.filter(s => s.aptitudeExam && !s.classes.length);
+    if (otherAptitude.length) {
+        out.push(el("p", "hint", `Не са в списъка (прием с изпит за способности): ${otherAptitude.map(s => s.name).join(", ")}.`));
+    }
+    chancesResult.replaceChildren(...out);
+}
+
+function toggleWish(key, on, rows) {
+    const w = chancesState.wishes.filter(k => k !== key);
+    if (on) w.push(key);
+    chancesState.wishes = w;
+    saveChances();
+    const focusedTick = document.activeElement?.matches?.(".chance input[type=checkbox]");
+    renderChances(rows);
+    // Списъкът се изрисува наново – връщаме фокуса на същото квадратче (клавиатура, екранен четец).
+    if (focusedTick) chancesResult.querySelector(`.chance[data-key="${CSS.escape(key)}"] input[type=checkbox]`)?.focus({ preventScroll: true });
+}
+
+function moveWish(key, delta, rows) {
+    const w = [...chancesState.wishes];
+    const i = w.indexOf(key), j = i + delta;
+    if (i < 0 || j < 0 || j >= w.length) return;
+    [w[i], w[j]] = [w[j], w[i]];
+    chancesState.wishes = w;
+    saveChances();
+    renderChances(rows);
+    // Фокусът остава на същия бутон в новата позиция.
+    chancesResult.querySelector(`.wish-list [data-key="${CSS.escape(key)}"] .wish-${delta < 0 ? "up" : "down"}:not(:disabled)`)?.focus();
+}
+
+function wishesBox(wishes, rows) {
+    const box = el("div", "wishes");
+    box.append(el("h3", null, "Моите желания"),
+        el("p", "hint", "В заявлението желанията се подреждат по приоритет – първото е най-желаното. Тук можеш да пробваш подредбата."));
+    const ol = el("ol", "wish-list");
+    wishes.forEach((r, i) => {
+        const key = classKey(r.school, r.cls);
+        const li = el("li", "wish");
+        li.dataset.key = key;
+        const text = el("div", "wish-text");
+        text.append(el("span", "wish-class", r.cls.name), el("span", "wish-school", r.school.name));
+        li.append(el("span", "wish-num", `${i + 1}.`));
+        const tools = el("div", "wish-tools");
+        const btn = (cls, label, title, fn, disabled) => {
+            const b = el("button", "icon-button " + cls, label);
+            b.type = "button";
+            b.title = title;
+            b.setAttribute("aria-label", `${title}: ${r.cls.name}, ${r.school.name}`);
+            b.disabled = disabled;
+            b.addEventListener("click", fn);
+            return b;
+        };
+        tools.append(levelBadge(r),
+            btn("wish-up", "↑", "По-напред", () => moveWish(key, -1, rows), i === 0),
+            btn("wish-down", "↓", "По-назад", () => moveWish(key, 1, rows), i === wishes.length - 1),
+            btn("wish-remove", "×", "Махни от желанията", () => toggleWish(key, false, rows), false));
+        li.append(text, tools);
+        ol.append(li);
+    });
+    box.append(ol);
+    return box;
+}
+
+function levelBadge(r) {
+    const text = r.level === "above" || r.level === "edge" || r.level === "below"
+        ? `${LEVELS[r.level].label} ${r.diff >= 0 ? "+" : "−"}${formatPoints(Math.abs(r.diff))}`
+        : LEVELS[r.level].label;
+    return el("span", `level-badge level-${r.level}`, text);
+}
+
+function chanceRow(r, rows) {
+    const key = classKey(r.school, r.cls);
+    const li = el("li", `chance level-row-${r.level}`);
+    li.dataset.key = key;
+
+    const tick = el("input");
+    tick.type = "checkbox";
+    tick.checked = chancesState.wishes.includes(key);
+    tick.setAttribute("aria-label", `Добави в „Моите желания“: ${r.cls.name}, ${r.school.name}`);
+    tick.addEventListener("change", () => toggleWish(key, tick.checked, rows));
+
+    const main = el("div", "chance-main");
+    const schoolLink = el("button", "link-button", r.school.name);
+    schoolLink.type = "button";
+    schoolLink.addEventListener("click", () => openSchool(r.school.id));
+    main.append(el("span", "chance-class", r.cls.name), schoolLink, el("p", "chance-detail", chanceDetail(r)));
+    const hist = historyText(r);
+    if (hist) main.append(el("p", "chance-history", hist));
+
+    li.append(tick, main, levelBadge(r));
+    return li;
+}
+
+function chanceDetail(r) {
+    const year = data.meta.minScores.year;
+    const min = `мин. ${year} г.: ${formatPoints(r.cls.minScore)} т.`;
+    if (r.level === "aptitude") return `Балът включва изпит за проверка на способностите – не може да се изчисли тук; ${min}`;
+    if (r.level === "unknown") return `Формулата за бала не е в данните; ${min}`;
+    if (r.level === "missing") return `Нужна е оценка по: ${r.missing.join(", ").toLocaleLowerCase("bg")}; ${min}`;
+    const [s1, s2] = r.cls.certificateSubjects.map(s => s.toLocaleLowerCase("bg"));
+    return `Твоят бал: ${formatPoints(r.score.total)} т. (НВО ${r.cls.weights.bel} × БЕЛ + ${r.cls.weights.math} × мат. = ${formatPoints(r.score.nvo)}; ` +
+        `${s1} и ${s2} = ${r.score.certificate}) · ${min}`;
+}
+
+function historyText(r) {
+    if (!r.history.length) return "";
+    const list = r.history.map(h => `${h.year} – ${formatPoints(h.minScore)}`).join(", ");
+    const harder = r.harderYears?.length && r.diff >= EDGE_MARGIN
+        ? ` Внимание: през ${r.harderYears.join(", ")} г. минимумът е бил по-висок или на по-малко от ${EDGE_MARGIN} т. от бала ти.` : "";
+    return `Същата паралелка в предходни години: ${list} т.${harder}`;
+}
+
+chancesForm.addEventListener("submit", e => { e.preventDefault(); showChances(); });
+chancesForm.addEventListener("reset", () => setTimeout(() => {
+    chancesState.shown = false;
+    chancesResult.replaceChildren();
+    saveChances();
+}));
+// След първото показване списъкът се обновява при всяка промяна.
+chancesForm.addEventListener("change", () => { saveChances(); if (chancesState.shown) showChances({ quiet: true }); });
+chancesForm.addEventListener("input", e => {
+    saveChances();
+    if (chancesState.shown && e.target.tagName === "INPUT") showChances({ quiet: true });
+});
+
 /* ---------- Филтри и източници ---------- */
 
 function fillFilters() {
@@ -572,6 +838,8 @@ async function init() {
     fillStaticOptions();
     fillSources();
     loadForm();
+    fillChancesForm();
+    loadChances();
     renderSchools();
     syncDialogWithHash();
     window.addEventListener("hashchange", syncDialogWithHash);

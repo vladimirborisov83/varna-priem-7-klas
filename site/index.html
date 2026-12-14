@@ -31,6 +31,7 @@
     <nav aria-label="Основни раздели">
         <a href="#schools">Училища</a>
         <a href="#calculator">Калкулатор</a>
+        <a href="#chances">Къде мога да вляза?</a>
         <a href="#sources">Източници</a>
     </nav>
 </header>
@@ -131,6 +132,45 @@
         <p class="hint">
             Калкулаторът е ориентир, а не официално изчисление. Не включва трети НВО, изпит за способности
             и точки от олимпиади. Минималните балове се променят всяка година.
+        </p>
+    </section>
+
+    <section id="chances" class="panel" aria-labelledby="chances-heading">
+        <h2 id="chances-heading">Къде мога да вляза?</h2>
+        <p class="muted">
+            Въведи резултатите от НВО и оценките от свидетелството. Балът се изчислява за <strong>всяка паралелка</strong>
+            по нейната формула и се сравнява с минималния ѝ бал. Отметни паралелките, които те интересуват –
+            те влизат в „Моите желания“, където можеш да ги подредиш.
+        </p>
+
+        <form id="chances-form" class="calc-grid" novalidate>
+            <div class="field">
+                <label for="chances-bel">НВО – Български език и литература (0–100 т.)</label>
+                <input type="text" id="chances-bel" name="bel" inputmode="decimal" autocomplete="off" required placeholder="Напр. 90 или 88,5">
+            </div>
+            <div class="field">
+                <label for="chances-math">НВО – Математика (0–100 т.)</label>
+                <input type="text" id="chances-math" name="math" inputmode="decimal" autocomplete="off" required placeholder="Напр. 85 или 91,25">
+            </div>
+            <fieldset class="full grades-fieldset">
+                <legend>Оценки от свидетелството за основно образование</legend>
+                <div id="chances-grades" class="grades-grid"></div>
+                <p class="hint">
+                    Попълни оценките, които имаш. Паралелките, за които липсва нужна оценка, ще я посочат.
+                    Отличен = 50 т., Много добър = 39 т., Добър = 26 т., Среден = 15 т.
+                </p>
+            </fieldset>
+            <div class="calc-actions full">
+                <button type="submit" class="button button-primary">Покажи паралелките</button>
+                <button type="reset" class="button button-secondary">Изчисти</button>
+            </div>
+        </form>
+
+        <div id="chances-result" class="chances-result" role="status" aria-live="polite"></div>
+
+        <p class="hint">
+            Ориентир, а не официално изчисление: минималните балове се променят всяка година и зависят от кандидатите.
+            Не включва изпит за способности, трети НВО и точки от олимпиади. Провери план-приема в РУО – Варна.
         </p>
     </section>
 
