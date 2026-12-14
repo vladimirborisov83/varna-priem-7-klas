@@ -25,7 +25,8 @@ GitHub repo `vladimirborisov83/varna-priem-7-klas` (public), live at https://vla
 
 ## Architecture (`site/`)
 
-- `data/schools.json` is the single source of truth: `meta` (update date, score year/round, sources), `types` (fixed ids + labels), `schools`. Optional per-school `classes` (name, `weights`, `certificateSubjects`, `minScore`) enable per-class comparison in the calculator; no real class data has been entered yet.
+- `data/schools.json` is the single source of truth: `meta` (update date, score year/round, sources), `types` (fixed ids + labels), `schools`. Each school has `classes` (one line each: readable `name`, `code`/`officialName` from the РУО – Варна 1st-ranking report of 14.07.2026, `minScore`, `maxScore`); the school's `minScores` range is derived from them in `prepareData` (a stored `minScores` next to `classes` is an error). `weights`/`certificateSubjects` per class are optional and not in the РУО report, so none are entered yet; the calculator then uses the user's chosen weights. Sports and arts schools have no classes (`aptitudeExam`).
+- The ranges are pinned in the test "паралелките отговарят на справката на РУО" – update it with the data for a new year.
 - `js/calc.js` and `js/schools.js` are pure (no DOM) so tests import them directly; `js/app.js` is all DOM/UI. Keep that split.
 - `prepareData()` validates the JSON (unknown type, duplicate id, min > max, invalid weights) and throws – tests run it against the real file.
 - Score text shown to users is generated from `minScores` (`scoreSummary`), never stored as prose – don't reintroduce duplicated text.

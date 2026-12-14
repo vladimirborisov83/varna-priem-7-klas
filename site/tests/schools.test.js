@@ -82,10 +82,41 @@ test("prepareData хваща грешки в данните", () => {
     assert.throws(() => prepareData({ ...base, schools: [{ ...school, type: "природо-математическа" }] }), /непознат вид/);
     assert.throws(() => prepareData({ ...base, schools: [school, school] }), /Повторено id/);
     assert.throws(() => prepareData({ ...base, schools: [{ ...school, minScores: { min: 5, max: 1 } }] }), /min > max/);
-    assert.throws(() => prepareData({ ...base, schools: [{ ...school, classes: [{ name: "A", weights: { bel: 2, math: 3 } }] }] }), /коефициенти/);
+    const withClasses = classes => prepareData({ ...base, schools: [{ ...school, classes }] });
+    assert.throws(() => withClasses([{ name: "A", minScore: 300, weights: { bel: 2, math: 3 } }]), /коефициенти/);
+    assert.throws(() => withClasses([{ name: "A" }]), /минимален бал/);
+    assert.throws(() => withClasses([{ name: "A", minScore: 300, maxScore: 200 }]), /min > max/);
+    assert.throws(() => withClasses([{ name: "A", minScore: 300 }, { name: "A", minScore: 310 }]), /повторено име/);
+    assert.throws(() => prepareData({ ...base, schools: [{ ...school, minScores: { min: 1, max: 2 }, classes: [{ name: "A", minScore: 300 }] }] }), /изчислява/);
 
-    const ok = prepareData({ ...base, schools: [{ ...school, classes: [{ name: "Информатика", weights: { bel: 1, math: 3 } }] }] });
-    assert.deepEqual(ok.schools[0].classes[0], { name: "Информатика", weights: { bel: 1, math: 3 }, certificateSubjects: [], minScore: null });
+    const ok = withClasses([{ name: "Информатика", minScore: 310.5 }, { name: "Математика", minScore: 300, maxScore: 420, weights: { bel: 1, math: 3 } }]);
+    assert.deepEqual(ok.schools[0].minScores, { min: 300, max: 310.5 });
+    assert.deepEqual(ok.schools[0].classes[0], { name: "Информатика", minScore: 310.5, weights: null, certificateSubjects: [], maxScore: null });
+});
+
+test("паралелките отговарят на справката на РУО (1. класиране 2026)", () => {
+    const total = data.schools.reduce((n, s) => n + s.classes.length, 0);
+    assert.equal(total, 139);
+    const ranges = {
+        "mg": [429.5, 474.25], "first-language": [442, 444], "fourth-language": [364.5, 438], "pushkin": [337, 356],
+        "third-pmg": [366, 428.5], "trade": [361, 417], "tourism": [205, 279], "technical": [172, 270.5],
+        "electrical": [50, 162], "textile": [89, 239.5], "forest": [50, 86], "maritime": [30, 162],
+        "construction": [60, 192], "computer": [389.5, 438], "yavorov": [30, 114.5], "karavelov": [78, 117],
+        "bozveli": [70.5, 112.5], "yoan": [357.5, 424], "preslavski": [327.5, 379.25], "bogorov": [314, 344.5],
+        "mendeleev": [180.5, 296.5], "nayden-gerov": [305.75, 312.25], "geo-milev": [303.75, 321.5],
+        "debelyanov": [291, 294.75], "elin-pelin": [124, 124]
+    };
+    for (const [id, [min, max]] of Object.entries(ranges)) {
+        assert.deepEqual(data.schools.find(s => s.id === id).minScores, { min, max }, id);
+    }
+    const mg = data.schools.find(s => s.id === "mg");
+    assert.equal(mg.classes[0].minScore, 474.25, "подредени от най-висок минимум");
+    assert.match(mg.classes[0].name, /Математически.*интензивен английски/);
+});
+
+test("търсенето намира паралелки по име", () => {
+    assert.deepEqual(ids(filterSchools(data.schools, { query: "роботика" })).sort(), ["computer", "technical"]);
+    assert.deepEqual(ids(filterSchools(data.schools, { query: "киберсигурност" })), ["bogorov"]);
 });
 
 test("normalizeText", () => {

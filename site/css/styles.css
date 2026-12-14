@@ -338,6 +338,14 @@ input:focus, select:focus { border-color: var(--blue); }
 .detail p { color: var(--text-2); }
 .dialog-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
 
+.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin: 6px 0; }
+.class-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.class-table th, .class-table td { padding: 8px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--border); }
+.class-table thead th { border-top: 0; background: var(--surface-2); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+.class-table tbody th { font-weight: normal; color: var(--text-2); }
+.class-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.class-table tbody td.num:first-of-type { font-weight: bold; color: var(--text); }
+
 /* ---------- Долна част ---------- */
 
 .site-footer { text-align: center; color: var(--muted); padding: 10px 16px 36px; font-size: 13px; }

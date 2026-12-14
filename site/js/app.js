@@ -115,6 +115,37 @@ function detail(heading, content) {
     return section;
 }
 
+/* Таблица с паралелките: бал на последния и на първия приет. */
+function classTable(school) {
+    const { year, round } = data.meta.minScores;
+    const section = el("section", "detail");
+    section.append(el("h3", null, `Паралелки и балове на приетите – ${round}. класиране ${year} г.`));
+
+    const wrap = el("div", "table-wrap");
+    const table = el("table", "class-table");
+    const head = el("tr");
+    for (const [text, cls] of [["Паралелка", null], ["Мин.", "num"], ["Макс.", "num"]]) {
+        const th = el("th", cls, text);
+        th.scope = "col";
+        head.append(th);
+    }
+    const tbody = el("tbody");
+    for (const c of school.classes) {
+        const tr = el("tr");
+        const name = el("th", null, c.name);
+        name.scope = "row";
+        name.title = `Официално: ${c.officialName ?? c.name}${c.code ? ` (код ${c.code})` : ""}`;
+        tr.append(name, el("td", "num", formatPoints(c.minScore)), el("td", "num", c.maxScore != null ? formatPoints(c.maxScore) : "–"));
+        tbody.append(tr);
+    }
+    const thead = el("thead");
+    thead.append(head);
+    table.append(thead, tbody);
+    wrap.append(table);
+    section.append(wrap, el("p", "hint", "Мин. е балът на последния приет, макс. – на първия. Не са гаранция за следващата година."));
+    return section;
+}
+
 function openSchool(id, { updateHash = true } = {}) {
     const school = schoolsById.get(id);
     if (!school) return;
@@ -151,6 +182,7 @@ function openSchool(id, { updateHash = true } = {}) {
         el("p", "muted", school.typeName),
         detail("За училището", school.description),
         highlights,
+        ...(school.classes.length ? [classTable(school)] : []),
         detail("Прием след 7. клас", school.admission),
         detail("За бала", scoreSummary(school, data.meta)),
         actions
@@ -204,7 +236,7 @@ function updateClassField() {
     const school = currentSchool();
     const classes = school?.classes ?? [];
     f.cls.replaceChildren(option("", "Не съм избрал(а) – сравни с всички паралелки"),
-        ...classes.map((c, i) => option(String(i), c.name)));
+        ...classes.map((c, i) => option(String(i), `${c.name} – мин. ${formatPoints(c.minScore)} т.`)));
     f.classField.hidden = classes.length === 0;
     applyClassDefaults();
 }
@@ -214,7 +246,8 @@ function applyClassDefaults() {
     const [s1, s2] = cls?.certificateSubjects ?? [];
     f.grade1Label.textContent = `Оценка от свидетелството – ${s1 ?? "1-ви предмет"}`;
     f.grade2Label.textContent = `Оценка от свидетелството – ${s2 ?? "2-ри предмет"}`;
-    if (cls) f.weights.value = findPreset(cls.weights.bel, cls.weights.math).id;
+    // Справката на РУО няма коефициенти; ако за паралелката са въведени, задаваме ги.
+    if (cls?.weights) f.weights.value = findPreset(cls.weights.bel, cls.weights.math).id;
 }
 
 function selectCalcSchool(id) {
@@ -271,10 +304,20 @@ function calculate() {
     ];
 
     const cls = currentClass();
-    if (cls?.minScore != null) {
+    const year = data.meta.minScores.year;
+    if (cls) {
         out.push(verdictForClass(score.total, cls));
+        if (cls.maxScore != null) {
+            out.push(rangeViz(score.total, { min: cls.minScore, max: cls.maxScore },
+                `Оцветено: баловете на приетите в паралелката през ${year} г. (${formatRange({ min: cls.minScore, max: cls.maxScore })} т.); чертичката е твоят бал (${formatPoints(score.total)} т.).`));
+        }
+        if (!cls.weights) {
+            out.push(el("p", "hint", "Коефициентите на НВО за тази паралелка не са в данните. Провери ги в план-приема и ги избери по-горе – могат да променят бала с десетки точки."));
+        }
     } else if (school.minScores) {
-        out.push(verdictForRange(score.total, school), rangeViz(score.total, school.minScores));
+        out.push(verdictForRange(score.total, school), rangeViz(score.total, school.minScores,
+            `Оцветено: минималните балове на паралелките през ${year} г. (${formatRange(school.minScores)} т.); чертичката е твоят бал (${formatPoints(score.total)} т.).`));
+        if (school.classes.length) out.push(el("p", "hint", "За по-точно сравнение избери паралелка по-горе."));
     } else {
         out.push(el("p", "verdict verdict-within", "За това училище няма въведени минимални балове за сравнение."));
     }
@@ -292,9 +335,10 @@ function verdictForClass(total, cls) {
     const { level, diff } = assessAgainstMinimum(total, cls.minScore);
     const min = formatPoints(cls.minScore);
     const d = formatPoints(Math.abs(diff));
-    if (level === "above") return verdict(level, "Над миналогодишния минимум", `С ${d} т. над минималния бал за „${cls.name}“ през ${year} г. (${min} т.).`);
-    if (level === "below") return verdict(level, "Под миналогодишния минимум", `С ${d} т. под минималния бал за „${cls.name}“ през ${year} г. (${min} т.).`);
-    return verdict(level, `На ръба (±${EDGE_MARGIN} т.)`, `${diff >= 0 ? "Над" : "Под"} минималния бал за „${cls.name}“ през ${year} г. (${min} т.) с ${d} т. Малка промяна в минимума решава.`);
+    const of = `минималния бал на паралелката през ${year} г. (${min} т.)`;
+    if (level === "above") return verdict(level, "Над миналогодишния минимум", `С ${d} т. над ${of}.`);
+    if (level === "below") return verdict(level, "Под миналогодишния минимум", `С ${d} т. под ${of}.`);
+    return verdict(level, `На ръба (±${EDGE_MARGIN} т.)`, `${diff >= 0 ? "Над" : "Под"} ${of} с ${d} т. Малка промяна в минимума решава.`);
 }
 
 function verdictForRange(total, school) {
@@ -319,8 +363,8 @@ function verdictForRange(total, school) {
     }
 }
 
-/* Лента: оцветеният участък е диапазонът на минималните балове, чертичката е твоят бал. */
-function rangeViz(total, { min, max }) {
+/* Лента: оцветеният участък е диапазонът (min–max), чертичката е твоят бал. */
+function rangeViz(total, { min, max }, caption) {
     const axisMin = Math.max(0, Math.floor((Math.min(min, total) - 20) / 10) * 10);
     const axisMax = Math.min(MAX_SCORE, Math.ceil((Math.max(max, total) + 20) / 10) * 10);
     const pos = v => ((v - axisMin) / (axisMax - axisMin)) * 100;
@@ -339,8 +383,7 @@ function rangeViz(total, { min, max }) {
     labels.setAttribute("aria-hidden", "true");
     labels.append(el("span", null, String(axisMin)), el("span", null, String(axisMax)));
 
-    wrap.append(track, labels, el("p", "range-caption",
-        `Оцветено: минимални балове ${formatRange({ min, max })} т. по паралелки; чертичката е твоят бал (${formatPoints(total)} т.).`));
+    wrap.append(track, labels, el("p", "range-caption", caption));
     return wrap;
 }
 

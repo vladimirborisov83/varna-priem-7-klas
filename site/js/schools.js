@@ -14,21 +14,35 @@ export function prepareData(data) {
         if (ids.has(s.id)) throw new Error(`Повторено id: ${s.id}`);
         ids.add(s.id);
         if (!types.has(s.type)) throw new Error(`${s.id}: непознат вид „${s.type}“`);
-        if (s.minScores && !(s.minScores.min <= s.minScores.max)) throw new Error(`${s.id}: min > max`);
-
+        const names = new Set();
         const classes = (s.classes ?? []).map(c => {
-            if (!findPreset(c.weights?.bel, c.weights?.math)) throw new Error(`${s.id} / ${c.name}: невалидни коефициенти`);
-            return { certificateSubjects: [], minScore: null, ...c };
+            const where = `${s.id} / ${c.name}`;
+            if (names.has(c.name)) throw new Error(`${where}: повторено име на паралелка`);
+            names.add(c.name);
+            if (!Number.isFinite(c.minScore)) throw new Error(`${where}: липсва минимален бал`);
+            if (c.maxScore != null && !(c.minScore <= c.maxScore)) throw new Error(`${where}: min > max`);
+            // Коефициентите не са в справката на РУО; ако са въведени, трябва да са допустими.
+            if (c.weights && !findPreset(c.weights.bel, c.weights.math)) throw new Error(`${where}: невалидни коефициенти`);
+            return { weights: null, certificateSubjects: [], maxScore: null, ...c };
         });
+
+        // Диапазонът на училището се изчислява от паралелките – един източник на истина.
+        let minScores = s.minScores ?? null;
+        if (classes.length) {
+            if (s.minScores) throw new Error(`${s.id}: minScores се изчислява от паралелките – премахни го`);
+            const mins = classes.map(c => c.minScore);
+            minScores = { min: Math.min(...mins), max: Math.max(...mins) };
+        }
+        if (minScores && !(minScores.min <= minScores.max)) throw new Error(`${s.id}: min > max`);
 
         return {
             aliases: [],
             image: null,
             website: "",
             admission: "Провери актуалните паралелки, места и формулата за балообразуване в официалния план-прием.",
-            minScores: null,
             aptitudeExam: false,
             ...s,
+            minScores,
             classes,
             typeName: types.get(s.type).name
         };
