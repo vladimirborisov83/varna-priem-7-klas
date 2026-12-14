@@ -201,8 +201,10 @@ input:focus, select:focus { border-color: var(--blue); }
 }
 
 .school-content { padding: 16px; display: flex; flex-direction: column; flex: 1; }
-.school-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
-.school-type { color: var(--muted); font-size: 13px; font-weight: bold; }
+/* Без пренасяне: баджът с бала е винаги горе вдясно; дълъг вид училище се пренася на 2 реда до него. */
+.school-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
+.school-type { color: var(--muted); font-size: 13px; font-weight: bold; min-width: 0; line-height: 1.5; }
+.school-meta .badge { flex-shrink: 0; margin-left: auto; }
 .badge {
     font-size: 12px;
     font-weight: bold;
