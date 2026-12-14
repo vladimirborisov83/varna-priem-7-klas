@@ -103,8 +103,8 @@ test("prepareData хваща грешки в данните", () => {
     assert.deepEqual(h.schools[0].history.map(x => [x.year, x.minScores]), [[2025, { min: 250, max: 310 }], [2024, { min: 300, max: 300 }]]);
 });
 
-test("предходните години отговарят на архивните справки на РУО (1. класиране 2025 и 2024)", () => {
-    assert.deepEqual(data.meta.history.map(h => h.year), [2025, 2024]);
+test("предходните години отговарят на архивните справки на РУО (1. класиране 2022–2025)", () => {
+    assert.deepEqual(data.meta.history.map(h => h.year), [2025, 2024, 2023, 2022]);
     for (const h of data.meta.history) {
         assert.match(h.url, /^https:\/\/web\.archive\.org\//);
         assert.ok(data.meta.sources.some(s => s.url === h.url), `${h.year}: справката липсва в източниците`);
@@ -112,15 +112,22 @@ test("предходните години отговарят на архивни
     const count = year => data.schools.reduce((n, s) => n + (s.history.find(h => h.year === year)?.classes.length ?? 0), 0);
     assert.equal(count(2025), 123);
     assert.equal(count(2024), 120);
+    assert.equal(count(2023), 127);
+    assert.equal(count(2022), 122);
     for (const s of data.schools.filter(s => s.classes.length)) {
-        assert.deepEqual(s.history.map(h => h.year), [2025, 2024], s.id);
+        assert.deepEqual(s.history.map(h => h.year), [2025, 2024, 2023, 2022], s.id);
     }
     const mg = data.schools.find(s => s.id === "mg");
     assert.deepEqual(yearRanges(mg, data.meta), [
-        { year: 2026, min: 429.5, max: 474.25 }, { year: 2025, min: 442.5, max: 477.5 }, { year: 2024, min: 464, max: 477 }
+        { year: 2026, min: 429.5, max: 474.25 }, { year: 2025, min: 442.5, max: 477.5 }, { year: 2024, min: 464, max: 477 },
+        { year: 2023, min: 432.75, max: 471 }, { year: 2022, min: 442.25, max: 493.5 }
     ]);
     const firstLang = data.schools.find(s => s.id === "first-language");
     assert.deepEqual(firstLang.history[0].minScores, { min: 444, max: 452 });
+    // Четими имена без съкращенията от справката (ИИЧЕ, профил. предм. …)
+    for (const s of data.schools) for (const h of s.history) for (const c of h.classes) {
+        assert.doesNotMatch(c.name, /_|ИИЧЕ|РИЧЕ|профил\.|предм/, `${s.id}/${h.year}: ${c.name}`);
+    }
     assert.deepEqual(yearRanges(data.schools.find(s => s.id === "sports"), data.meta), []);
 });
 
