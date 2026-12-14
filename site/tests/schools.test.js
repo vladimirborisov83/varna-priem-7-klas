@@ -38,7 +38,8 @@ test("всяко училище се намира при филтриране п
 test("търсене по съкращения", () => {
     assert.deepEqual(ids(filterSchools(data.schools, { query: "ВТГ" })), ["trade"]);
     assert.deepEqual(ids(filterSchools(data.schools, { query: "3. ПМГ" })), ["third-pmg"]);
-    assert.deepEqual(ids(filterSchools(data.schools, { query: "ег" })).sort(), ["first-language", "fourth-language"]);
+    assert.deepEqual(ids(filterSchools(data.schools, { query: "ег" })).sort(), ["first-language", "fourth-language", "yoan"]);
+    assert.deepEqual(ids(filterSchools(data.schools, { query: "Пета езикова" })), ["yoan"]);
     assert.ok(ids(filterSchools(data.schools, { query: "мг" })).includes("mg"));
 });
 
