@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кандидатстване след 7. клас – Варна</title>
+<meta name="description" content="Училищата във Варна след 7. клас: специалности, минимални балове от последното класиране и ориентировъчен калкулатор на бала. Неофициален справочник.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#17477d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="bg_BG">
+<meta property="og:title" content="Кандидатстване след 7. клас – Варна">
+<meta property="og:description" content="Училища, минимални балове и калкулатор на бала за прием след 7. клас във Варна.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="data/schools.json" as="fetch" type="application/json" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Към съдържанието</a>
+
+<header class="site-header">
+    <h1>Кандидатстване след 7. клас – Варна</h1>
+    <p>Разгледай училищата, специалностите и минималните балове и пресметни ориентировъчно своя бал.</p>
+    <nav aria-label="Основни раздели">
+        <a href="#schools">Училища</a>
+        <a href="#calculator">Калкулатор</a>
+        <a href="#sources">Източници</a>
+    </nav>
+</header>
+
+<main id="main" class="container">
+    <section id="schools" aria-labelledby="schools-heading">
+        <h2 id="schools-heading">Училища във Варна</h2>
+
+        <form class="controls" role="search" aria-label="Търсене и филтриране на училища">
+            <div class="field">
+                <label for="search">Търсене</label>
+                <input type="search" id="search" name="q" placeholder="Име, съкращение (ВТГ, ПМГ), специалност…" autocomplete="off">
+            </div>
+            <div class="field">
+                <label for="type-filter">Вид училище</label>
+                <select id="type-filter" name="type">
+                    <option value="all">Всички видове</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="sort">Подредба</label>
+                <select id="sort" name="sort"></select>
+            </div>
+        </form>
+
+        <div class="results-line">
+            <p id="results-count" aria-live="polite">Зареждане на училищата…</p>
+            <button type="button" class="button button-secondary" id="clear-filters">Изчисти филтрите</button>
+        </div>
+
+        <div id="school-grid" class="school-grid"></div>
+        <noscript><p class="notice notice-error">За търсенето и калкулатора е нужен JavaScript.</p></noscript>
+    </section>
+
+    <section id="calculator" class="panel" aria-labelledby="calculator-heading">
+        <h2 id="calculator-heading">Калкулатор за ориентировъчен бал</h2>
+        <p class="muted">
+            Балът е сбор от точките от НВО по БЕЛ и математика, умножени по коефициентите на паралелката,
+            и точките за две оценки от свидетелството. Коефициентите и двата предмета се определят от
+            всяко училище <strong>за всяка паралелка поотделно</strong> – провери ги в план-приема.
+        </p>
+
+        <form id="calc-form" class="calc-grid" novalidate>
+            <div class="field full">
+                <label for="calc-school">Училище</label>
+                <select id="calc-school" name="school" required>
+                    <option value="">Избери училище…</option>
+                </select>
+            </div>
+
+            <div class="field full" id="calc-class-field" hidden>
+                <label for="calc-class">Паралелка</label>
+                <select id="calc-class" name="class">
+                    <option value="">Не съм избрал(а) – сравни с всички паралелки</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label for="calc-weights">Коефициенти на НВО</label>
+                <select id="calc-weights" name="weights" aria-describedby="calc-weights-hint"></select>
+                <p class="hint" id="calc-weights-hint">Най-често и двата резултата се удвояват. Някои паралелки утрояват единия.</p>
+            </div>
+
+            <div class="field">
+                <label for="calc-bel">НВО – Български език и литература (0–100 т.)</label>
+                <input type="text" id="calc-bel" name="bel" inputmode="decimal" autocomplete="off" required placeholder="Напр. 90 или 88,5">
+            </div>
+            <div class="field">
+                <label for="calc-math">НВО – Математика (0–100 т.)</label>
+                <input type="text" id="calc-math" name="math" inputmode="decimal" autocomplete="off" required placeholder="Напр. 85 или 91,25">
+            </div>
+
+            <div class="field">
+                <label for="calc-grade1" id="calc-grade1-label">Оценка от свидетелството – 1-ви предмет</label>
+                <select id="calc-grade1" name="grade1" required aria-describedby="calc-grades-hint">
+                    <option value="">Избери оценка…</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="calc-grade2" id="calc-grade2-label">Оценка от свидетелството – 2-ри предмет</label>
+                <select id="calc-grade2" name="grade2" required aria-describedby="calc-grades-hint">
+                    <option value="">Избери оценка…</option>
+                </select>
+            </div>
+            <p class="hint full" id="calc-grades-hint">
+                Двата предмета не са задължително математика и БЕЛ – може да са информатика, физика, чужд език и др.
+                Отличен = 50 т., Много добър = 39 т., Добър = 26 т., Среден = 15 т.
+            </p>
+
+            <div class="calc-actions full">
+                <button type="submit" class="button button-primary">Изчисли бала</button>
+                <button type="reset" class="button button-secondary">Изчисти</button>
+            </div>
+        </form>
+
+        <div id="calc-result" class="calc-result" role="status" aria-live="polite"></div>
+
+        <p class="hint">
+            Калкулаторът е ориентир, а не официално изчисление. Не включва трети НВО, изпит за способности
+            и точки от олимпиади. Минималните балове се променят всяка година.
+        </p>
+    </section>
+
+    <section id="sources" class="panel" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Източници и актуалност</h2>
+        <p id="data-info" class="muted"></p>
+        <ul id="source-list" class="source-list"></ul>
+    </section>
+</main>
+
+<dialog id="school-dialog" class="school-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header">
+        <h2 id="dialog-title"></h2>
+        <button type="button" class="dialog-close" id="dialog-close" aria-label="Затвори">&times;</button>
+    </div>
+    <div class="dialog-body" id="dialog-body"></div>
+</dialog>
+
+<footer class="site-footer">
+    <p><strong>Неофициален сайт.</strong> Информацията е с ориентировъчна цел. Условията за прием проверявай в официалния план-прием и класиранията на РУО – Варна и на сайтовете на училищата.</p>
+</footer>
+</body>
+</html>

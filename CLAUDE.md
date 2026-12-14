@@ -1,0 +1,37 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+A static Bulgarian-language site, "Кандидатстване след 7. клас – Варна": schools in Varna that admit after 7th grade, their minimum admission scores (бал), and an approximate score calculator. No framework, no build step, no runtime dependencies.
+
+`ANALIZ.md` is the review (in Bulgarian) that drove the current version: bug list, the legal formula (Наредба № 10, чл. 57–59), and improvement proposals.
+
+## Layout
+
+- `site/` – **the current version**. Work here unless told otherwise. See `site/README.md` for the data-update workflow.
+- `archive/` – the older single-file versions (`index.html`, `index.2.html`, `index_reordered.html`) and the original full-size photos they use. Kept for reference and as the image source; don't edit the old pages.
+
+## Commands (run in `site/`)
+
+- `npm test` – `node --test`, no packages to install. Single file: `node --test tests/calc.test.js`. Single test: `node --test --test-name-pattern="ВТГ"`.
+- `npm start` – serves on :8000 via `npx serve`. The page `fetch()`es `data/schools.json` and uses ES modules, so it **does not work from `file://`**; use a server (or VS Code Live Server).
+- `pwsh tools/optimize-images.ps1 -Source ../archive -Destination images -Quality 72` – regenerates `images/<name>-600.jpg` / `-1200.jpg` from originals (System.Drawing; no Python/ImageMagick on this machine).
+
+## Architecture (`site/`)
+
+- `data/schools.json` is the single source of truth: `meta` (update date, score year/round, sources), `types` (fixed ids + labels), `schools`. Optional per-school `classes` (name, `weights`, `certificateSubjects`, `minScore`) enable per-class comparison in the calculator; no real class data has been entered yet.
+- `js/calc.js` and `js/schools.js` are pure (no DOM) so tests import them directly; `js/app.js` is all DOM/UI. Keep that split.
+- `prepareData()` validates the JSON (unknown type, duplicate id, min > max, invalid weights) and throws – tests run it against the real file.
+- Score text shown to users is generated from `minScores` (`scoreSummary`), never stored as prose – don't reintroduce duplicated text.
+- Calculator: total = НВО БЕЛ × w + НВО мат × w + points for two certificate grades (6→50, 5→39, 4→26, 3→15); weights limited to 2+2, 3+1, 1+3 (max 500). Schools with `aptitudeExam` get a notice instead of a number.
+- Details window is a native `<dialog>`; deep link `#school-<id>`, parsed with `parseSchoolHash` (tolerates malformed URI).
+- All DOM text goes through `textContent` (the `el()` helper) – no `innerHTML`.
+
+## Conventions
+
+- All user-visible text is Bulgarian; numbers use a decimal comma (`formatPoints`, Intl `bg-BG`). Score inputs are `type="text" inputmode="decimal"` and accept `,` or `.`.
+- A test rejects words mixing Latin and Cyrillic letters (an easy typo); keep it passing.
+- Keep the disclaimers: unofficial site, scores are approximate, check РУО – Варна.
+- Image names: lowercase, referenced in JSON without size/extension.

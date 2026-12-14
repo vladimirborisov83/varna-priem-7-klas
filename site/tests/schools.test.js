@@ -1,0 +1,104 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { prepareData, filterSchools, sortSchools, scoreSummary, parseSchoolHash, normalizeText } from "../js/schools.js";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const raw = JSON.parse(readFileSync(root + "data/schools.json", "utf8"));
+const data = prepareData(raw);
+const ids = list => list.map(s => s.id);
+
+test("реалните данни минават проверката", () => {
+    assert.equal(data.schools.length, 20);
+    for (const s of data.schools) {
+        if (s.minScores) assert.ok(s.minScores.min <= s.minScores.max, s.id);
+        if (s.aptitudeExam) assert.equal(s.minScores, null, `${s.id}: с изпит, но с минимален бал`);
+        assert.ok(s.specialties.length > 0, s.id);
+    }
+});
+
+test("всяка снимка съществува в двата размера, с малки букви", () => {
+    for (const s of data.schools) {
+        assert.equal(s.image, s.image.toLowerCase(), s.id);
+        for (const size of [600, 1200]) {
+            assert.ok(existsSync(`${root}images/${s.image}-${size}.jpg`), `${s.image}-${size}.jpg`);
+        }
+    }
+    for (const f of readdirSync(root + "images")) assert.equal(f, f.toLowerCase(), f);
+});
+
+test("всяко училище се намира при филтриране по собствения си вид (бъг с Трета ПМГ)", () => {
+    for (const s of data.schools) {
+        assert.ok(ids(filterSchools(data.schools, { type: s.type })).includes(s.id), s.id);
+    }
+    assert.deepEqual(ids(filterSchools(data.schools, { type: "science-math" })), ["third-pmg"]);
+});
+
+test("търсене по съкращения", () => {
+    assert.deepEqual(ids(filterSchools(data.schools, { query: "ВТГ" })), ["trade"]);
+    assert.deepEqual(ids(filterSchools(data.schools, { query: "3. ПМГ" })), ["third-pmg"]);
+    assert.deepEqual(ids(filterSchools(data.schools, { query: "ег" })).sort(), ["first-language", "fourth-language"]);
+    assert.ok(ids(filterSchools(data.schools, { query: "мг" })).includes("mg"));
+});
+
+test("търсене с няколко думи в произволен ред, без значение от кавички", () => {
+    assert.deepEqual(ids(filterSchools(data.schools, { query: "пушкин езиково" })), ["pushkin"]);
+    assert.deepEqual(ids(filterSchools(data.schools, { query: "„Яворов“" })), ["yavorov"]);
+    assert.equal(filterSchools(data.schools, { query: "несъществуващо" }).length, 0);
+    assert.equal(filterSchools(data.schools, { query: "   " }).length, 20);
+});
+
+test("подредба по минимален бал; училищата без данни са накрая", () => {
+    const top = sortSchools(data.schools, "top-desc");
+    assert.equal(top[0].id, "mg");
+    assert.deepEqual(ids(top.slice(-2)).sort(), ["dobri-hristov", "sports"]);
+
+    const entry = sortSchools(data.schools, "entry-asc");
+    assert.equal(entry[0].minScores.min, 30);
+    assert.deepEqual(ids(entry.slice(-2)).sort(), ["dobri-hristov", "sports"]);
+
+    assert.deepEqual(ids(sortSchools(data.schools, "default")), ids(data.schools));
+    assert.notEqual(sortSchools(data.schools, "name"), data.schools, "не мутира оригинала");
+});
+
+test("текстът за бала се генерира от числата", () => {
+    const mg = data.schools.find(s => s.id === "mg");
+    assert.match(scoreSummary(mg, data.meta), /През 2026 г\. .* между 429,5 и 474,25 т\./);
+    const sports = data.schools.find(s => s.id === "sports");
+    assert.match(scoreSummary(sports, data.meta), /изпит/);
+});
+
+test("адрес #school-… се разчита безопасно", () => {
+    assert.equal(parseSchoolHash("#school-mg"), "mg");
+    assert.equal(parseSchoolHash("#school-%E0"), null);
+    assert.equal(parseSchoolHash("#calculator"), null);
+});
+
+test("prepareData хваща грешки в данните", () => {
+    const base = { meta: raw.meta, types: raw.types };
+    const school = { id: "x", name: "X", type: "secondary", image: "x", description: "", specialties: ["a"] };
+    assert.throws(() => prepareData({ ...base, schools: [{ ...school, type: "природо-математическа" }] }), /непознат вид/);
+    assert.throws(() => prepareData({ ...base, schools: [school, school] }), /Повторено id/);
+    assert.throws(() => prepareData({ ...base, schools: [{ ...school, minScores: { min: 5, max: 1 } }] }), /min > max/);
+    assert.throws(() => prepareData({ ...base, schools: [{ ...school, classes: [{ name: "A", weights: { bel: 2, math: 3 } }] }] }), /коефициенти/);
+
+    const ok = prepareData({ ...base, schools: [{ ...school, classes: [{ name: "Информатика", weights: { bel: 1, math: 3 } }] }] });
+    assert.deepEqual(ok.schools[0].classes[0], { name: "Информатика", weights: { bel: 1, math: 3 }, certificateSubjects: [], minScore: null });
+});
+
+test("normalizeText", () => {
+    assert.equal(normalizeText("  СУ „Пейо К. Яворов“ "), "су пейо к яворов");
+});
+
+test("няма думи със смесени латински и кирилски букви в текстовете", () => {
+    const files = ["index.html", "data/schools.json", "js/app.js", "js/calc.js", "js/schools.js"];
+    const mixed = /[A-Za-z]+[А-Яа-яЁё]|[А-Яа-яЁё]+[A-Za-z]/;
+    for (const file of files) {
+        readFileSync(root + file, "utf8").split("\n").forEach((line, i) => {
+            for (const word of line.split(/[^A-Za-zА-Яа-яЁё]+/)) {
+                assert.ok(!mixed.test(word), `${file}:${i + 1}: „${word}“`);
+            }
+        });
+    }
+});

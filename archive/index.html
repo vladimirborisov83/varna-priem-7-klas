@@ -1,0 +1,1305 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Кандидатстване след 7. клас – Варна</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+header {
+    background: linear-gradient(135deg, #123b70, #2563a6);
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 17px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 25px 20px;
+}
+
+/* ТЪРСАЧКА */
+
+.filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    flex: 1;
+    min-width: 220px;
+}
+
+/* КАРТИ */
+
+.school-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.school-card {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.school-card h3 {
+    color: #17477d;
+    font-size: 19px;
+}
+
+.school-card p {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+.school-type {
+    color: #2563a6;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 12px 16px;
+    background: #2563a6;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #17477d;
+}
+
+.school-card button {
+    margin-top: auto;
+}
+
+/* МОДАЛЕН ПРОЗОРЕЦ */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal-content {
+    background: white;
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 28px;
+    border-radius: 14px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: #dc2626;
+    padding: 7px 12px;
+    font-size: 20px;
+}
+
+.modal-content h2 {
+    color: #17477d;
+    margin: 10px 40px 10px 0;
+}
+
+.modal-content h3 {
+    margin-top: 20px;
+    margin-bottom: 8px;
+    color: #17477d;
+}
+
+.modal-content p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.modal-image-container {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.modal-image-container img {
+    display: block;
+    width: 100%;
+    max-height: 380px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+#imageError {
+    display: none;
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.website-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #2563a6;
+    font-weight: bold;
+}
+
+/* КАЛКУЛАТОР */
+
+.calculator {
+    background: white;
+    margin-top: 40px;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.calculator h2 {
+    color: #17477d;
+    margin-bottom: 12px;
+    font-size: 25px;
+}
+
+.calculator-description {
+    color: #64748b;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group select,
+.form-group input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+}
+
+.formula-box {
+    background: #eff6ff;
+    border-left: 5px solid #2563a6;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.formula-box h3 {
+    color: #17477d;
+    margin-bottom: 12px;
+}
+
+.formula-line {
+    margin: 8px 0;
+    font-size: 16px;
+}
+
+.calculate-button {
+    width: 100%;
+    padding: 15px;
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.result-box {
+    display: none;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    padding: 22px;
+    margin-top: 25px;
+}
+
+.result-box h3 {
+    color: #047857;
+    margin-bottom: 15px;
+}
+
+.result-total {
+    font-size: 36px;
+    font-weight: bold;
+    color: #047857;
+    margin: 15px 0;
+}
+
+.result-line {
+    margin: 10px 0;
+    font-size: 16px;
+}
+
+.error-message {
+    color: #dc2626;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.warning {
+    margin-top: 18px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ФУТЪР */
+
+footer {
+    margin-top: 40px;
+    background: #123b70;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* МОБИЛНА ВЕРСИЯ */
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .modal-content {
+        padding: 20px;
+        margin: 15px auto;
+    }
+
+    .calculator {
+        padding: 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Кандидатстване след 7. клас</h1>
+    <p>Открий подходящото училище за теб във Варна</p>
+</header>
+
+<main class="container">
+
+    <!-- ТЪРСАЧКА -->
+
+    <div class="filters">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Търси училище..."
+            oninput="filterSchools()"
+        >
+
+        <select id="typeFilter" onchange="filterSchools()">
+
+            <option value="Всички">Всички училища</option>
+            <option value="Математическа гимназия">Математическа гимназия</option>
+            <option value="Езикова гимназия">Езикова гимназия</option>
+            <option value="Професионална гимназия">Професионална гимназия</option>
+            <option value="Средно училище">Средно училище</option>
+            <option value="Спортно училище">Спортно училище</option>
+            <option value="Училище по изкуствата">Училище по изкуствата</option>
+
+        </select>
+
+    </div>
+
+    <!-- УЧИЛИЩА -->
+
+    <div class="school-grid" id="schoolGrid"></div>
+
+    <!-- КАЛКУЛАТОР -->
+
+    <section class="calculator">
+
+        <h2>Калкулатор за бал след 7. клас</h2>
+
+        <p class="calculator-description">
+            Избери училище и въведи резултатите си от НВО
+            и оценките от свидетелството, за да изчислиш примерния си бал.
+        </p>
+
+        <div class="form-group">
+
+            <label for="calculatorSchool">
+                1. Избери училище:
+            </label>
+
+            <select id="calculatorSchool" onchange="updateFormula()">
+
+                <option value="">-- Избеи училище --</option>
+
+            </select>
+
+        </div>
+
+        <div class="formula-box">
+
+            <h3>Формула за балообразуване</h3>
+
+            <div class="formula-line" id="mathFormula">
+                Математика: избери училище
+            </div>
+
+            <div class="formula-line" id="belFormula">
+                Български език: избери училище
+            </div>
+
+            <div class="formula-line" id="extraFormula">
+                Оценки от свидетелството: БЕЛ + математика
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="mathScore">
+                2. Резултат от НВО по математика:
+            </label>
+
+            <input
+                type="number"
+                id="mathScore"
+                min="0"
+                max="100"
+                step="0.01"
+                placeholder="Въведи точки от 0 до 100"
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="belScore">
+                3. Резултат от НВО по БЕЛ:
+            </label>
+
+            <input
+                type="number"
+                id="belScore"
+                min="0"
+                max="100"
+                step="0.01"
+                placeholder="Въведи точки от 0 до 100"
+            >
+
+        </div>
+
+        <!-- НОВИ ПОЛЕТА -->
+
+        <div class="form-group">
+
+            <label for="gradeBel">
+                4. Оценка от свидетелството по БЕЛ (2–6):
+            </label>
+
+            <input
+                type="number"
+                id="gradeBel"
+                min="2"
+                max="6"
+                step="0.01"
+                placeholder="от 2 до 6 "
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="gradeMath">
+                5. Оценка от свидетелството по математика (2–6):
+            </label>
+
+            <input
+                type="number"
+                id="gradeMath"
+                min="2"
+                max="6"
+                step="0.01"
+                placeholder="от 2 до 6 "
+            >
+
+        </div>
+
+        <button class="calculate-button" onclick="calculateScore()">
+            Изчисли моя бал
+        </button>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="result-box" id="resultBox">
+
+            <h3>Твоят резултат</h3>
+
+            <p id="resultSchool"></p>
+
+            <div class="result-line" id="mathResult"></div>
+
+            <div class="result-line" id="belResult"></div>
+
+            <div class="result-line" id="gradeBelResult"></div>
+
+            <div class="result-line" id="gradeMathResult"></div>
+
+            <div class="result-total" id="totalResult"></div>
+
+            <p id="resultExplanation"></p>
+
+        </div>
+
+        <p class="warning">
+            Важно: Калкулаторът използва примерни коефициенти и
+            преобразуване на оценките от свидетелството в точки.
+            Реалното балообразуване може да включва различни компоненти.
+            Проверявай формулите в официалния план-прием за съответната година.
+        </p>
+
+    </section>
+
+</main>
+
+<!-- МОДАЛЕН ПРОЗОРЕЦ -->
+
+<div class="modal" id="schoolModal" onclick="closeOutside(event)">
+
+    <div class="modal-content">
+
+        <button class="close" onclick="closeModal()">×</button>
+
+        <h2 id="modalName"></h2>
+
+        <p class="school-type" id="modalType"></p>
+
+        <div class="modal-image-container">
+
+            <img id="modalImage" src="" alt="Снимка на училището">
+
+            <p id="imageError">
+                Снимката не може да бъде заредена.
+                Снимката изобразява самото училище.
+            </p>
+
+        </div>
+
+        <h3>За училището</h3>
+        <p id="modalDescription"></p>
+
+        <h3>Прием след 7. клас</h3>
+        <p id="modalAdmission"></p>
+
+        <h3>Балообразуване</h3>
+        <p id="modalScore"></p>
+
+        <h3>Специалности</h3>
+        <p id="modalSpecialties"></p>
+
+        <a
+            id="modalWebsite"
+            class="website-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+        >
+            Посети официалния сайт
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+    <p>Информация за кандидатстване след 7. клас – Варна</p>
+</footer>
+
+
+<script>
+
+/* =====================================
+   ДАННИ ЗА УЧИЛИЩАТА
+===================================== */
+
+/*
+   mathWeight = коефициент по математика
+   belWeight = коефициент по БЕЛ
+
+   Стойностите 2 и 2 са ПРИМЕРНИ.
+*/
+
+const schools = [
+
+{
+    name: "Математическа гимназия „Д-р Петър Берон“",
+    type: "Математическа гимназия",
+    image: "matematicheska.JPG",
+    website: "https://mgvarna.bg/",
+    description: "Училище с профилирано обучение по математика, информатика и природни науки.",
+    admission: "Прием след 7. клас в профилирани паралелки.",
+    score: "Провери актуалната формула за конкретната паралелка.",
+    specialties: "Математика, информатика и природни науки.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "Първа езикова гимназия",
+    type: "Езикова гимназия",
+    image: "pyrva_ezikova.jpg",
+    website: "https://1eg.eu/",
+    description: "Езикова гимназия с обучение по чужди езици.",
+    admission: "Прием след 7. клас.",
+    score: "Провери актуалната формула за съответната паралелка.",
+    specialties: "Чуждоезиково обучение.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "IV Езикова гимназия „Фредерик Жолио-Кюри“",
+    type: "Езикова гимназия",
+    image: "chetvyrta_ezikova.jpg",
+    website: "https://4egvarna.com/",
+    description: "Гимназия с чуждоезиково обучение.",
+    admission: "Прием след 7. клас.",
+    score: "Провери актуалната формула за съответната паралелка.",
+    specialties: "Чужди езици.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "СУ за езиково обучение „Александър С. Пушкин“",
+    type: "Средно училище",
+    image: "pushkin.jpg",
+    website: "",
+    description: "Училище с езиково обучение.",
+    admission: "Провери условията за прием за съответната година.",
+    score: "Зависи от паралелката.",
+    specialties: "Езиково обучение.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "Трета природоматематическа гимназия",
+    type: "Математическа гимназия",
+    image: "treta_pmg.jpg",
+    website: "",
+    description: "Профилирано обучение в областта на математиката и природните науки.",
+    admission: "Провери актуалния прием.",
+    score: "Зависи от паралелката.",
+    specialties: "Математика и природни науки.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "Варненска търговска гимназия „Георги Стойков Раковски“",
+    type: "Професионална гимназия",
+    image: "varna_targovska.jpg",
+    website: "https://vtgvarna.com/",
+    description: "Професионално обучение в областта на икономиката и търговията.",
+    admission: "Прием след 7. клас.",
+    score: "Провери формулата за избраната специалност.",
+    specialties: "Икономика и търговия.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "ПГ по туризъм „Проф. д-р Асен Златаров“",
+    type: "Професионална гимназия",
+    image: "turizam.jpg",
+    website: "",
+    description: "Професионално обучение в сферата на туризма.",
+    admission: "Прием след 7. клас.",
+    score: "Зависи от специалността.",
+    specialties: "Туризъм, хотелиерство и ресторантьорство.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "Професионална техническа гимназия",
+    type: "Професионална гимназия",
+    image: "tehnicheska.jpg",
+    website: "",
+    description: "Техническо и професионално обучение.",
+    admission: "Провери актуалния прием.",
+    score: "Зависи от паралелката.",
+    specialties: "Технически специалности.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "Професионална гимназия по електротехника",
+    type: "Професионална гимназия",
+    image: "elektrotehnika.jpg",
+    website: "",
+    description: "Обучение в областта на електротехниката.",
+    admission: "Провери актуалния прием.",
+    score: "Зависи от паралелката.",
+    specialties: "Електротехника и електроника.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "ПГ по текстил и моден дизайн",
+    type: "Професионална гимназия",
+    image: "tekstil.jpg",
+    website: "",
+    description: "Професионално обучение в областта на текстила и модата.",
+    admission: "Провери актуалния прием.",
+    score: "Зависи от специалността.",
+    specialties: "Моден дизайн и текстил.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "ПГ по горско стопанство и дървообработване „Николай Хайтов“",
+    type: "Професионална гимназия",
+    image: "gorsko.jpg",
+    website: "",
+    description: "Професионално обучение в областта на горското стопанство и дървообработването.",
+    admission: "Провери актуалния прием.",
+    score: "Зависи от специалността.",
+    specialties: "Горско стопанство и дървообработване.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "Варненска морска гимназия „Свети Николай Чудотворец“",
+    type: "Професионална гимназия",
+    image: "morska.jpg",
+    website: "",
+    description: "Професионално обучение в морската сфера.",
+    admission: "Прием след 7. клас.",
+    score: "Зависи от паралелката.",
+    specialties: "Морски и технически специалности.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "ПГ по строителство, архитектура и геодезия „Васил Левски“",
+    type: "Професионална гимназия",
+    image: "stroitelstvo.jpg",
+    website: "",
+    description: "Обучение в областта на строителството и архитектурата.",
+    admission: "Прием след 7. клас.",
+    score: "Зависи от специалността.",
+    specialties: "Строителство, архитектура и геодезия.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "ПГ по компютърно моделиране и компютърни системи",
+    type: "Професионална гимназия",
+    image: "kompjutyrno_modelirane.jpg",
+    website: "",
+    description: "Професионално обучение в областта на компютърните технологии.",
+    admission: "Прием след 7. клас.",
+    score: "Зависи от паралелката.",
+    specialties: "Компютърни системи и моделиране.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "СУ „Пейо Крачолов Яворов“",
+    type: "Средно училище",
+    image: "yavorov.jpg",
+    website: "",
+    description: "Средно училище с различни образователни направления.",
+    admission: "Провери актуалните условия за прием.",
+    score: "Зависи от паралелката.",
+    specialties: "Общообразователни и профилирани направления.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "СУ „Любен Каравелов“",
+    type: "Средно училище",
+    image: "karavelov.jpg",
+    website: "",
+    description: "Средно училище с обучение от начален до гимназиален етап.",
+    admission: "Провери актуалния прием.",
+    score: "Зависи от паралелката.",
+    specialties: "Общообразователно обучение.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "СУ „Неофит Бозвели“",
+    type: "Средно училище",
+    image: "bozveli.jpg",
+    website: "",
+    description: "Средно училище във Варна.",
+    admission: "Провери актуалния прием.",
+    score: "Зависи от паралелката.",
+    specialties: "Общообразователно обучение.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "СУ „Йоан Екзарх“",
+    type: "Средно училище",
+    image: "yoan_exarh.jpg",
+    website: "",
+    description: "Средно училище с различни образователни направления.",
+    admission: "Провери актуалния прием.",
+    score: "Зависи от паралелката.",
+    specialties: "Общообразователно обучение.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "Спортно училище „Георги Бенковски“",
+    type: "Спортно училище",
+    image: "sportno.jpg",
+    website: "",
+    description: "Училище със спортна подготовка и общообразователно обучение.",
+    admission: "Приемът може да включва изпит за проверка на спортните способности.",
+    score: "Провери актуалните условия за прием.",
+    specialties: "Спортна подготовка.",
+    mathWeight: 2,
+    belWeight: 2
+},
+
+{
+    name: "Национално училище по изкуствата „Добри Христов“",
+    type: "Училище по изкуствата",
+    image: "dobri_hristov.jpg",
+    website: "",
+    description: "Училище с обучение в областта на музикалните и сценичните изкуства.",
+    admission: "Приемът може да включва проверка на способностите.",
+    score: "Провери актуалните условия за избраната специалност.",
+    specialties: "Музика и изкуства.",
+    mathWeight: 2,
+    belWeight: 2
+}
+
+];
+
+
+/* =====================================
+   ПОКАЗВАНЕ НА УЧИЛИЩАТА
+===================================== */
+
+function displaySchools(list) {
+
+    const grid = document.getElementById("schoolGrid");
+
+    grid.innerHTML = "";
+
+    if (list.length === 0) {
+
+        grid.innerHTML = "<p>Няма намерени училища.</p>";
+
+        return;
+
+    }
+
+    list.forEach(school => {
+
+        const originalIndex = schools.indexOf(school);
+
+        const card = document.createElement("div");
+
+        card.className = "school-card";
+
+        card.innerHTML = `
+            <h3>${school.name}</h3>
+
+            <span class="school-type">
+                ${school.type}
+            </span>
+
+            <p>${school.description}</p>
+
+            <button onclick="openModal(${originalIndex})">
+                Повече информация
+            </button>
+        `;
+
+        grid.appendChild(card);
+
+    });
+
+}
+
+
+/* =====================================
+   ФИЛТРИРАНЕ НА УЧИЛИЩАТА
+===================================== */
+
+function filterSchools() {
+
+    const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase();
+
+    const type = document
+        .getElementById("typeFilter")
+        .value;
+
+    const filtered = schools.filter(school => {
+
+        const matchesName =
+            school.name.toLowerCase().includes(search);
+
+        const matchesType =
+            type === "Всички" || school.type === type;
+
+        return matchesName && matchesType;
+
+    });
+
+    displaySchools(filtered);
+
+}
+
+
+/* =====================================
+   МОДАЛЕН ПРОЗОРЕЦ
+===================================== */
+
+function openModal(index) {
+
+    const school = schools[index];
+
+    document.getElementById("modalName").textContent =
+        school.name;
+
+    document.getElementById("modalType").textContent =
+        school.type;
+
+    document.getElementById("modalDescription").textContent =
+        school.description;
+
+    document.getElementById("modalAdmission").textContent =
+        school.admission;
+
+    document.getElementById("modalScore").textContent =
+        school.score;
+
+    document.getElementById("modalSpecialties").textContent =
+        school.specialties;
+
+    const modalImage = document.getElementById("modalImage");
+
+    const imageError = document.getElementById("imageError");
+
+    modalImage.style.display = "block";
+
+    imageError.style.display = "none";
+
+    modalImage.onerror = function() {
+
+        modalImage.style.display = "none";
+
+        imageError.style.display = "block";
+
+    };
+
+    modalImage.onload = function() {
+
+        modalImage.style.display = "block";
+
+        imageError.style.display = "none";
+
+    };
+
+    modalImage.src = school.image;
+
+    const website = document.getElementById("modalWebsite");
+
+    if (school.website) {
+
+        website.href = school.website;
+
+        website.style.display = "inline-block";
+
+    } else {
+
+        website.style.display = "none";
+
+    }
+
+    document.getElementById("schoolModal").style.display =
+        "block";
+
+}
+
+function closeModal() {
+
+    document.getElementById("schoolModal").style.display =
+        "none";
+
+}
+
+function closeOutside(event) {
+
+    if (event.target.id === "schoolModal") {
+
+        closeModal();
+
+    }
+
+}
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+
+        closeModal();
+
+    }
+
+});
+
+
+/* =====================================
+   КАЛКУЛАТОР
+===================================== */
+
+// Зареждане на училищата в падащото меню
+
+function loadCalculatorSchools() {
+
+    const select = document.getElementById("calculatorSchool");
+
+    schools.forEach((school, index) => {
+
+        const option = document.createElement("option");
+
+        option.value = index;
+
+        option.textContent = school.name;
+
+        select.appendChild(option);
+
+    });
+
+}
+
+
+// Показване на формулата
+
+function updateFormula() {
+
+    const selectedIndex =
+        document.getElementById("calculatorSchool").value;
+
+    const mathFormula =
+        document.getElementById("mathFormula");
+
+    const belFormula =
+        document.getElementById("belFormula");
+
+    const extraFormula =
+        document.getElementById("extraFormula");
+
+    document.getElementById("resultBox").style.display = "none";
+
+    document.getElementById("errorMessage").textContent = "";
+
+    if (selectedIndex === "") {
+
+        mathFormula.textContent =
+            "Математика: избери училище";
+
+        belFormula.textContent =
+            "Български език: избери училище";
+
+        extraFormula.textContent =
+            "Оценки от свидетелството: БЕЛ + математика";
+
+        return;
+
+    }
+
+    const school = schools[Number(selectedIndex)];
+
+    mathFormula.textContent =
+        "Математика: × " + school.mathWeight;
+
+    belFormula.textContent =
+        "Български език: × " + school.belWeight;
+
+    extraFormula.textContent =
+        "Оценки от свидетелството: БЕЛ + математика";
+
+}
+
+
+/* =====================================
+   ПРЕОБРАЗУВАНЕ НА ОЦЕНКА В ТОЧКИ
+===================================== */
+
+function gradeToPoints(grade) {
+
+    if (grade >= 5.50) return 50;
+
+    if (grade >= 4.50) return 39;
+
+    if (grade >= 3.50) return 26;
+
+    if (grade >= 2.50) return 15;
+
+    return 0;
+
+}
+
+
+/* =====================================
+   ИЗЧИСЛЯВАНЕ НА БАЛА
+===================================== */
+
+function calculateScore() {
+
+    const selectedIndex =
+        document.getElementById("calculatorSchool").value;
+
+    const mathInput =
+        document.getElementById("mathScore").value;
+
+    const belInput =
+        document.getElementById("belScore").value;
+
+    const gradeBelInput =
+        document.getElementById("gradeBel").value;
+
+    const gradeMathInput =
+        document.getElementById("gradeMath").value;
+
+    const errorMessage =
+        document.getElementById("errorMessage");
+
+    const resultBox =
+        document.getElementById("resultBox");
+
+    errorMessage.textContent = "";
+
+    resultBox.style.display = "none";
+
+
+    // Проверка за избрано училище
+
+    if (selectedIndex === "") {
+
+        errorMessage.textContent =
+            "Моля, избери училище.";
+
+        return;
+
+    }
+
+
+    // Проверка за празни полета
+
+    if (
+        mathInput === "" ||
+        belInput === "" ||
+        gradeBelInput === "" ||
+        gradeMathInput === ""
+    ) {
+
+        errorMessage.textContent =
+            "Моля, попълни всички полета.";
+
+        return;
+
+    }
+
+
+    // Преобразуване на въведените стойности
+
+    const math = Number(mathInput);
+
+    const bel = Number(belInput);
+
+    const gradeBel = Number(gradeBelInput);
+
+    const gradeMath = Number(gradeMathInput);
+
+
+    // Проверка на резултатите от НВО
+
+    if (
+        !Number.isFinite(math) ||
+        !Number.isFinite(bel) ||
+        math < 0 ||
+        math > 100 ||
+        bel < 0 ||
+        bel > 100
+    ) {
+
+        errorMessage.textContent =
+            "Точките от НВО трябва да бъдат между 0 и 100.";
+
+        return;
+
+    }
+
+
+    // Проверка на оценките от свидетелството
+
+    if (
+        !Number.isFinite(gradeBel) ||
+        !Number.isFinite(gradeMath) ||
+        gradeBel < 2 ||
+        gradeBel > 6 ||
+        gradeMath < 2 ||
+        gradeMath > 6
+    ) {
+
+        errorMessage.textContent =
+            "Оценките от свидетелството трябва да бъдат между 2 и 6.";
+
+        return;
+
+    }
+
+
+    // Вземане на информация за училището
+
+    const school = schools[Number(selectedIndex)];
+
+
+    // Изчисляване на точките от НВО
+
+    const mathResult = math * school.mathWeight;
+
+    const belResult = bel * school.belWeight;
+
+
+    // Преобразуване на оценките от свидетелството в точки
+
+    const belPoints = gradeToPoints(gradeBel);
+
+    const mathPoints = gradeToPoints(gradeMath);
+
+
+    // Изчисляване на общия бал
+
+    const total =
+        mathResult +
+        belResult +
+        belPoints +
+        mathPoints;
+
+
+    // Показване на резултатите
+
+    document.getElementById("resultSchool").textContent =
+        "Училище: " + school.name;
+
+
+    document.getElementById("mathResult").textContent =
+        "НВО математика: " + math + " × " +
+        school.mathWeight + " = " + mathResult.toFixed(2) + " т.";
+
+
+    document.getElementById("belResult").textContent =
+        "НВО БЕЛ: " + bel + " × " +
+        school.belWeight + " = " + belResult.toFixed(2) + " т.";
+
+
+    document.getElementById("gradeBelResult").textContent =
+        "Оценка от свидетелството по БЕЛ: " +
+        gradeBel.toFixed(2) + " = " + belPoints + " т.";
+
+
+    document.getElementById("gradeMathResult").textContent =
+        "Оценка от свидетелството по математика: " +
+        gradeMath.toFixed(2) + " = " + mathPoints + " т.";
+
+
+    document.getElementById("totalResult").textContent =
+        total.toFixed(2) + " точки";
+
+
+    document.getElementById("resultExplanation").textContent =
+        "Общият примерен бал включва резултатите от НВО " +
+        "и преобразуваните оценки от свидетелството.";
+
+
+    resultBox.style.display = "block";
+
+}
+
+
+/* =====================================
+   СТАРТИРАНЕ НА САЙТА
+===================================== */
+
+displaySchools(schools);
+
+loadCalculatorSchools();
+
+</script>
+
+</body>
+</html>

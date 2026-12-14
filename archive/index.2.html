@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Информация за училищата във Варна след 7. клас, специалности, прием и ориентировъчен калкулатор на бала.">
+<meta name="theme-color" content="#17477d">
+<title>Кандидатстване след 7. клас – Варна</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blue: #17477d;
+    --blue-dark: #10365f;
+    --blue-light: #eaf2fb;
+    --text: #1e293b;
+    --muted: #64748b;
+    --surface: #ffffff;
+    --background: #f1f5f9;
+    --border: #dbe3ec;
+    --shadow: 0 5px 18px rgba(15, 23, 42, .08);
+    --radius: 14px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.55;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button, select {
+    cursor: pointer;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
+}
+
+header {
+    background: linear-gradient(135deg, #17477d, #2563a6);
+    color: white;
+    text-align: center;
+    padding: 34px 18px;
+}
+
+header h1 {
+    font-size: clamp(25px, 4vw, 36px);
+    margin-bottom: 8px;
+}
+
+header p {
+    max-width: 760px;
+    margin: 0 auto;
+    opacity: .94;
+}
+
+.container {
+    width: min(1180px, calc(100% - 32px));
+    margin: 28px auto;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.intro h2 {
+    color: var(--blue);
+    margin-bottom: 6px;
+}
+
+.intro p {
+    color: var(--muted);
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(190px, 260px);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.controls input, .controls select,
+.calculator input, .calculator select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: white;
+    color: var(--text);
+}
+
+.controls input:focus, .controls select:focus,
+.calculator input:focus, .calculator select:focus {
+    border-color: var(--blue);
+    outline: 2px solid rgba(37, 99, 166, .15);
+}
+
+.results-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 2px 12px;
+}
+
+.school-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 18px;
+}
+
+.school-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform .18s ease, box-shadow .18s ease;
+    min-width: 0;
+}
+
+.school-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 9px 24px rgba(15, 23, 42, .13);
+}
+
+.school-image-wrap {
+    height: 165px;
+    background: #e2e8f0;
+    overflow: hidden;
+}
+
+.school-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.image-placeholder {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: #64748b;
+    font-weight: bold;
+    text-align: center;
+    padding: 18px;
+    background: linear-gradient(135deg, #e2e8f0, #f8fafc);
+}
+
+.school-content {
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.school-type {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: .35px;
+    margin-bottom: 7px;
+}
+
+.school-card h3 {
+    font-size: 18px;
+    line-height: 1.35;
+    margin-bottom: 10px;
+}
+
+.school-summary {
+    color: var(--muted);
+    font-size: 14px;
+    flex: 1;
+    margin-bottom: 15px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: auto;
+}
+
+.primary-button, .secondary-button, .calculate-button {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-weight: bold;
+    transition: background .15s ease;
+}
+
+.primary-button, .calculate-button {
+    background: var(--blue);
+    color: white;
+}
+
+.primary-button:hover, .calculate-button:hover {
+    background: var(--blue-dark);
+}
+
+.secondary-button {
+    background: var(--blue-light);
+    color: var(--blue);
+}
+
+.secondary-button:hover {
+    background: #d7e7f8;
+}
+
+.empty-state {
+    background: white;
+    border-radius: var(--radius);
+    padding: 30px 18px;
+    text-align: center;
+    color: var(--muted);
+    box-shadow: var(--shadow);
+    grid-column: 1 / -1;
+}
+
+.calculator {
+    margin-top: 38px;
+    background: white;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 25px;
+}
+
+.calculator h2 {
+    color: var(--blue);
+    margin-bottom: 7px;
+}
+
+.calculator-intro {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.field label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+.calculate-button {
+    margin-top: 18px;
+    min-width: 180px;
+}
+
+.calculator-message {
+    margin-top: 15px;
+    padding: 13px 15px;
+    border-radius: 9px;
+    display: none;
+}
+
+.calculator-message.show {
+    display: block;
+}
+
+.calculator-message.result {
+    background: #eaf6ee;
+    color: #166534;
+}
+
+.calculator-message.error {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+.calculator-note {
+    margin-top: 15px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, .68);
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.modal.open {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-dialog {
+    background: white;
+    width: min(760px, 100%);
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    border-radius: 15px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .25);
+    position: relative;
+}
+
+.modal-header {
+    padding: 22px 24px 12px;
+    padding-right: 60px;
+}
+
+.modal-header h2 {
+    color: var(--blue);
+    line-height: 1.3;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    border: 0;
+    background: #eaf0f6;
+    color: #1e293b;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 24px;
+    line-height: 1;
+}
+
+.close-modal:hover {
+    background: #dbe7f3;
+}
+
+.modal-body {
+    padding: 8px 24px 24px;
+}
+
+.modal-image {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 8px 0 17px;
+    background: #e2e8f0;
+}
+
+.detail-section {
+    margin: 15px 0;
+}
+
+.detail-section h3 {
+    color: var(--blue);
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.detail-section p, .detail-section li {
+    color: #475569;
+}
+
+.detail-section ul {
+    padding-left: 21px;
+}
+
+.score-info {
+    background: #f1f6fc;
+    border-left: 4px solid var(--blue);
+    padding: 12px 14px;
+    border-radius: 6px;
+}
+
+.website-link {
+    display: inline-block;
+    margin-top: 7px;
+    color: var(--blue);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px 15px 35px;
+    font-size: 13px;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+@media (max-width: 650px) {
+    header {
+        padding: 27px 15px;
+    }
+
+    .container {
+        width: min(100% - 22px, 1180px);
+        margin: 20px auto;
+    }
+
+    .controls, .calculator-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .school-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .school-image-wrap {
+        height: 190px;
+    }
+
+    .calculator {
+        padding: 19px 15px;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .calculate-button {
+        width: 100%;
+    }
+
+    .modal {
+        padding: 9px;
+    }
+
+    .modal-dialog {
+        max-height: calc(100vh - 18px);
+    }
+
+    .modal-header {
+        padding: 20px 58px 10px 17px;
+    }
+
+    .modal-body {
+        padding: 8px 17px 20px;
+    }
+
+    .results-line {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 2px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+.modal-highlights {
+    display: grid;
+    grid-template-columns: minmax(180px, .85fr) minmax(0, 1.4fr);
+    gap: 14px;
+    margin: 16px 0;
+}
+
+.score-highlight, .specialty-highlight {
+    border-radius: 12px;
+    padding: 17px;
+    min-width: 0;
+}
+
+.score-highlight {
+    background: linear-gradient(145deg, #17477d, #2563a6);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.score-highlight .highlight-label {
+    font-size: 13px;
+    opacity: .9;
+    margin-bottom: 7px;
+}
+
+.score-highlight .big-score {
+    font-size: clamp(25px, 4vw, 36px);
+    line-height: 1.15;
+    font-weight: 800;
+    letter-spacing: -.5px;
+    overflow-wrap: anywhere;
+}
+
+.score-highlight .score-caption {
+    font-size: 12px;
+    opacity: .88;
+    margin-top: 8px;
+}
+
+.specialty-highlight {
+    background: #f1f6fc;
+    border: 1px solid #dbe7f3;
+}
+
+.specialty-highlight h3 {
+    color: var(--blue);
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.specialty-highlight ul {
+    padding-left: 20px;
+    color: #475569;
+}
+
+.specialty-highlight li + li {
+    margin-top: 4px;
+}
+
+@media (max-width: 560px) {
+    .modal-highlights {
+        grid-template-columns: 1fr;
+    }
+    .score-highlight {
+        min-height: 125px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+<header>
+    <h1>Кандидатстване след 7. клас – Варна</h1>
+    <p>Разгледай училищата, специалностите и възможностите за прием след 7. клас.</p>
+</header>
+
+<main class="container">
+    <section class="intro" aria-labelledby="schoolsHeading">
+        <h2 id="schoolsHeading">Училища във Варна</h2>
+        <p>Използвай търсачката и филтрите, за да откриеш подходящото училище.</p>
+    </section>
+
+    <section class="controls" aria-label="Търсене и филтриране на училища">
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Търси училище, специалност или ключова дума..."
+            aria-label="Търсене на училище"
+            autocomplete="off">
+        <select id="typeFilter" aria-label="Филтрирай по вид училище">
+            <option value="all">Всички видове училища</option>
+            <option value="Математическа гимназия">Математически гимназии</option>
+            <option value="Езикова гимназия">Езикови гимназии</option>
+            <option value="Професионална гимназия">Професионални гимназии</option>
+            <option value="Средно училище">Средни училища</option>
+            <option value="Специализирано училище">Специализирани училища</option>
+        </select>
+    </section>
+
+    <div class="results-line">
+        <span id="resultsCount" aria-live="polite">Зареждане на училищата...</span>
+        <button type="button" class="secondary-button" id="clearFilters">Изчисти филтрите</button>
+    </div>
+
+    <section id="schoolGrid" class="school-grid" aria-label="Списък с училища"></section>
+
+    <section class="calculator" id="calculator" aria-labelledby="calculatorHeading">
+        <h2 id="calculatorHeading">Калкулатор за ориентировъчен бал</h2>
+        <p class="calculator-intro">
+            Въведи резултатите си от НВО и оценките от свидетелството за завършено основно образование.
+        </p>
+
+        <div class="calculator-grid">
+            <div class="field full">
+                <label for="calculatorSchool">Избери училище</label>
+                <select id="calculatorSchool">
+                    <option value="">Избери училище...</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="mathScore">НВО – Математика (0–100 точки)</label>
+                <input type="number" id="mathScore" min="0" max="100" step="0.01" placeholder="Например: 85">
+            </div>
+
+            <div class="field">
+                <label for="belScore">НВО – Български език и литература (0–100 точки)</label>
+                <input type="number" id="belScore" min="0" max="100" step="0.01" placeholder="Например: 90">
+            </div>
+
+            <div class="field">
+                <label for="mathGrade">Оценка по математика от свидетелството (2–6)</label>
+                <input type="number" id="mathGrade" min="2" max="6" step="0.01" placeholder="Например: 5.50">
+            </div>
+
+            <div class="field">
+                <label for="belGrade">Оценка по БЕЛ от свидетелството (2–6)</label>
+                <input type="number" id="belGrade" min="2" max="6" step="0.01" placeholder="Например: 6.00">
+            </div>
+        </div>
+
+        <button type="button" class="calculate-button" id="calculateButton">Изчисли бала</button>
+        <div id="calculatorMessage" class="calculator-message" role="status" aria-live="polite"></div>
+
+        <p class="calculator-note">
+            Важно: Калкулаторът е ориентировъчен модел, а не официално изчисление за класиране.
+            В тази примерна формула НВО по математика и БЕЛ се умножават по коефициентите на избраното училище,
+            а оценките от свидетелството се преобразуват в примерни точки.
+            Реалното балообразуване може да е различно според училището и паралелката.
+            Винаги проверявай формулата в официалния план-прием за съответната година.
+        </p>
+    </section>
+</main>
+
+<div class="modal" id="schoolModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+        <button type="button" class="close-modal" id="closeModal" aria-label="Затвори прозореца">&times;</button>
+        <div class="modal-header">
+            <h2 id="modalTitle"></h2>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+    </div>
+</div>
+
+<footer>
+    Информацията е с ориентировъчна цел. Проверявай актуалните условия за прием в официалните източници на училищата и РУО – Варна.
+</footer>
+
+<script>
+"use strict";
+
+/*
+  Снимките са в същата папка като index.html.
+  Ако ги съхраняваш в папка images, промени image: "име.jpg"
+  на image: "images/име.jpg".
+*/
+
+const schools = [
+    {
+        id: "mg",
+        name: "Математическа гимназия „Д-р Петър Берон“",
+        type: "Математическа гимназия",
+        image: "matematicheska.JPG",
+        website: "https://mgvarna.bg/",
+        description: "Математическа гимназия с профилирано обучение и засилена подготовка по математика, природни науки и информатика.",
+        admission: "Приемът след 7. клас се осъществява чрез класиране според резултатите и условията, посочени в официалния план-прием.",
+        score: "През 2026 г. ориентировъчният минимален бал е в диапазона 429–474 точки според паралелката. Посочените стойности са ориентир, а не гаранция за прием.",
+        specialties: ["Математика и информатика", "Природни науки", "Софтуерни и дигитални направления"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "first-language",
+        name: "Първа езикова гимназия",
+        type: "Езикова гимназия",
+        image: "pyrva_ezikova.jpg",
+        website: "https://1eg.eu/",
+        description: "Езикова гимназия с интензивно изучаване на чужди езици и общообразователна подготовка.",
+        admission: "Кандидатстването е чрез централизираното класиране след 7. клас. Езиците и паралелките се проверяват в актуалния план-прием.",
+        score: "През 2026 г. ориентировъчният минимален бал е около 442–444 точки според паралелката.",
+        specialties: ["Чуждоезиково обучение", "Английски език", "Други езикови паралелки според плана-прием"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "fourth-language",
+        name: "IV Езикова гимназия „Фредерик Жолио-Кюри“",
+        type: "Езикова гимназия",
+        image: "chetvyrta_ezikova.jpg",
+        website: "https://4egvarna.com/",
+        description: "Гимназия с езиково обучение и подготовка по общообразователните учебни предмети.",
+        admission: "Приемът е след 7. клас чрез класиране. Конкретните комбинации от езици се определят от годишния план-прием.",
+        score: "През 2026 г. ориентировъчните минимални балове са в диапазона 363–438 точки според паралелката.",
+        specialties: ["Чуждоезиково обучение", "Езикови профили според плана-прием"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "pushkin",
+        name: "СУ за езиково обучение „Александър С. Пушкин“",
+        type: "Средно училище",
+        image: "pushkin.jpg",
+        website: "",
+        description: "Средно училище с езикова насоченост и обучение по общообразователни предмети.",
+        admission: "Условията и свободните места за прием след 7. клас се проверяват в актуалния план-прием.",
+        score: "Няма въведен потвърден диапазон за бал. Провери публикуваните резултати и план-приема за съответната година.",
+        specialties: ["Езиково обучение", "Общообразователна подготовка"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "third-pmg",
+        name: "Трета природоматематическа гимназия",
+        type: "Природо-математическа гимназия",
+        image: "treta_pmg.jpg",
+        website: "",
+        description: "Училище с природоматематическа насоченост и обучение в областта на математиката и природните науки.",
+        admission: "Провери актуалните паралелки, условията и начина на балообразуване в официалния план-прием.",
+        score: "Няма въведен потвърден диапазон за бал.",
+        specialties: ["Математика", "Природни науки"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "trade",
+        name: "Варненска търговска гимназия „Георги Стойков Раковски“",
+        type: "Професионална гимназия",
+        image: "varna_targovska.jpg",
+        website: "https://vtgvarna.com/",
+        description: "Професионална гимназия с икономическа, търговска и предприемаческа насоченост.",
+        admission: "Приемът е по специалности и професии, обявени в годишния план-прием.",
+        score: "Балът зависи от избраната специалност и формулата за съответната паралелка. Провери официалния план-прием.",
+        specialties: ["Икономика", "Търговия", "Предприемачество и бизнес"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "tourism",
+        name: "ПГ по туризъм „Проф. д-р Асен Златаров“",
+        type: "Професионална гимназия",
+        image: "turizam.jpg",
+        website: "",
+        description: "Професионална гимназия, насочена към подготовка за професии в туризма, хотелиерството и ресторантьорството.",
+        admission: "Виж актуалните професии, балообразуването и свободните места в плана-прием.",
+        score: "Балът се определя според избраната специалност и условията за прием за съответната година.",
+        specialties: ["Туризъм", "Хотелиерство", "Ресторантьорство"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "technical",
+        name: "Професионална техническа гимназия",
+        type: "Професионална гимназия",
+        image: "tehnicheska.jpg",
+        website: "",
+        description: "Професионално обучение с техническа и приложна насоченост.",
+        admission: "Провери професиите, броя места и формулата за балообразуване в актуалния план-прием.",
+        score: "Няма въведен потвърден диапазон за бал.",
+        specialties: ["Технически специалности", "Приложни и технологични направления"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "electrical",
+        name: "Професионална гимназия по електротехника",
+        type: "Професионална гимназия",
+        image: "elektrotehnika.jpg",
+        website: "",
+        description: "Професионална гимназия с обучение в областта на електротехниката и електронните технологии.",
+        admission: "Условията за кандидатстване и конкретните професии се проверяват в годишния план-прием.",
+        score: "Балът зависи от избраната професия и официалната формула за прием.",
+        specialties: ["Електротехника", "Електроника", "Технически системи"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "textile",
+        name: "ПГ по текстил и моден дизайн",
+        type: "Професионална гимназия",
+        image: "tekstil.jpg",
+        website: "",
+        description: "Професионално обучение в областта на текстила, облеклото и модния дизайн.",
+        admission: "Провери актуалните специалности и условия за прием в публикувания план-прием.",
+        score: "Балът се определя според конкретната специалност и правилата за съответната година.",
+        specialties: ["Моден дизайн", "Текстил", "Конструиране и моделиране на облекло"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "forest",
+        name: "ПГ по горско стопанство и дървообработване „Николай Хайтов“",
+        type: "Професионална гимназия",
+        image: "gorsko.jpg",
+        website: "",
+        description: "Професионална гимназия с подготовка в областта на горското стопанство и дървообработването.",
+        admission: "Актуалните професии, балообразуването и местата се проверяват в официалния план-прием.",
+        score: "Няма въведен потвърден диапазон за бал.",
+        specialties: ["Горско стопанство", "Дървообработване", "Технологични и приложни дейности"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "maritime",
+        name: "Варненска морска гимназия „Свети Николай Чудотворец“",
+        type: "Професионална гимназия",
+        image: "morska.jpg",
+        website: "",
+        description: "Професионална гимназия с морска и техническа насоченост, свързана с морския транспорт и индустрия.",
+        admission: "Изискванията и специалностите се проверяват в актуалния план-прием и официалната информация на училището.",
+        score: "Балът зависи от конкретната паралелка и публикуваната формула.",
+        specialties: ["Морски транспорт", "Корабни и технически направления", "Морска индустрия"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "construction",
+        name: "ПГ по строителство, архитектура и геодезия „Васил Левски“",
+        type: "Професионална гимназия",
+        image: "stroitelstvo.jpg",
+        website: "",
+        description: "Професионално обучение в областта на строителството, архитектурата, геодезията и проектирането.",
+        admission: "Провери специалностите и формулите за балообразуване в плана-прием за съответната година.",
+        score: "Балът се определя според избраната специалност и официалните правила за прием.",
+        specialties: ["Строителство", "Архитектура", "Геодезия"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "computer",
+        name: "ПГ по компютърно моделиране и компютърни системи",
+        type: "Професионална гимназия",
+        image: "kompjutyrno_modelirane.jpg",
+        website: "",
+        description: "Професионално обучение с насоченост към компютърните системи, моделирането и информационните технологии.",
+        admission: "Конкретните паралелки, прием и балообразуване се проверяват в актуалния план-прием.",
+        score: "Балът зависи от специалността и официалната формула за съответната година.",
+        specialties: ["Компютърни системи", "Компютърно моделиране", "Информационни технологии"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "yavorov",
+        name: "СУ „Пейо Крачолов Яворов“",
+        type: "Средно училище",
+        image: "yavorov.jpg",
+        website: "",
+        description: "Средно училище с общообразователна подготовка и профили/паралелки според утвърдения план-прием.",
+        admission: "Провери наличните места и условията за прием след 7. клас за конкретната учебна година.",
+        score: "Няма въведен потвърден диапазон за бал.",
+        specialties: ["Общообразователна подготовка", "Профили според плана-прием"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "karavelov",
+        name: "СУ „Любен Каравелов“",
+        type: "Средно училище",
+        image: "karavelov.jpg",
+        website: "",
+        description: "Средно училище с обучение по общообразователни предмети и паралелки според годишния прием.",
+        admission: "Условията за кандидатстване след 7. клас се проверяват в актуалния план-прием.",
+        score: "Няма въведен потвърден диапазон за бал.",
+        specialties: ["Общообразователна подготовка", "Профили и специалности според приема"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "bozveli",
+        name: "СУ „Неофит Бозвели“",
+        type: "Средно училище",
+        image: "bozveli.jpg",
+        website: "",
+        description: "Средно училище с общообразователна подготовка и възможности за продължаване на обучението след 7. клас.",
+        admission: "Провери актуалните паралелки, места и условия в официалния план-прием.",
+        score: "Няма въведен потвърден диапазон за бал.",
+        specialties: ["Общообразователна подготовка", "Паралелки според плана-прием"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "yoan",
+        name: "СУ „Йоан Екзарх“",
+        type: "Средно училище",
+        image: "yoan_exarh.jpg",
+        website: "",
+        description: "Средно училище с обучение по общообразователни предмети и прием според утвърдения държавен план-прием.",
+        admission: "Провери актуалната информация за паралелките и кандидатстването след 7. клас.",
+        score: "Няма въведен потвърден диапазон за бал.",
+        specialties: ["Общообразователна подготовка", "Профили според плана-прием"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "sports",
+        name: "Спортно училище „Георги Бенковски“",
+        type: "Специализирано училище",
+        image: "sportno.jpg",
+        website: "",
+        description: "Специализирано училище със спортна подготовка и обучение по общообразователните предмети.",
+        admission: "Приемът може да включва специфични изисквания и изпити за проверка на спортните способности. Провери официалните условия.",
+        score: "Условията и балообразуването са специфични за спортното училище и трябва да се проверят в актуалния прием.",
+        specialties: ["Спортна подготовка", "Спортни направления според приема"],
+        mathWeight: 2,
+        belWeight: 2
+    },
+    {
+        id: "dobri-hristov",
+        name: "Национално училище по изкуствата „Добри Христов“",
+        type: "Специализирано училище",
+        image: "dobri_hristov.jpg",
+        website: "",
+        description: "Училище по изкуствата с обучение в различни направления на музикалното и сценичното изкуство.",
+        admission: "Приемът може да включва изпити за проверка на способности. Провери конкретните изисквания и срокове в официалната информация.",
+        score: "Балообразуването и изпитите са специфични за избраната специалност.",
+        specialties: ["Музикално изкуство", "Изпълнителски изкуства", "Специалности според приема"],
+        mathWeight: 2,
+        belWeight: 2
+    }
+];
+
+const schoolGrid = document.getElementById("schoolGrid");
+const searchInput = document.getElementById("searchInput");
+const typeFilter = document.getElementById("typeFilter");
+const resultsCount = document.getElementById("resultsCount");
+const clearFiltersButton = document.getElementById("clearFilters");
+
+const modal = document.getElementById("schoolModal");
+const modalTitle = document.getElementById("modalTitle");
+const modalBody = document.getElementById("modalBody");
+const closeModalButton = document.getElementById("closeModal");
+
+let lastFocusedElement = null;
+
+function createElement(tag, className, textContent) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (textContent !== undefined) element.textContent = textContent;
+    return element;
+}
+
+function createSchoolImage(school, className) {
+    const image = document.createElement("img");
+    image.className = className;
+    image.src = school.image;
+    image.alt = "Снимка на " + school.name;
+    image.loading = "lazy";
+    image.decoding = "async";
+
+    image.addEventListener("error", function () {
+        const placeholder = createElement("div", "image-placeholder", school.name);
+        placeholder.setAttribute("role", "img");
+        placeholder.setAttribute("aria-label", "Няма добавена снимка за " + school.name);
+        image.replaceWith(placeholder);
+    }, { once: true });
+
+    return image;
+}
+
+function createSchoolCard(school) {
+    const card = createElement("article", "school-card");
+    const imageWrap = createElement("div", "school-image-wrap");
+    imageWrap.appendChild(createSchoolImage(school, "school-image"));
+
+    const content = createElement("div", "school-content");
+    content.appendChild(createElement("div", "school-type", school.type));
+    content.appendChild(createElement("h3", "", school.name));
+    content.appendChild(createElement("p", "school-summary", school.description));
+
+    const actions = createElement("div", "card-actions");
+    const detailsButton = createElement("button", "primary-button", "Повече информация");
+    detailsButton.type = "button";
+    detailsButton.addEventListener("click", () => openSchoolModal(school.id));
+    actions.appendChild(detailsButton);
+
+    if (school.website) {
+        const siteButton = createElement("a", "secondary-button", "Официален сайт");
+        siteButton.href = school.website;
+        siteButton.target = "_blank";
+        siteButton.rel = "noopener noreferrer";
+        actions.appendChild(siteButton);
+    }
+
+    content.appendChild(actions);
+    card.append(imageWrap, content);
+    return card;
+}
+
+function renderSchools() {
+    const searchTerm = searchInput.value.trim().toLocaleLowerCase("bg");
+    const selectedType = typeFilter.value;
+
+    const filteredSchools = schools.filter(school => {
+        const matchesType = selectedType === "all" || school.type === selectedType;
+        const searchableText = [
+            school.name,
+            school.type,
+            school.description,
+            school.admission,
+            school.score,
+            ...school.specialties
+        ].join(" ").toLocaleLowerCase("bg");
+
+        return matchesType && searchableText.includes(searchTerm);
+    });
+
+    schoolGrid.replaceChildren();
+
+    if (filteredSchools.length === 0) {
+        const empty = createElement("div", "empty-state",
+            "Няма намерени училища. Опитай с друга ключова дума или изчисти филтрите.");
+        schoolGrid.appendChild(empty);
+    } else {
+        const fragment = document.createDocumentFragment();
+        filteredSchools.forEach(school => fragment.appendChild(createSchoolCard(school)));
+        schoolGrid.appendChild(fragment);
+    }
+
+    resultsCount.textContent = `Показани са ${filteredSchools.length} от ${schools.length} училища.`;
+}
+
+function addDetailSection(parent, heading, content) {
+    const section = createElement("section", "detail-section");
+    section.appendChild(createElement("h3", "", heading));
+    if (typeof content === "string") {
+        section.appendChild(createElement("p", "", content));
+    } else {
+        section.appendChild(content);
+    }
+    parent.appendChild(section);
+}
+
+function openSchoolModal(schoolId) {
+    const school = schools.find(item => item.id === schoolId);
+    if (!school) return;
+
+    lastFocusedElement = document.activeElement;
+    modalTitle.textContent = school.name;
+    modalBody.replaceChildren();
+
+    modalBody.appendChild(createSchoolImage(school, "modal-image"));
+
+    addDetailSection(modalBody, "Вид училище", school.type);
+    addDetailSection(modalBody, "За училището", school.description);
+    addDetailSection(modalBody, "Прием след 7. клас", school.admission);
+
+    const highlights = createElement("div", "modal-highlights");
+
+    const scoreCard = createElement("div", "score-highlight");
+    scoreCard.appendChild(createElement("div", "highlight-label", "ОРИЕНТИРОВЪЧЕН БАЛ"));
+
+    // Ако в описанието има диапазон от точки, показваме го с големи цифри.
+    // Ако няма потвърдени данни, не измисляме стойност.
+    const scoreRange = school.score.match(/(\\d{2,3})\\s*[–-]\\s*(\\d{2,3})/);
+    const singleScore = school.score.match(/около\\s*(\\d{2,3})/i);
+    let prominentScore = "Няма данни";
+    if (scoreRange) {
+        prominentScore = `${scoreRange[1]}–${scoreRange[2]}`;
+    } else if (singleScore) {
+        prominentScore = `около ${singleScore[1]}`;
+    }
+
+    scoreCard.appendChild(createElement("div", "big-score", prominentScore));
+    scoreCard.appendChild(createElement("div", "score-caption", "точки • ориентировъчна стойност"));
+
+    const specialtyCard = createElement("div", "specialty-highlight");
+    specialtyCard.appendChild(createElement("h3", "", "Какви специалности има?"));
+    const specialtiesList = document.createElement("ul");
+    school.specialties.forEach(specialty => {
+        specialtiesList.appendChild(createElement("li", "", specialty));
+    });
+    specialtyCard.appendChild(specialtiesList);
+
+    highlights.append(scoreCard, specialtyCard);
+    modalBody.appendChild(highlights);
+
+    const scoreExplanation = createElement("p", "", school.score);
+    addDetailSection(modalBody, "Повече за бала", scoreExplanation);
+
+    if (school.website) {
+        const link = document.createElement("a");
+        link.className = "website-link";
+        link.href = school.website;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Посети официалния сайт";
+        addDetailSection(modalBody, "Официален сайт", link);
+    }
+
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+    closeModalButton.focus();
+}
+
+function closeSchoolModal() {
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("modal-open");
+    if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+    }
+}
+
+function handleModalKeydown(event) {
+    if (!modal.classList.contains("open")) return;
+
+    if (event.key === "Escape") {
+        closeSchoolModal();
+        return;
+    }
+
+    if (event.key === "Tab") {
+        const focusable = modal.querySelectorAll("button, a[href], input, select, textarea, [tabindex]:not([tabindex='-1'])");
+        if (!focusable.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+        }
+    }
+}
+
+function gradeToPoints(grade) {
+    // Примерно преобразуване на оценка в точки; не е официална формула.
+    if (grade >= 5.50) return 50;
+    if (grade >= 4.50) return 39;
+    if (grade >= 3.50) return 26;
+    if (grade >= 2.50) return 15;
+    return 0;
+}
+
+function readNumber(id) {
+    const raw = document.getElementById(id).value.trim();
+    if (raw === "") return null;
+    const value = Number(raw);
+    return Number.isFinite(value) ? value : null;
+}
+
+function showCalculatorMessage(message, type) {
+    const box = document.getElementById("calculatorMessage");
+    box.textContent = message;
+    box.className = "calculator-message show " + type;
+}
+
+function calculateScore() {
+    const schoolId = document.getElementById("calculatorSchool").value;
+    const school = schools.find(item => item.id === schoolId);
+
+    const math = readNumber("mathScore");
+    const bel = readNumber("belScore");
+    const mathGrade = readNumber("mathGrade");
+    const belGrade = readNumber("belGrade");
+
+    if (!school) {
+        showCalculatorMessage("Моля, избери училище.", "error");
+        return;
+    }
+
+    if ([math, bel, mathGrade, belGrade].some(value => value === null)) {
+        showCalculatorMessage("Моля, попълни всички четири полета с числови стойности.", "error");
+        return;
+    }
+
+    if (math < 0 || math > 100 || bel < 0 || bel > 100) {
+        showCalculatorMessage("Резултатите от НВО трябва да бъдат между 0 и 100 точки.", "error");
+        return;
+    }
+
+    if (mathGrade < 2 || mathGrade > 6 || belGrade < 2 || belGrade > 6) {
+        showCalculatorMessage("Оценките от свидетелството трябва да бъдат между 2 и 6.", "error");
+        return;
+    }
+
+    const nvoPoints = math * school.mathWeight + bel * school.belWeight;
+    const certificatePoints = gradeToPoints(mathGrade) + gradeToPoints(belGrade);
+    const total = nvoPoints + certificatePoints;
+
+    showCalculatorMessage(
+        `Ориентировъчен резултат за ${school.name}: ${total.toFixed(2)} точки. ` +
+        `Изчисление: ${math} × ${school.mathWeight} + ${bel} × ${school.belWeight} + ` +
+        `${gradeToPoints(mathGrade)} т. (математика от свидетелството) + ` +
+        `${gradeToPoints(belGrade)} т. (БЕЛ от свидетелството).`,
+        "result"
+    );
+}
+
+function populateCalculatorSchools() {
+    const select = document.getElementById("calculatorSchool");
+    const fragment = document.createDocumentFragment();
+
+    schools.forEach(school => {
+        const option = document.createElement("option");
+        option.value = school.id;
+        option.textContent = school.name;
+        fragment.appendChild(option);
+    });
+
+    select.appendChild(fragment);
+}
+
+searchInput.addEventListener("input", renderSchools);
+typeFilter.addEventListener("change", renderSchools);
+
+clearFiltersButton.addEventListener("click", () => {
+    searchInput.value = "";
+    typeFilter.value = "all";
+    renderSchools();
+    searchInput.focus();
+});
+
+closeModalButton.addEventListener("click", closeSchoolModal);
+modal.addEventListener("click", event => {
+    if (event.target === modal) closeSchoolModal();
+});
+document.addEventListener("keydown", handleModalKeydown);
+document.getElementById("calculateButton").addEventListener("click", calculateScore);
+
+populateCalculatorSchools();
+renderSchools();
+</script>
+</body>
+</html>

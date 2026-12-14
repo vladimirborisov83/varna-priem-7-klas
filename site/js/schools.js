@@ -1,0 +1,117 @@
+/* Работа с данните за училищата: проверка, търсене, подредба. Без DOM. */
+
+import { findPreset, formatPoints, formatRange } from "./calc.js";
+
+/**
+ * Проверява и допълва данните от schools.json. Хвърля грешка при несъответствие,
+ * за да се види веднага при годишното обновяване.
+ */
+export function prepareData(data) {
+    const types = new Map(data.types.map(t => [t.id, t]));
+    const ids = new Set();
+
+    const schools = data.schools.map(s => {
+        if (ids.has(s.id)) throw new Error(`Повторено id: ${s.id}`);
+        ids.add(s.id);
+        if (!types.has(s.type)) throw new Error(`${s.id}: непознат вид „${s.type}“`);
+        if (s.minScores && !(s.minScores.min <= s.minScores.max)) throw new Error(`${s.id}: min > max`);
+
+        const classes = (s.classes ?? []).map(c => {
+            if (!findPreset(c.weights?.bel, c.weights?.math)) throw new Error(`${s.id} / ${c.name}: невалидни коефициенти`);
+            return { certificateSubjects: [], minScore: null, ...c };
+        });
+
+        return {
+            aliases: [],
+            website: "",
+            admission: "Провери актуалните паралелки, места и формулата за балообразуване в официалния план-прием.",
+            minScores: null,
+            aptitudeExam: false,
+            ...s,
+            classes,
+            typeName: types.get(s.type).name
+        };
+    });
+
+    return { meta: data.meta, types: data.types, schools };
+}
+
+/* Малки букви, без кавички и препинателни знаци: „3. ПМГ“ → „3 пмг“. */
+export function normalizeText(text) {
+    return text
+        .toLocaleLowerCase("bg")
+        .replace(/[„“”"'.,:;()–—-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+}
+
+export function searchText(school) {
+    return normalizeText([
+        school.name, ...school.aliases, school.typeName, school.description,
+        ...school.specialties, ...school.classes.map(c => c.name)
+    ].join(" "));
+}
+
+/* Всички думи от заявката трябва да се срещат (в произволен ред). */
+export function filterSchools(schools, { query = "", type = "all" } = {}) {
+    const words = normalizeText(query).split(" ").filter(Boolean);
+    return schools.filter(s => {
+        if (type !== "all" && s.type !== type) return false;
+        const haystack = searchText(s);
+        return words.every(w => haystack.includes(w));
+    });
+}
+
+export const SORT_MODES = [
+    { id: "default", label: "Първоначален ред" },
+    { id: "name", label: "По азбучен ред" },
+    { id: "top-desc", label: "Най-силна паралелка: от най-висок минимален бал" },
+    { id: "entry-asc", label: "Най-достъпна паралелка: от най-нисък минимален бал" }
+];
+
+export function sortSchools(list, mode) {
+    const byName = (a, b) => a.name.localeCompare(b.name, "bg");
+    const copy = [...list];
+    if (mode === "name") return copy.sort(byName);
+    if (mode !== "top-desc" && mode !== "entry-asc") return copy;
+
+    const key = mode === "top-desc" ? s => -s.minScores.max : s => s.minScores.min;
+    return copy.sort((a, b) => {
+        if (!a.minScores || !b.minScores) {
+            // Училищата без минимални балове винаги са накрая.
+            return (!a.minScores - !b.minScores) || byName(a, b);
+        }
+        return key(a) - key(b) || byName(a, b);
+    });
+}
+
+/* Текстът за бала се генерира от числата – един източник на истина. */
+export function scoreSummary(school, meta) {
+    if (school.aptitudeExam) {
+        return "Балът включва изпит за проверка на способностите и се образува по специфични правила за всяка специалност. Провери условията на училището.";
+    }
+    if (!school.minScores) {
+        return "Няма въведени минимални балове. Балът зависи от паралелката и формулата в официалния план-прием.";
+    }
+    const { year, round } = meta.minScores;
+    const { min, max } = school.minScores;
+    const what = min === max
+        ? `минималният бал след ${round}. класиране е ${formatPoints(min)} т.`
+        : `минималните балове след ${round}. класиране са между ${formatPoints(min)} и ${formatPoints(max)} т. според паралелката`;
+    return `През ${year} г. ${what}. Стойностите са ориентир, а не гаранция за прием.`;
+}
+
+export function scoreBadge(school) {
+    return school.minScores ? `${formatRange(school.minScores)} т.` : null;
+}
+
+/* „#school-mg“ → „mg“. Невалиден URI (напр. „#school-%E0“) не хвърля грешка. */
+export function parseSchoolHash(hash) {
+    const m = /^#school-(.+)$/.exec(hash);
+    if (!m) return null;
+    try {
+        return decodeURIComponent(m[1]);
+    } catch {
+        return null;
+    }
+}
