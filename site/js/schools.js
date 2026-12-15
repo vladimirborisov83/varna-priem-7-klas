@@ -1,6 +1,7 @@
 /* Работа с данните за училищата: проверка, търсене, подредба. Без DOM. */
 
 import { findPreset, formatPoints, formatRange } from "./calc.js";
+import { prepareCalendar } from "./dates.js";
 
 /**
  * Проверява и допълва данните от schools.json. Хвърля грешка при несъответствие,
@@ -63,8 +64,16 @@ export function prepareData(data) {
             }
         }
 
+        // Адресът е по избор (не всички училища го публикуват), но винаги с източник.
+        if ((s.address != null || s.addressSource != null) &&
+            (typeof s.address !== "string" || !s.address.trim() || !/^https?:\/\//.test(s.addressSource ?? ""))) {
+            throw new Error(`${s.id}: address изисква непразен текст и addressSource (адрес на страница)`);
+        }
+
         return {
             aliases: [],
+            address: null,
+            addressSource: null,
             image: null,
             imageCredit: null,
             website: "",
@@ -78,7 +87,7 @@ export function prepareData(data) {
         };
     });
 
-    return { meta: data.meta, types: data.types, schools };
+    return { meta: data.meta, types: data.types, schools, calendar: prepareCalendar(data.calendar) };
 }
 
 /* Малки букви, без кавички и препинателни знаци: „3. ПМГ“ → „3 пмг“. */
@@ -147,6 +156,12 @@ export function scoreSummary(school, meta) {
 }
 
 /* Диапазон на минималните балове по години, от най-новата: текущата и предходните. */
+/** Връзка за търсене в Google Maps – по име и адрес (някои адреси са без номер). */
+export function mapsUrl(school) {
+    if (!school.address) return null;
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${school.name}, ${school.address}`);
+}
+
 export function yearRanges(school, meta) {
     const current = school.minScores && school.classes.length
         ? [{ year: meta.minScores.year, ...school.minScores }] : [];

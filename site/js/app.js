@@ -4,9 +4,10 @@ import {
 } from "./calc.js";
 import {
     prepareData, filterSchools, sortSchools, SORT_MODES, scoreSummary, scoreBadge, parseSchoolHash, formulaDefaults,
-    yearRanges
+    yearRanges, mapsUrl
 } from "./schools.js";
 import { DIPLOMA_SUBJECTS, assessAll, countLevels, classKey } from "./chances.js";
+import { EVENT_GROUPS, formatEventDate, eventStatus, nextEvent, groupByMonth, todayIso } from "./dates.js";
 
 const DATA_URL = "data/schools.json";
 const STORE_KEY = "varna-calc-v2";
@@ -93,7 +94,9 @@ function schoolCard(school) {
     actions.append(more);
     if (school.website) actions.append(externalLink(school.website, "Официален сайт", "button button-secondary"));
 
-    content.append(meta, el("h3", null, school.name), el("p", "school-summary", school.description), actions);
+    content.append(meta, el("h3", null, school.name));
+    if (school.address) content.append(el("p", "school-address", school.address));
+    content.append(el("p", "school-summary", school.description), actions);
     card.append(schoolImage(school, "(max-width: 600px) 100vw, 300px"), content);
     return card;
 }
@@ -208,6 +211,17 @@ function classFormula(c) {
     return parts.join("; ");
 }
 
+function addressLine(school) {
+    const p = el("p", "dialog-address");
+    if (!school.address) {
+        p.append("Адрес: училището не го публикува на сайта си – провери при него или в РУО – Варна.");
+        return p;
+    }
+    p.append(el("strong", null, "Адрес: "), school.address, " (",
+        externalLink(mapsUrl(school), "на картата"), ", ", externalLink(school.addressSource, "източник"), ")");
+    return p;
+}
+
 function openSchool(id, { updateHash = true } = {}) {
     const school = schoolsById.get(id);
     if (!school) return;
@@ -252,6 +266,7 @@ function openSchool(id, { updateHash = true } = {}) {
         schoolImage(school, "(max-width: 780px) 100vw, 760px"),
         ...credit,
         el("p", "muted", school.typeName),
+        addressLine(school),
         detail("За училището", school.description),
         highlights,
         ...(school.classes.length ? [classTable(school)] : []),
@@ -822,6 +837,76 @@ $("clear-filters").addEventListener("click", () => {
     searchInput.focus();
 });
 
+/* ---------- Важни дати ---------- */
+
+let datesFilter = "all";
+
+function eventItem(e, today, next) {
+    const status = eventStatus(e, today);
+    const li = el("li", `event event-${e.group} event-${status}`);
+    if (e === next) li.classList.add("event-next");
+    const when = el("div", "event-date", formatEventDate(e));
+    const body = el("div", "event-body");
+    body.append(el("p", "event-title", e.title));
+    const meta = el("p", "event-meta");
+    meta.append(el("span", `event-tag tag-${e.group}`, EVENT_GROUPS[e.group].label));
+    if (status === "now") meta.append(el("span", "event-status", "сега"));
+    else if (status === "past") meta.append(el("span", "event-status", "минало"));
+    body.append(meta);
+    if (e.note) body.append(el("p", "event-note", e.note));
+    li.append(when, body);
+    return li;
+}
+
+function renderDates() {
+    const section = $("dates");
+    const cal = data.calendar;
+    if (!cal) { section.hidden = true; return; }
+    $("dates-heading").textContent = cal.title;
+    const today = todayIso();
+    const next = nextEvent(cal.events, today);
+
+    if (next) {
+        const box = el("div", "notice notice-info dates-next");
+        box.append(el("strong", null, eventStatus(next, today) === "now" ? "Сега: " : "Предстои: "),
+            `${next.title} – ${formatEventDate(next)}`);
+        $("dates-next").replaceChildren(box);
+    } else {
+        $("dates-next").replaceChildren(el("p", "notice notice-info", `Кампанията за ${cal.year} г. приключи.`));
+    }
+
+    const counts = { all: cal.events.length };
+    for (const e of cal.events) counts[e.group] = (counts[e.group] ?? 0) + 1;
+    const chips = [["all", "Всички"], ...Object.entries(EVENT_GROUPS).filter(([id]) => counts[id]).map(([id, g]) => [id, g.label])]
+        .map(([id, label]) => {
+            const b = el("button", "chip", `${label} (${counts[id]})`);
+            b.type = "button";
+            b.setAttribute("aria-pressed", String(datesFilter === id));
+            b.addEventListener("click", () => { datesFilter = id; renderDates(); });
+            return b;
+        });
+    $("dates-filters").replaceChildren(...chips);
+
+    const events = cal.events.filter(e => datesFilter === "all" || e.group === datesFilter);
+    const months = groupByMonth(events).map(m => {
+        const box = el("div", "dates-month");
+        box.append(el("h3", null, m.label));
+        const ul = el("ul", "event-list");
+        ul.append(...m.events.map(e => eventItem(e, today, next)));
+        box.append(ul);
+        return box;
+    });
+    $("dates-list").replaceChildren(...months);
+
+    const src = $("dates-sources");
+    src.replaceChildren("Източници: ");
+    cal.sources.forEach((s, i) => {
+        if (i) src.append("; ");
+        src.append(externalLink(s.url, s.title));
+    });
+    src.append(". Датите може да бъдат променени – проверявай в сайта на МОН и РУО – Варна.");
+}
+
 /* ---------- Старт ---------- */
 
 async function init() {
@@ -848,6 +933,7 @@ async function init() {
     loadForm();
     fillChancesForm();
     loadChances();
+    renderDates();
     renderSchools();
     syncDialogWithHash();
     window.addEventListener("hashchange", syncDialogWithHash);

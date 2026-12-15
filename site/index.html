@@ -32,6 +32,7 @@
     <p>Разгледай училищата, специалностите и минималните балове и пресметни ориентировъчно своя бал.</p>
     <nav aria-label="Основни раздели">
         <a href="#schools">Училища</a>
+        <a href="#dates">Важни дати</a>
         <a href="#calculator">Калкулатор</a>
         <a href="#chances">Къде мога да вляза?</a>
         <a href="#sources">Източници</a>
@@ -66,6 +67,15 @@
 
         <div id="school-grid" class="school-grid"></div>
         <noscript><p class="notice notice-error">За търсенето и калкулатора е нужен JavaScript.</p></noscript>
+    </section>
+
+    <section id="dates" class="panel" aria-labelledby="dates-heading">
+        <h2 id="dates-heading">Важни дати</h2>
+        <p class="muted" id="dates-intro">Графикът на НВО, изпитите за способности и класирането според заповедите на МОН.</p>
+        <div id="dates-next"></div>
+        <div class="chip-group dates-filters" id="dates-filters" role="group" aria-label="Покажи датите за"></div>
+        <div id="dates-list"></div>
+        <p class="hint" id="dates-sources"></p>
     </section>
 
     <section id="calculator" class="panel" aria-labelledby="calculator-heading">

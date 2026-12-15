@@ -216,6 +216,8 @@ input:focus, select:focus { border-color: var(--blue); }
 }
 .school-card h3 { font-size: 18px; line-height: 1.35; margin-bottom: 8px; }
 .school-summary { color: var(--text-2); font-size: 14px; flex: 1; margin-bottom: 14px; }
+.school-address { color: var(--muted); font-size: 13px; margin: -4px 0 8px; }
+.dialog-address { margin: 4px 0 12px; }
 .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
 .empty-state {
@@ -445,4 +447,31 @@ input:focus, select:focus { border-color: var(--blue); }
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; }
     .school-card:hover { transform: none; }
+}
+
+/* ---------- Важни дати ---------- */
+
+.dates-next { margin: 12px 0; }
+.dates-filters { margin-bottom: 14px; }
+.dates-month h3 { font-size: 16px; margin: 18px 0 8px; text-transform: capitalize; }
+.event-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.event { display: grid; grid-template-columns: 11em 1fr; gap: 4px 14px; padding: 10px 12px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
+.event:first-child { border-top: 0; }
+.event-date { font-weight: bold; font-variant-numeric: tabular-nums; }
+.event-title { margin: 0; }
+.event-meta { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.event-note { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.event-tag, .event-status { font-size: 12px; border-radius: 99px; padding: 2px 9px; }
+.event-status { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
+.tag-nvo { background: var(--info-bg); color: var(--info); }
+.tag-aptitude { background: var(--warn-bg); color: var(--warn); }
+.tag-admission { background: var(--ok-bg); color: var(--ok); }
+.tag-special { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+.event-nvo { border-left-color: var(--info); }
+.event-aptitude { border-left-color: var(--warn); }
+.event-admission { border-left-color: var(--ok); }
+.event-past { opacity: .6; }
+.event-next, .event-now { background: var(--blue-soft); }
+@media (max-width: 600px) {
+    .event { grid-template-columns: 1fr; }
 }

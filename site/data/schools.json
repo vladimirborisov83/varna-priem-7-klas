@@ -56,6 +56,18 @@
       {
         "title": "Наредба № 10 от 2016 г., чл. 57–59 – балообразуване (МОН)",
         "url": "https://www.mon.bg/nfs/2024/01/nrdb10-2016_dejnosti-uchobr_izm1223_150124.pdf"
+      },
+      {
+        "title": "Заповед РД09-3339/31.08.2026 г. – дати и график на НВО в IV, VII и X клас през 2026/2027 г. (МОН)",
+        "url": "https://www.mon.bg/nfs/2026/08/zapoved-org-prov-nvo-iv-vii-x-klas-2026-2027-31082026.pdf"
+      },
+      {
+        "title": "Заповед РД09-3340/31.08.2026 г. – график на приема в V, VIII и XI клас за 2027/2028 г. (МОН)",
+        "url": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"
+      },
+      {
+        "title": "Заповед РД09-3341/31.08.2026 г. – изпити за проверка на способностите за VIII и XI клас, 2027/2028 г. (МОН)",
+        "url": "https://www.mon.bg/nfs/2026/08/1-ministar_zapoved_competitions-31082026.pdf"
       }
     ]
   },
@@ -75,6 +87,8 @@
       "type": "math",
       "image": "matematicheska",
       "website": "https://mgberon.com/",
+      "address": "кв. „Чайка“, алея „Академик Никола Обрешков“, Варна",
+      "addressSource": "https://mgberon.com/%d0%ba%d0%be%d0%bd%d1%82%d0%b0%d0%ba%d1%82%d0%b8/",
       "description": "Математическа гимназия с профилирано обучение и засилена подготовка по математика, природни науки и информатика.",
       "admission": "Приемът след 7. клас се осъществява чрез класиране според резултатите и условията, посочени в официалния план-прием.",
       "specialties": ["Математика и информатика", "Природни науки", "Софтуерни и дигитални направления"],
@@ -135,6 +149,8 @@
       "type": "language",
       "image": "pyrva_ezikova",
       "website": "https://1eg.eu/",
+      "address": "ул. „Подвис“ № 29, Варна",
+      "addressSource": "https://1eg.eu/",
       "description": "Езикова гимназия с интензивно изучаване на чужди езици и общообразователна подготовка.",
       "admission": "Кандидатстването е чрез централизираното класиране след 7. клас. Езиците и паралелките се проверяват в актуалния план-прием.",
       "specialties": ["Чуждоезиково обучение", "Английски език", "Други езикови паралелки според плана-прием"],
@@ -186,6 +202,8 @@
       "type": "language",
       "image": "chetvyrta_ezikova",
       "website": "https://4egvarna.com/",
+      "address": "ул. „Д-р Василаки Пападопулу“ № 54, Варна",
+      "addressSource": "https://4egvarna.com/view.php?id=20",
       "description": "Гимназия с езиково обучение и подготовка по общообразователните учебни предмети.",
       "admission": "Приемът е след 7. клас чрез класиране. Комбинациите от езици се определят от годишния план-прием.",
       "specialties": ["Чуждоезиково обучение", "Езикови профили според плана-прием"],
@@ -303,7 +321,9 @@
           ]
         }
       ],
-      "website": "https://www.sueovarna.com/"
+      "website": "https://www.sueovarna.com/",
+      "address": "ул. „Проф. Н. Державин“ № 12, 9000 Варна",
+      "addressSource": "https://www.sueovarna.com/"
     },
     {
       "id": "third-pmg",
@@ -363,7 +383,9 @@
           ]
         }
       ],
-      "website": "https://www.pmg3-varna.org/"
+      "website": "https://www.pmg3-varna.org/",
+      "address": "бул. „Владислав Варненчик“ № 80, Варна",
+      "addressSource": "https://www.pmg3-varna.org/"
     },
     {
       "id": "trade",
@@ -372,6 +394,8 @@
       "type": "vocational",
       "image": "varna_targovska",
       "website": "https://www.vtg-rakovski.eu/",
+      "address": "бул. „Княз Борис I“ № 55, Варна",
+      "addressSource": "https://www.vtg-rakovski.eu/",
       "description": "Професионална гимназия с икономическа, търговска и предприемаческа насоченост.",
       "specialties": ["Икономика", "Търговия", "Предприемачество и бизнес"],
       "code": "402030",
@@ -500,7 +524,9 @@
           ]
         }
       ],
-      "website": "http://pgtvarna.com/"
+      "website": "http://pgtvarna.com/",
+      "address": "ул. „Найден Геров“ № 1, Варна",
+      "addressSource": "http://pgtvarna.com/contact.html"
     },
     {
       "id": "technical",
@@ -581,7 +607,9 @@
           ]
         }
       ],
-      "website": "https://ptgvarna.com/"
+      "website": "https://ptgvarna.com/",
+      "address": "бул. „Сливница“ № 158А, 9009 Варна",
+      "addressSource": "https://ptgvarna.com/bg/Contacts"
     },
     {
       "id": "electrical",
@@ -656,7 +684,9 @@
           ]
         }
       ],
-      "website": "https://pgevarna.com/"
+      "website": "https://pgevarna.com/",
+      "address": "ул. „Върба“ № 24, Варна",
+      "addressSource": "https://pgevarna.com/old/%d0%ba%d0%be%d0%bd%d1%82%d0%b0%d0%ba%d1%82%d0%b8.html"
     },
     {
       "id": "textile",
@@ -730,7 +760,9 @@
           ]
         }
       ],
-      "website": "https://pgtmd-varna.com/"
+      "website": "https://pgtmd-varna.com/",
+      "address": "бул. „Осми приморски полк“ № 113, 9002 Варна",
+      "addressSource": "https://pgtmd-varna.com/"
     },
     {
       "id": "forest",
@@ -789,7 +821,9 @@
           ]
         }
       ],
-      "website": "https://pggsd-varna.com/"
+      "website": "https://pggsd-varna.com/",
+      "address": "ул. „Орех“ № 11, 9000 Варна",
+      "addressSource": "https://pggsd-varna.com/"
     },
     {
       "id": "maritime",
@@ -860,7 +894,9 @@
           ]
         }
       ],
-      "website": "https://vmg.bg/"
+      "website": "https://vmg.bg/",
+      "address": "бул. „Народни будители“ № 4, Варна",
+      "addressSource": "https://vmg.bg/"
     },
     {
       "id": "construction",
@@ -936,7 +972,9 @@
           ]
         }
       ],
-      "website": "https://pgsag-varna.com/"
+      "website": "https://pgsag-varna.com/",
+      "address": "бул. „Сливница“ № 189, Варна",
+      "addressSource": "https://pgsag-varna.com/"
     },
     {
       "id": "computer",
@@ -998,7 +1036,9 @@
           ]
         }
       ],
-      "website": "https://itpg-varna.bg/"
+      "website": "https://itpg-varna.bg/",
+      "address": "ул. „Студентска“ № 1, Варна",
+      "addressSource": "https://itpg-varna.bg/"
     },
     {
       "id": "yavorov",
@@ -1044,7 +1084,9 @@
           ]
         }
       ],
-      "website": "http://souyavorov-varna.com/"
+      "website": "http://souyavorov-varna.com/",
+      "address": "ж.к. „Владислав Варненчик“, 9023 Варна",
+      "addressSource": "http://souyavorov-varna.com/contact/"
     },
     {
       "id": "karavelov",
@@ -1085,7 +1127,9 @@
           ]
         }
       ],
-      "website": "https://soukaravelov.com/"
+      "website": "https://soukaravelov.com/",
+      "address": "кв. „Аспарухово“, бул. „Народни будители“ № 17А, 9003 Варна",
+      "addressSource": "https://soukaravelov.com/"
     },
     {
       "id": "bozveli",
@@ -1135,7 +1179,9 @@
           ]
         }
       ],
-      "website": "https://neofit-bozveli.bg/"
+      "website": "https://neofit-bozveli.bg/",
+      "address": "кв. „Младост“, ул. „Любчо Патронов“ № 3, Варна",
+      "addressSource": "https://neofit-bozveli.bg/kontakti/"
     },
     {
       "id": "yoan",
@@ -1275,7 +1321,9 @@
       ],
       "image": "preslavski",
       "imageCredit": {"author": "сайт на училището", "url": "https://hnivarna.eu/%d1%81%d1%83%d1%85%d0%bd%d0%b8-%d0%ba%d0%be%d0%bd%d1%81%d1%82%d0%b0%d0%bd%d1%82%d0%b8%d0%bd-%d0%bf%d1%80%d0%b5%d1%81%d0%bb%d0%b0%d0%b2%d1%81%d0%ba%d0%b8-%d0%b2%d1%8a%d0%b2-%d0%b2/"},
-      "website": "https://hnivarna.eu/"
+      "website": "https://hnivarna.eu/",
+      "address": "ул. „Атанас Георгиев“ № 20, 9000 Варна",
+      "addressSource": "https://hnivarna.eu/%D0%B4%D0%B5%D0%BA%D0%BB%D0%B0%D1%80%D0%B0%D1%86%D0%B8%D0%B8-%D0%B7%D0%B0-%D0%B4%D0%BE%D1%81%D1%82%D0%B8%D0%BF%D0%BD%D0%BE%D1%81%D1%82/"
     },
     {
       "id": "bogorov",
@@ -1352,7 +1400,9 @@
       ],
       "image": "bogorov",
       "imageCredit": {"author": "Powerfox", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "url": "https://commons.wikimedia.org/wiki/File:Bogorov%60s_economic_school,Varna.jpg"},
-      "website": "https://pgi-varna.com/"
+      "website": "https://pgi-varna.com/",
+      "address": "ж.к. „Младост“, ул. „Васил Чекаларов“, Варна",
+      "addressSource": "https://pgi-varna.com/"
     },
     {
       "id": "mendeleev",
@@ -1427,7 +1477,9 @@
       ],
       "image": "mendeleev",
       "imageCredit": {"author": "сайт на училището", "url": "https://pghhvt-varna.com/"},
-      "website": "https://pghhvt-varna.com/"
+      "website": "https://pghhvt-varna.com/",
+      "address": "ул. „Ген. Цимерман“ № 33, Варна",
+      "addressSource": "https://pghhvt-varna.com/"
     },
     {
       "id": "nayden-gerov",
@@ -1473,7 +1525,9 @@
       ],
       "image": "nayden-gerov",
       "imageCredit": {"author": "сайт на училището", "url": "https://7suvarna.com/about/"},
-      "website": "https://7suvarna.com/"
+      "website": "https://7suvarna.com/",
+      "address": "ул. „Царевец“ № 1, Варна",
+      "addressSource": "https://7suvarna.com/"
     },
     {
       "id": "geo-milev",
@@ -1519,7 +1573,9 @@
       ],
       "image": "geo-milev",
       "imageCredit": {"author": "сайт на училището", "url": "https://www.geomilev.info/gallery"},
-      "website": "https://www.geomilev.info/"
+      "website": "https://www.geomilev.info/",
+      "address": "бул. „Република“ № 124А, 9020 Варна",
+      "addressSource": "https://www.geomilev.info/"
     },
     {
       "id": "debelyanov",
@@ -1564,6 +1620,8 @@
         }
       ],
       "website": "http://sou-ddeb.com/",
+      "address": "ул. „Русе“ № 2, Варна",
+      "addressSource": "http://sou-ddeb.com/pages/kontakti.php",
       "image": "debelyanov",
       "imageCredit": {"author": "сайт на училището", "url": "http://sou-ddeb.com/"}
     },
@@ -1607,7 +1665,9 @@
       ],
       "image": "elin-pelin",
       "imageCredit": {"author": "сайт на училището", "url": "https://elinpelin-varna.com/"},
-      "website": "https://elinpelin-varna.com/"
+      "website": "https://elinpelin-varna.com/",
+      "address": "ул. „Тодор Влайков“ № 18, Варна",
+      "addressSource": "https://elinpelin-varna.com/"
     },
     {
       "id": "sports",
@@ -1619,7 +1679,9 @@
       "description": "Специализирано училище със спортна подготовка и обучение по общообразователните предмети.",
       "admission": "Приемът може да включва специфични изисквания и изпити за проверка на спортните способности. Провери официалните условия.",
       "specialties": ["Спортна подготовка", "Спортни направления според приема"],
-      "website": "https://www.sportno-varna.com/"
+      "website": "https://www.sportno-varna.com/",
+      "address": "кв. „Чайка“, ул. „Рупи“ № 1, 9010 Варна",
+      "addressSource": "https://www.sportno-varna.com/contacts/"
     },
     {
       "id": "dobri-hristov",
@@ -1631,7 +1693,58 @@
       "description": "Училище по изкуствата с обучение в различни направления на музикалното и сценичното изкуство.",
       "admission": "Приемът може да включва изпити за проверка на способности. Провери конкретните изисквания и срокове в официалната информация.",
       "specialties": ["Музикално изкуство", "Изпълнителски изкуства", "Специалности според приема"],
-      "website": "https://artschool-varna.com/"
+      "website": "https://artschool-varna.com/",
+      "address": "ул. „Стефан Караджа“ № 34, 9002 Варна",
+      "addressSource": "https://artschool-varna.com/"
     }
-  ]
+  ],
+  "calendar": {
+    "year": 2027,
+    "title": "Важни дати – прием след 7. клас 2027",
+    "sources": [
+      {
+        "title": "Заповед РД09-3339/31.08.2026 г. – дати и график на НВО в IV, VII и X клас през 2026/2027 г. (МОН)",
+        "url": "https://www.mon.bg/nfs/2026/08/zapoved-org-prov-nvo-iv-vii-x-klas-2026-2027-31082026.pdf"
+      },
+      {
+        "title": "Заповед РД09-3340/31.08.2026 г. – график на приема в V, VIII и XI клас за 2027/2028 г. (МОН)",
+        "url": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"
+      },
+      {
+        "title": "Заповед РД09-3341/31.08.2026 г. – изпити за проверка на способностите за VIII и XI клас, 2027/2028 г. (МОН)",
+        "url": "https://www.mon.bg/nfs/2026/08/1-ministar_zapoved_competitions-31082026.pdf"
+      }
+    ],
+    "events": [
+      {"start": "2027-02-03", "end": "2027-02-17", "title": "Заявление за НВО по чужд език (по желание) – в училището", "group": "nvo", "source": "https://www.mon.bg/nfs/2026/08/zapoved-org-prov-nvo-iv-vii-x-klas-2026-2027-31082026.pdf"},
+      {"start": "2027-04-15", "end": "2027-05-02", "note": "Специален ред за малка група ученици – подробности в РУО – Варна.", "title": "Прием по чл. 95 от Наредба № 10: документи в РЦПППО", "group": "special", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-05-03", "end": "2027-05-21", "title": "Прием по чл. 95 от Наредба № 10: документи до комисията към РУО", "group": "special", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-05-17", "end": "2027-05-28", "note": "Само за паралелки с изпит по изобразително изкуство, музика или спорт.", "title": "Заявление за изпит за проверка на способностите", "group": "aptitude", "source": "https://www.mon.bg/nfs/2026/08/1-ministar_zapoved_competitions-31082026.pdf"},
+      {"start": "2027-06-11", "until": true, "title": "Разпределение по училища и зали и служебни бележки за изпитите за способности", "group": "aptitude", "source": "https://www.mon.bg/nfs/2026/08/1-ministar_zapoved_competitions-31082026.pdf"},
+      {"start": "2027-06-14", "until": true, "title": "Служебна бележка за НВО – от училището", "group": "nvo", "source": "https://www.mon.bg/nfs/2026/08/zapoved-org-prov-nvo-iv-vii-x-klas-2026-2027-31082026.pdf"},
+      {"start": "2027-06-18", "time": "09:00", "title": "НВО по български език и литература", "group": "nvo", "source": "https://www.mon.bg/nfs/2026/08/zapoved-org-prov-nvo-iv-vii-x-klas-2026-2027-31082026.pdf"},
+      {"start": "2027-06-21", "time": "09:00", "title": "НВО по математика", "group": "nvo", "source": "https://www.mon.bg/nfs/2026/08/zapoved-org-prov-nvo-iv-vii-x-klas-2026-2027-31082026.pdf"},
+      {"start": "2027-06-22", "time": "09:00", "title": "НВО по чужд език (по желание)", "group": "nvo", "source": "https://www.mon.bg/nfs/2026/08/zapoved-org-prov-nvo-iv-vii-x-klas-2026-2027-31082026.pdf"},
+      {"start": "2027-06-23", "title": "Изпит за способности: изобразително изкуство", "group": "aptitude", "source": "https://www.mon.bg/nfs/2026/08/1-ministar_zapoved_competitions-31082026.pdf"},
+      {"start": "2027-06-24", "title": "Изпит за способности: музика", "group": "aptitude", "source": "https://www.mon.bg/nfs/2026/08/1-ministar_zapoved_competitions-31082026.pdf"},
+      {"start": "2027-06-25", "note": "Провежда се на 25.06. и на 28.06. – точната дата и часът се обявяват от училището до три дни преди изпита.", "title": "Изпит за способности: физическо възпитание и спорт; музика и физическо възпитание и спорт", "group": "aptitude", "source": "https://www.mon.bg/nfs/2026/08/1-ministar_zapoved_competitions-31082026.pdf"},
+      {"start": "2027-07-02", "until": true, "title": "Резултати от НВО", "group": "nvo", "source": "https://www.mon.bg/nfs/2026/08/zapoved-org-prov-nvo-iv-vii-x-klas-2026-2027-31082026.pdf"},
+      {"start": "2027-07-02", "until": true, "title": "Резултати от изпитите за проверка на способностите", "group": "aptitude", "source": "https://www.mon.bg/nfs/2026/08/1-ministar_zapoved_competitions-31082026.pdf"},
+      {"start": "2027-07-09", "end": "2027-07-12", "note": "В заявлението желанията се подреждат по приоритет.", "title": "Подаване на заявление за участие в класирането (държавен план-прием)", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-07-14", "title": "Резултати от 1. етап на класиране", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-07-15", "end": "2027-07-19", "title": "Записване на класираните или заявление за 2. етап", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-07-21", "title": "Резултати от 2. етап на класиране", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-07-22", "end": "2027-07-23", "title": "Записване на класираните на 2. етап", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-07-26", "title": "Свободни места за 3. етап", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-07-27", "end": "2027-07-28", "title": "Заявление за 3. етап", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-07-29", "title": "Резултати от 3. етап на класиране", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-07-30", "title": "Записване на класираните на 3. етап", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-08-02", "title": "Свободни места за 4. етап", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-08-03", "end": "2027-08-04", "title": "Заявление за 4. етап", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-08-05", "title": "Резултати от 4. етап на класиране", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-08-06", "end": "2027-08-09", "title": "Записване на класираните на 4. етап", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-08-17", "until": true, "title": "Обявяване на свободните места след 4. етап", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"},
+      {"start": "2027-09-10", "until": true, "title": "Попълване на свободните места – по ред, определен от директора на училището", "group": "admission", "source": "https://www.mon.bg/nfs/2026/08/zapoved-grafik2027-2028-31082026.pdf"}
+    ]
+  }
 }

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { prepareData, filterSchools, sortSchools, scoreSummary, parseSchoolHash, normalizeText, formulaDefaults, yearRanges } from "../js/schools.js";
+import { prepareData, filterSchools, sortSchools, scoreSummary, parseSchoolHash, normalizeText, formulaDefaults, yearRanges, mapsUrl } from "../js/schools.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const raw = JSON.parse(readFileSync(root + "data/schools.json", "utf8"));
@@ -83,6 +83,8 @@ test("prepareData хваща грешки в данните", () => {
     assert.throws(() => prepareData({ ...base, schools: [school, school] }), /Повторено id/);
     assert.throws(() => prepareData({ ...base, schools: [{ ...school, minScores: { min: 5, max: 1 } }] }), /min > max/);
     assert.throws(() => prepareData({ ...base, schools: [{ ...school, imageCredit: { author: "A", license: "CC BY 4.0" } }] }), /imageCredit/);
+    assert.throws(() => prepareData({ ...base, schools: [{ ...school, address: "ул. „А“ № 1, Варна" }] }), /addressSource/);
+    assert.throws(() => prepareData({ ...base, schools: [{ ...school, address: " ", addressSource: "https://x.bg/" }] }), /address/);
     const withClasses = classes => prepareData({ ...base, schools: [{ ...school, classes }] });
     assert.throws(() => withClasses([{ name: "A", minScore: 300, weights: { bel: 2, math: 3 } }]), /коефициенти/);
     assert.throws(() => withClasses([{ name: "A" }]), /минимален бал/);
@@ -201,4 +203,17 @@ test("калкулаторът взема коефициентите от учи
     // Паралелка с изпит и училище без паралелки.
     assert.equal(formulaDefaults(byId("karavelov"), byId("karavelov").classes.find(c => c.aptitudeExam)).scope, "aptitude");
     assert.equal(formulaDefaults(byId("sports")), null);
+});
+
+test("адресите на училищата са с източник; липсва само този на ЕГ „Йоан Екзарх“", () => {
+    const missing = data.schools.filter(s => !s.address).map(s => s.id);
+    assert.deepEqual(missing, ["yoan"]);
+    for (const s of data.schools.filter(s => s.address)) {
+        assert.match(s.address, /Варна$/, s.id);
+        assert.match(s.addressSource, /^https?:\/\//, s.id);
+    }
+    const mg = data.schools.find(s => s.id === "mg");
+    assert.ok(mapsUrl(mg).startsWith("https://www.google.com/maps/search/?api=1&query="));
+    assert.ok(decodeURIComponent(mapsUrl(mg)).includes("алея „Академик Никола Обрешков“"));
+    assert.equal(mapsUrl({ name: "X", address: null }), null);
 });
