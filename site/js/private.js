@@ -1,12 +1,5 @@
 /* Частни училища – проверка на данните. Без DOM. */
 
-/* Какво показва картинката: сграда, класна стая или – ако училището няма такава снимка – емблемата му. */
-export const IMAGE_KINDS = {
-    building: { alt: "Сградата на", credit: "Снимка" },
-    classroom: { alt: "Класна стая в", credit: "Снимка" },
-    logo: { alt: "Емблемата на", credit: "Емблема" }
-};
-
 /**
  * Проверява `privateSchools` от schools.json и подрежда училищата по азбучен ред.
  * Нямат минимален бал и не участват в калкулатора. Годишни такси не се пазят (решение на собственика на сайта).
@@ -27,9 +20,8 @@ export function preparePrivateSchools(data) {
         for (const key of ["website", "admissionUrl"]) {
             if (!/^https:\/\//.test(s[key] ?? "")) throw new Error(`${where}: невалиден адрес ${key}`);
         }
-        if (s.image) {
-            if (!Object.hasOwn(IMAGE_KINDS, s.imageKind)) throw new Error(`${where}: невалиден imageKind`);
-            if (!s.imageCredit?.author || !/^https:\/\//.test(s.imageCredit.url ?? "")) throw new Error(`${where}: липсва източник на картинката`);
+        if (s.image && (!s.imageCredit?.author || !/^https:\/\//.test(s.imageCredit.url ?? ""))) {
+            throw new Error(`${where}: липсва източник на емблемата`);
         }
         if ("fee" in s || "fees" in s) throw new Error(`${where}: такси не се публикуват`);
         return { deadlines: "", ...s };

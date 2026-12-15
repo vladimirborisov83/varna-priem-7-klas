@@ -1668,7 +1668,6 @@
       {
         "id": "balgarche",
         "image": "chastno-balgarche",
-        "imageKind": "building",
         "imageCredit": { "author": "сайт на училището", "url": "https://balgarche.eu/bg/" },
         "name": "ЧСУ „Аз съм българче“",
         "kind": "Средно училище",
@@ -1686,7 +1685,6 @@
       {
         "id": "exupery",
         "image": "chastno-exupery",
-        "imageKind": "logo",
         "imageCredit": { "author": "сайт на училището", "url": "https://www.exupery.net/news/rabota-pri-nas/351" },
         "name": "ЧПГ „Антоан дьо Сент-Екзюпери“",
         "kind": "Профилирана гимназия",
@@ -1704,7 +1702,6 @@
       {
         "id": "demokratichno",
         "image": "chastno-demokratichno",
-        "imageKind": "logo",
         "imageCredit": { "author": "сайт на училището", "url": "https://www.demokratichno.com/en" },
         "name": "ЧСУ „Демократично образование Варна“",
         "kind": "Средно училище",
@@ -1721,7 +1718,6 @@
       {
         "id": "byron",
         "image": "chastno-byron",
-        "imageKind": "logo",
         "imageCredit": { "author": "сайт на училището", "url": "https://www.byronschool-varna.com/" },
         "name": "ЧЕГ „Джордж Байрон“",
         "kind": "Езикова гимназия",
@@ -1739,8 +1735,7 @@
       {
         "id": "konto-trade",
         "image": "chastno-konto-trade",
-        "imageKind": "classroom",
-        "imageCredit": { "author": "сайт на училището", "url": "https://tradescl.com/%D0%B3%D0%B0%D0%BB%D0%B5%D1%80%D0%B8%D1%8F/" },
+        "imageCredit": { "author": "сайт на училището", "url": "https://tradescl.com/" },
         "name": "ЧТГ „Конто Трейд“",
         "kind": "Търговска гимназия",
         "schoolYear": "2026/2027",
@@ -1759,8 +1754,7 @@
       {
         "id": "mechtateli",
         "image": "chastno-mechtateli",
-        "imageKind": "classroom",
-        "imageCredit": { "author": "сайт на училището", "url": "https://mechtateli.eu/uchilishte/za-nas-uchilishte/galeria-uchilishte/" },
+        "imageCredit": { "author": "сайт на училището", "url": "https://mechtateli.eu/uchilishte/" },
         "name": "ЧСУ „Мечтатели“",
         "kind": "Средно училище",
         "schoolYear": "2025/2026",

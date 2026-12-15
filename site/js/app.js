@@ -8,7 +8,7 @@ import {
 } from "./schools.js";
 import { DIPLOMA_SUBJECTS, assessAll, countLevels, classKey } from "./chances.js";
 import { EXAM_SUBJECTS } from "./exams.js";
-import { IMAGE_KINDS, phoneHref } from "./private.js";
+import { phoneHref } from "./private.js";
 import { EVENT_GROUPS, formatEventDate, eventStatus, nextEvent, countdown, daysBetween, formatDaysLeft, groupByMonth, todayIso } from "./dates.js";
 
 const DATA_URL = "data/schools.json";
@@ -976,10 +976,9 @@ $("clear-filters").addEventListener("click", () => {
 function privateCard(school) {
     const card = el("article", "private-card");
     if (school.image) {
-        const kind = IMAGE_KINDS[school.imageKind];
-        const credit = el("p", "image-credit", `${kind.credit}: ${school.imageCredit.author}, `);
+        const credit = el("p", "image-credit", `Емблема: ${school.imageCredit.author}, `);
         credit.append(externalLink(school.imageCredit.url, "източник"));
-        card.append(schoolImage(school, "(max-width: 600px) 100vw, 400px", `${kind.alt} ${school.name}`), credit);
+        card.append(schoolImage(school, "(max-width: 600px) 100vw, 400px", "Емблемата на " + school.name), credit);
     }
     card.append(el("p", "private-kind", school.kind), el("h3", null, school.name));
 

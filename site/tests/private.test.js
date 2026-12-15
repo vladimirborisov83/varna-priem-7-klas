@@ -27,7 +27,7 @@ test("непълни данни се отхвърлят", () => {
     assert.equal(preparePrivateSchools(undefined), null);
 });
 
-test("всяко училище има картинка с източник", () => {
+test("всяко училище има емблема с източник", () => {
     for (const s of list.schools) {
         for (const width of [600, 1200]) {
             assert.ok(existsSync(new URL(`../images/${s.image}-${width}.jpg`, import.meta.url)), `${s.id}: ${width}`);
