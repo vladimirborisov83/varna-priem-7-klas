@@ -7,7 +7,7 @@ import { prepareData } from "../js/schools.js";
 const raw = JSON.parse(readFileSync(new URL("../data/schools.json", import.meta.url), "utf8"));
 const { exams } = prepareData(raw);
 
-test("матурите са за последните пет години, най-новата първа, адресите са на сайта на МОН", () => {
+test("изпитите са за последните пет години, най-новата първа, адресите са на сайта на МОН", () => {
     assert.deepEqual(exams.years.map(y => y.year), [2026, 2025, 2024, 2023, 2022]);
     for (const y of exams.years) {
         for (const key of ["bel", "math"]) if (y[key]) assert.match(y[key], /^https:\/\/www\.mon\.bg\/nfs\/\d{4}\/\d{2}\/.+\.pdf$/, `${y.year} ${key}`);

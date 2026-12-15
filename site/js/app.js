@@ -913,7 +913,7 @@ function renderDates() {
     src.append(". Датите може да бъдат променени – проверявай в сайта на МОН и РУО – Варна.");
 }
 
-/* ---------- Матури от предишни години ---------- */
+/* ---------- НВО от предишни години ---------- */
 
 function renderExams() {
     const section = $("exams");
@@ -923,7 +923,11 @@ function renderExams() {
 
     const table = el("table", "exams-table");
     const head = el("tr");
-    head.append(el("th", "", "Година"), ...Object.values(EXAM_SUBJECTS).map(label => el("th", "", label)));
+    head.append(...["Година", ...Object.values(EXAM_SUBJECTS)].map(label => {
+        const th = el("th", "", label);
+        th.scope = "col";
+        return th;
+    }));
     const thead = el("thead");
     thead.append(head);
     table.append(thead);
@@ -932,17 +936,17 @@ function renderExams() {
         const row = el("tr");
         const yearCell = el("th", "", String(y.year));
         yearCell.scope = "row";
-        if (y.minutes) yearCell.append(el("span", "hint", ` · ${y.minutes} мин.`));
+        if (y.minutes) yearCell.append(el("div", "hint", `1. част: ${y.minutes} мин.`));
+        if (y.note) yearCell.append(el("div", "hint", y.note));
         row.append(yearCell);
         for (const key of Object.keys(EXAM_SUBJECTS)) {
             const cell = el("td");
             cell.append(y[key]
-                ? externalLink(y[key], "Тест (PDF)")
+                ? externalLink(y[key], "Тест с отговори (PDF)")
                 : externalLink(exams.archiveUrl, "В архива на МОН"));
             row.append(cell);
         }
         body.append(row);
-        if (y.note) row.lastChild.append(el("div", "hint", y.note));
     }
     table.append(body);
     $("exams-list").replaceChildren(table);
@@ -954,7 +958,6 @@ function renderExams() {
 }
 
 /* ---------- Старт ---------- */
-
 
 async function init() {
     try {
