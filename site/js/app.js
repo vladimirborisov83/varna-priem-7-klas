@@ -1037,8 +1037,7 @@ function renderExams() {
 
 /* Отбелязва в закаченото меню раздела, който се чете в момента. */
 function trackSection() {
-    const bar = $("site-nav").firstElementChild;
-    const items = [...bar.querySelectorAll("a")].map(link => ({ link, section: $(link.hash.slice(1)) })).filter(i => i.section);
+    const items = [...$("site-nav").querySelectorAll("a")].map(link => ({ link, section: $(link.hash.slice(1)) })).filter(i => i.section);
     let current = null, queued = false;
     const update = () => {
         queued = false;
@@ -1050,8 +1049,6 @@ function trackSection() {
         current?.link.removeAttribute("aria-current");
         next?.link.setAttribute("aria-current", "location");
         current = next;
-        // На тесен екран плъзгаме само лентата, без да местим страницата.
-        bar.scrollTo({ left: next ? next.link.offsetLeft - (bar.clientWidth - next.link.offsetWidth) / 2 : 0 });
     };
     const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
     addEventListener("scroll", queue, { passive: true });
