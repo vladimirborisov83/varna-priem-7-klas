@@ -325,6 +325,7 @@
       "type": "math",
       "typeName": "Природоматематическа гимназия",
       "image": "treta_pmg",
+      "imageCredit": {"author": "Spiritia", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "url": "https://commons.wikimedia.org/wiki/File:Varna_Third_High_School.jpg"},
       "description": "Профили „Природни науки“ (биология и химия) с интензивен английски, немски или френски и профил „Икономическо развитие“ (география и английски).",
       "code": "400041",
       "classes": [
@@ -448,6 +449,7 @@
       "aliases": [],
       "type": "vocational",
       "image": "turizam",
+      "imageCredit": {"author": "сайт на училището", "url": "http://pgtvarna.com/school_books/index.html"},
       "description": "Хотелиерство, ресторантьорство, готварство, хлебни и сладкарски изделия, организиране на пътувания и събития.",
       "code": "403534",
       "classes": [
@@ -607,6 +609,7 @@
       "aliases": ["ПГЕ"],
       "type": "vocational",
       "image": "elektrotehnika",
+      "imageCredit": {"author": "сайт на училището", "url": "https://pgevarna.com/"},
       "description": "Електротехника и електроника, софтуер, интелигентни системи, компютърни мрежи, климатизация и автоматизация.",
       "code": "403531",
       "classes": [
@@ -683,6 +686,7 @@
       "aliases": ["ПГТМД"],
       "type": "vocational",
       "image": "tekstil",
+      "imageCredit": {"author": "сайт на училището (просветлена)", "url": "https://pgtmd-varna.com/za-uchilishteto/istoriq/"},
       "description": "Мода, фотография, фризьорство, козметика и маникюр, организиране на събития и асистиране в денталната медицина.",
       "code": "402161",
       "classes": [
