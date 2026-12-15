@@ -28,8 +28,24 @@
 <a class="skip-link" href="#main">Към съдържанието</a>
 
 <header class="site-header">
-    <h1>Прием след 7-ми клас във Варна</h1>
-    <p>Училища, специалности, минимални балове и калкулатор на бала – всичко на едно място.</p>
+    <div class="hero">
+        <div class="hero-main">
+            <h1>Прием след <span class="nowrap">7-ми</span> клас във Варна</h1>
+            <p>Училища, специалности, минимални балове и калкулатор на бала&nbsp;– всичко на едно място.</p>
+            <div class="hero-actions">
+                <a class="hero-button hero-button-primary" href="#chances">Виж къде да кандидатстваш</a>
+                <a class="hero-button" href="#schools">Разгледай училищата</a>
+            </div>
+        </div>
+        <!-- Попълва се от js/app.js; мястото е запазено, за да не подскача страницата. -->
+        <a class="countdown is-loading" id="countdown" href="#dates">
+            <span class="countdown-number" id="countdown-number"></span>
+            <span class="countdown-text">
+                <span class="countdown-label" id="countdown-label"></span>
+                <span class="countdown-date" id="countdown-date"></span>
+            </span>
+        </a>
+    </div>
 </header>
 
 <nav class="site-nav" id="site-nav" aria-label="Основни раздели">
@@ -55,14 +71,16 @@
                 <input type="search" id="search" name="q" placeholder="Име, съкращение (ВТГ, ПМГ), специалност…" autocomplete="off">
             </div>
             <div class="field">
-                <label for="type-filter">Вид училище</label>
-                <select id="type-filter" name="type">
-                    <option value="all">Всички видове</option>
-                </select>
-            </div>
-            <div class="field">
                 <label for="sort">Подредба</label>
                 <select id="sort" name="sort"></select>
+            </div>
+            <div class="field">
+                <span class="field-label" id="type-label">Вид училище</span>
+                <div class="chip-group" id="type-filter" role="group" aria-labelledby="type-label"></div>
+            </div>
+            <div class="field">
+                <label for="max-score">Минимален бал до: <output id="max-score-value" for="max-score">без ограничение</output></label>
+                <input type="range" id="max-score" min="50" max="500" step="10" value="500">
             </div>
         </form>
 

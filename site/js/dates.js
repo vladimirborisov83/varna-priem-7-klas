@@ -69,6 +69,19 @@ export function nextEvent(events, today) {
     return events.find(e => eventStatus(e, today) !== "past") ?? null;
 }
 
+/**
+ * За брояча в началото: следващият задължителен изпит от НВО, а след изпитите – следващата дата от приема.
+ * Връща { event, days } (0 = днес) или null, когато кампанията е приключила.
+ */
+export function countdown(events, today) {
+    const ahead = events.filter(e => e.start >= today);
+    const event = ahead.find(e => e.group === "nvo" && e.time && !e.title.includes("по желание"))
+        ?? ahead.find(e => e.group === "admission");
+    if (!event) return null;
+    const utc = iso => { const { y, m, d } = parts(iso); return Date.UTC(y, m - 1, d); };
+    return { event, days: Math.round((utc(event.start) - utc(today)) / 86400000) };
+}
+
 /* По месеци: [{ key: "2027-06", label: "юни 2027", events }] */
 export function groupByMonth(events) {
     const out = [];

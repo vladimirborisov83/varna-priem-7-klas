@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { prepareData, filterSchools, sortSchools, scoreSummary, parseSchoolHash, normalizeText, formulaDefaults, yearRanges, mapsUrl, programNames } from "../js/schools.js";
+import { prepareData, filterSchools, sortSchools, scoreSummary, parseSchoolHash, normalizeText, formulaDefaults, yearRanges, chartScale, mapsUrl, programNames } from "../js/schools.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const raw = JSON.parse(readFileSync(root + "data/schools.json", "utf8"));
@@ -230,4 +230,24 @@ test("адресите на училищата са с източник; лип�
     assert.ok(mapsUrl(mg).startsWith("https://www.google.com/maps/search/?api=1&query="));
     assert.ok(decodeURIComponent(mapsUrl(mg)).includes("алея „Академик Никола Обрешков“"));
     assert.equal(mapsUrl({ name: "X", address: null }), null);
+});
+
+test("филтър по минимален бал: поне една паралелка до толкова; без балове отпадат", () => {
+    const list = filterSchools(data.schools, { maxScore: 300 });
+    assert.ok(list.length > 0 && list.every(s => s.minScores.min <= 300));
+    assert.ok(ids(list).includes("debelyanov") && !ids(list).includes("mg") && !ids(list).includes("sports"));
+    assert.deepEqual(ids(filterSchools(data.schools, { maxScore: 430, type: "math" })), ["mg", "third-pmg"]);
+    assert.deepEqual(ids(filterSchools(data.schools, { maxScore: 400, type: "math" })), ["third-pmg"]);
+    assert.equal(filterSchools(data.schools, { maxScore: null }).length, data.schools.length);
+});
+
+test("скалата на графиката обхваща всички балове и поне 100 точки", () => {
+    for (const s of data.schools.filter(s => s.minScores)) {
+        const ranges = yearRanges(s, data.meta);
+        const { lo, hi, ticks } = chartScale(ranges);
+        assert.ok(lo >= 0 && hi <= 500 && hi - lo >= 100, s.id);
+        assert.ok(ranges.every(r => r.min >= lo && r.max <= hi), s.id);
+        assert.ok(ticks[0] === lo && ticks.at(-1) === hi && ticks.length >= 3 && ticks.length <= 6, `${s.id} ${ticks}`);
+    }
+    assert.deepEqual(chartScale([{ min: 490, max: 495 }]), { lo: 400, hi: 500, ticks: [400, 425, 450, 475, 500] });
 });

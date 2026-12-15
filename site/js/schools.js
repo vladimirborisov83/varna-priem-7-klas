@@ -1,7 +1,7 @@
 /* Работа с данните за училищата: проверка, търсене, подредба. Без DOM. */
 
 import { prepareExams } from "./exams.js";
-import { findPreset, formatPoints, formatRange } from "./calc.js";
+import { MAX_SCORE, findPreset, formatPoints, formatRange } from "./calc.js";
 import { prepareCalendar } from "./dates.js";
 
 /**
@@ -118,11 +118,13 @@ export function searchText(school) {
     ].join(" "));
 }
 
-/* Всички думи от заявката трябва да се срещат (в произволен ред). */
-export function filterSchools(schools, { query = "", type = "all" } = {}) {
+/* Всички думи от заявката трябва да се срещат (в произволен ред).
+   maxScore: поне една паралелка с минимален бал до толкова; училищата без балове (изпит за способности) отпадат. */
+export function filterSchools(schools, { query = "", type = "all", maxScore = null } = {}) {
     const words = normalizeText(query).split(" ").filter(Boolean);
     return schools.filter(s => {
         if (type !== "all" && s.type !== type) return false;
+        if (maxScore != null && !(s.minScores && s.minScores.min <= maxScore)) return false;
         const haystack = searchText(s);
         return words.every(w => haystack.includes(w));
     });
@@ -177,6 +179,25 @@ export function yearRanges(school, meta) {
     const current = school.minScores && school.classes.length
         ? [{ year: meta.minScores.year, ...school.minScores }] : [];
     return [...current, ...school.history.map(h => ({ year: h.year, ...h.minScores }))];
+}
+
+/**
+ * Скала за графиката „Минимален бал по години“: кръгли граници около всички стойности.
+ * Обхваща поне 100 точки, за да не изглеждат малките разлики големи. ticks са във възходящ ред.
+ */
+export function chartScale(ranges) {
+    const min = Math.min(...ranges.map(r => r.min));
+    const max = Math.max(...ranges.map(r => r.max));
+    const step = max - min <= 100 ? 25 : max - min <= 200 ? 50 : 100;
+    let lo = Math.floor(min / step) * step;
+    let hi = Math.min(Math.ceil(max / step) * step, MAX_SCORE);
+    while (hi - lo < 100) {
+        if (hi < MAX_SCORE) hi += step;
+        else lo -= step;
+    }
+    const ticks = [];
+    for (let t = lo; t <= hi; t += step) ticks.push(t);
+    return { lo, hi, ticks };
 }
 
 export function scoreBadge(school) {

@@ -13,6 +13,7 @@
     --surface-2: #f6f9fd;
     --border: #d5dee8;
     --focus: #f59e0b;
+    --chart: #2563a6;
 
     --ok-bg: #e7f5ec;   --ok: #166534;
     --warn-bg: #fdf3dc; --warn: #8a5300;
@@ -30,6 +31,7 @@
         --blue-strong: #a3c8f2;
         --blue-soft: #1d3656;
         --on-blue: #0b1424;
+        --chart: #4a8ad0;
         --text: #e2e8f0;
         --text-2: #cbd5e1;
         --muted: #94a3b8;
@@ -72,6 +74,9 @@ a { color: var(--blue); }
 
 [hidden] { display: none !important; }
 
+.nowrap { white-space: nowrap; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
 .skip-link {
     position: absolute;
     left: 12px;
@@ -96,14 +101,29 @@ h2 { color: var(--blue); line-height: 1.3; margin-bottom: 12px; }
 
 /* ---------- Заглавна част ---------- */
 
-.site-header {
-    background: linear-gradient(135deg, #17477d, #2563a6);
-    color: #fff;
-    text-align: center;
-    padding: 32px 18px 22px;
+.site-header { background: linear-gradient(135deg, #17477d, #2563a6); color: #fff; padding: 44px 0 40px; }
+.hero { width: min(1180px, 100% - 32px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px 48px; align-items: center; }
+.site-header h1 { font-size: clamp(28px, 4.4vw, 46px); line-height: 1.15; letter-spacing: -.01em; margin-bottom: 12px; text-wrap: balance; }
+.site-header p { max-width: 560px; font-size: clamp(16px, 1.6vw, 18px); opacity: .94; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.hero-button {
+    color: #fff; border: 2px solid rgb(255 255 255 / .6); border-radius: 12px; padding: 12px 20px;
+    font-weight: bold; text-decoration: none; text-align: center; transition: background-color .15s;
 }
-.site-header h1 { font-size: clamp(25px, 4vw, 36px); line-height: 1.2; margin-bottom: 8px; }
-.site-header p { max-width: 760px; margin: 0 auto; opacity: .94; }
+.hero-button:hover { background: rgb(255 255 255 / .14); }
+.hero-button-primary { background: #fff; border-color: #fff; color: #17477d; }
+.hero-button-primary:hover { background: #dce9f8; }
+
+.countdown {
+    display: flex; flex-direction: column; gap: 4px; padding: 20px 22px; border-radius: 16px; color: #fff; text-decoration: none;
+    background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .28); min-height: 150px;
+}
+.countdown:hover { background: rgb(255 255 255 / .18); }
+.countdown.is-loading { visibility: hidden; }
+.countdown-number { font-size: 56px; font-weight: 800; line-height: 1; }
+.countdown-text { display: flex; flex-direction: column; gap: 4px; }
+.countdown-label { font-weight: bold; line-height: 1.35; }
+.countdown-date { font-size: 14px; opacity: .92; }
 
 /* Менюто остава горе при скролване; на тесен екран е един ред с хоризонтално плъзгане. */
 .site-nav { position: sticky; top: 0; z-index: 100; background: #1d5596; box-shadow: 0 2px 8px rgb(0 0 0 / .18); }
@@ -117,7 +137,7 @@ h2 { color: var(--blue); line-height: 1.3; margin-bottom: 12px; }
 /* ---------- Полета и бутони ---------- */
 
 .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-.field label { font-weight: bold; font-size: 14px; }
+.field label, .field-label { font-weight: bold; font-size: 14px; }
 
 input, select {
     width: 100%;
@@ -126,6 +146,7 @@ input, select {
     border-radius: 9px;
     background: var(--surface);
 }
+input[type="range"] { padding: 0; border: 0; background: none; height: 32px; accent-color: var(--blue); cursor: pointer; }
 input:focus, select:focus { border-color: var(--blue); }
 [aria-invalid="true"] { border-color: var(--err); box-shadow: 0 0 0 1px var(--err); }
 
@@ -152,8 +173,8 @@ input:focus, select:focus { border-color: var(--blue); }
 
 .controls {
     display: grid;
-    grid-template-columns: minmax(220px, 1fr) minmax(170px, 240px) minmax(220px, 320px);
-    gap: 12px;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+    gap: 14px 24px;
     margin-bottom: 16px;
 }
 
@@ -164,8 +185,10 @@ input:focus, select:focus { border-color: var(--blue); }
     gap: 12px;
     color: var(--muted);
     font-size: 14px;
+    min-height: 44px;   /* бутонът се появява само при избран филтър */
     margin-bottom: 12px;
 }
+.results-line .button { flex: none; }
 
 .school-grid {
     display: grid;
@@ -411,10 +434,25 @@ input:focus, select:focus { border-color: var(--blue); }
 }
 
 /* Минимален бал по години */
-.year-ranges { list-style: none; padding: 0; margin: 6px 0 10px; display: flex; flex-wrap: wrap; gap: 8px; }
-.year-ranges li { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; display: flex; flex-direction: column; min-width: 120px; }
-.year-ranges .year { font-size: 12px; color: var(--muted); font-weight: bold; }
-.year-ranges .range { font-weight: bold; color: var(--blue); font-variant-numeric: tabular-nums; }
+.year-chart { margin: 10px 0 12px; }
+.year-chart figcaption { margin-top: 6px; }
+.year-plot { --plot: 180px; --pad: 22px; position: relative; }   /* --pad: място за числата над и под лентите */
+.year-axis { position: absolute; top: var(--pad); left: 34px; right: 0; height: var(--plot); }
+.year-tick { position: absolute; left: 0; right: 0; border-top: 1px solid var(--border); }
+.year-tick span { position: absolute; right: 100%; top: -9px; margin-right: 8px; font-size: 12px; line-height: 18px; color: var(--muted); }
+.year-columns { position: relative; list-style: none; padding: 0 0 0 34px; display: flex; }
+.year-columns li { position: relative; flex: 1; min-width: 0; text-align: center; }
+.year-column { position: relative; height: var(--plot); margin: var(--pad) 0; }
+.year-bar { position: absolute; left: 50%; width: 22px; margin-left: -11px; border-radius: 4px; background: var(--chart); }
+.year-bar.is-single { width: 12px; height: 12px !important; margin: 0 0 -6px -6px; border-radius: 50%; }
+.year-max, .year-min {
+    position: absolute; left: 50%; transform: translateX(-50%); padding: 0 3px; border-radius: 4px;
+    background: var(--surface); color: var(--text); font-size: 12px; line-height: 18px;
+}
+.year-max { bottom: calc(100% + 2px); }
+.year-min { top: calc(100% + 2px); }
+.year-columns .year { display: block; font-size: 13px; color: var(--muted); }
+.year-columns .is-current :is(.year, .year-max, .year-min) { font-weight: bold; color: var(--text); }
 .year-classes { margin: 6px 0; }
 .year-classes summary { cursor: pointer; font-weight: bold; color: var(--text-2); padding: 4px 0; }
 .year-classes .hint { margin: 4px 0 8px; }
@@ -427,15 +465,34 @@ input:focus, select:focus { border-color: var(--blue); }
 /* ---------- Малки екрани ---------- */
 
 @media (max-width: 760px) {
-    .controls { grid-template-columns: 1fr 1fr; }
-    .controls .field:first-child { grid-column: 1 / -1; }
+    .controls { grid-template-columns: minmax(0, 1fr); }
+    .site-header { padding: 26px 0 24px; }
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .countdown { flex-direction: row; align-items: center; gap: 16px; padding: 12px 16px; min-height: 84px; }
+    .countdown-number { font-size: 40px; }
+    .countdown-text { gap: 0; }
 }
 
 @media (max-width: 600px) {
     .container { width: calc(100% - 22px); margin: 20px auto; }
-    .controls, .calc-grid, .highlights { grid-template-columns: 1fr; }
-    .controls .field:first-child { grid-column: auto; }
-    .school-grid { grid-template-columns: 1fr; gap: 14px; }
+    .calc-grid, .highlights { grid-template-columns: 1fr; }
+    .hero-button { flex: 1 1 100%; }
+
+    /* Компактни карти: малка снимка вляво, а цялата карта отваря подробностите (там са описанието, адресът и сайтът). */
+    .school-grid { grid-template-columns: 1fr; gap: 10px; }
+    .school-card { position: relative; flex-direction: row; min-height: 92px; }
+    .school-card .school-image, .school-card .image-placeholder { width: 112px; flex: none; height: auto; aspect-ratio: auto; align-self: stretch; }
+    .school-card .school-image { height: 0; min-height: 100%; }
+    .school-card .image-placeholder { font-size: 11px; padding: 6px; overflow: hidden; }
+    .school-content { padding: 10px 30px 10px 12px; justify-content: center; min-width: 0; }
+    .school-card h3 { order: -1; font-size: 16px; line-height: 1.3; margin-bottom: 6px; }
+    .school-meta { margin-bottom: 0; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 4px 8px; }
+    .school-meta .badge { margin-left: 0; order: -1; }
+    .school-type { font-weight: normal; }
+    .school-card :is(.school-summary, .school-address, .button-secondary) { display: none; }
+    .school-card .button-primary { position: absolute; inset: 0; background: none; border-radius: var(--radius); font-size: 0; }
+    .school-card .button-primary:focus-visible { outline-offset: -3px; }
+    .school-card::after { content: "›" / ""; position: absolute; right: 12px; top: 50%; translate: 0 -55%; font-size: 24px; color: var(--muted); pointer-events: none; }
     .panel { padding: 19px 15px; }
     .calc-actions .button { flex: 1; }
     .results-line { flex-direction: column; align-items: flex-start; }
