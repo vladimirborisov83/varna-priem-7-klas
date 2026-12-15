@@ -89,7 +89,7 @@ export function prepareData(data) {
             minScores,
             classes,
             history,
-            typeName: types.get(s.type).name
+            typeName: s.typeName ?? types.get(s.type).name
         };
     });
 

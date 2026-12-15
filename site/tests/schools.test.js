@@ -32,7 +32,9 @@ test("всяко училище се намира при филтриране п
     for (const s of data.schools) {
         assert.ok(ids(filterSchools(data.schools, { type: s.type })).includes(s.id), s.id);
     }
-    assert.deepEqual(ids(filterSchools(data.schools, { type: "science-math" })), ["third-pmg"]);
+    assert.deepEqual(ids(filterSchools(data.schools, { type: "math" })), ["mg", "third-pmg"]);
+    assert.equal(data.schools.find(s => s.id === "third-pmg").typeName, "Природоматематическа гимназия");
+    assert.equal(data.schools.find(s => s.id === "mg").typeName, "Математическа гимназия");
 });
 
 test("търсене по съкращения", () => {

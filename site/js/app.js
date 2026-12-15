@@ -540,7 +540,7 @@ form.addEventListener("change", e => {
 });
 form.addEventListener("input", saveForm);
 
-/* ---------- Къде мога да вляза? ---------- */
+/* ---------- Къде да кандидатствам? ---------- */
 
 const CHANCES_KEY = "varna-chances-v1";
 const chancesForm = $("chances-form");
@@ -629,7 +629,7 @@ function showChances({ quiet = false } = {}) {
     chancesState.shown = true;
     renderChances(assessAll(data.schools, input));
     saveChances();
-    if (!quiet) track("chances/show", "Къде мога да вляза?");
+    if (!quiet) track("chances/show", "Къде да кандидатствам?");
 }
 
 function renderChances(rows) {
