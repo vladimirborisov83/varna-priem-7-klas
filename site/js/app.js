@@ -8,7 +8,7 @@ import {
 } from "./schools.js";
 import { DIPLOMA_SUBJECTS, assessAll, countLevels, classKey } from "./chances.js";
 import { EXAM_SUBJECTS } from "./exams.js";
-import { phoneHref } from "./private.js";
+import { IMAGE_KINDS, phoneHref } from "./private.js";
 import { EVENT_GROUPS, formatEventDate, eventStatus, nextEvent, countdown, daysBetween, formatDaysLeft, groupByMonth, todayIso } from "./dates.js";
 
 const DATA_URL = "data/schools.json";
@@ -67,13 +67,13 @@ function imagePlaceholder(school) {
     return ph;
 }
 
-function schoolImage(school, sizes) {
+function schoolImage(school, sizes, alt = "Сградата на " + school.name) {
     if (!school.image) return imagePlaceholder(school);
     const img = el("img", "school-image");
     img.src = `images/${school.image}-600.jpg`;
     img.srcset = `images/${school.image}-600.jpg 600w, images/${school.image}-1200.jpg 1200w`;
     img.sizes = sizes;
-    img.alt = "Сградата на " + school.name;
+    img.alt = alt;
     img.loading = "lazy";
     img.decoding = "async";
     img.width = 600;
@@ -975,6 +975,12 @@ $("clear-filters").addEventListener("click", () => {
 
 function privateCard(school) {
     const card = el("article", "private-card");
+    if (school.image) {
+        const kind = IMAGE_KINDS[school.imageKind];
+        const credit = el("p", "image-credit", `${kind.credit}: ${school.imageCredit.author}, `);
+        credit.append(externalLink(school.imageCredit.url, "източник"));
+        card.append(schoolImage(school, "(max-width: 600px) 100vw, 400px", `${kind.alt} ${school.name}`), credit);
+    }
     card.append(el("p", "private-kind", school.kind), el("h3", null, school.name));
 
     const programs = el("ul", "private-programs");

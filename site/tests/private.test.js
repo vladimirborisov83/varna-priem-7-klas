@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { prepareData } from "../js/schools.js";
 import { phoneHref, preparePrivateSchools } from "../js/private.js";
 
@@ -25,6 +25,16 @@ test("непълни данни се отхвърлят", () => {
     const school = { ...raw.privateSchools.schools[0], phone: "" };
     assert.throws(() => preparePrivateSchools({ ...raw.privateSchools, schools: [school] }), /phone/);
     assert.equal(preparePrivateSchools(undefined), null);
+});
+
+test("всяко училище има картинка с източник", () => {
+    for (const s of list.schools) {
+        for (const width of [600, 1200]) {
+            assert.ok(existsSync(new URL(`../images/${s.image}-${width}.jpg`, import.meta.url)), `${s.id}: ${width}`);
+        }
+    }
+    const school = { ...raw.privateSchools.schools[0], imageCredit: undefined };
+    assert.throws(() => preparePrivateSchools({ ...raw.privateSchools, schools: [school] }), /източник/);
 });
 
 test("телефонни връзки", () => {
