@@ -3,6 +3,7 @@
 import { prepareExams } from "./exams.js";
 import { MAX_SCORE, findPreset, formatPoints, formatRange } from "./calc.js";
 import { prepareCalendar } from "./dates.js";
+import { preparePrivateSchools } from "./private.js";
 
 /**
  * Проверява и допълва данните от schools.json. Хвърля грешка при несъответствие,
@@ -95,7 +96,8 @@ export function prepareData(data) {
         };
     });
 
-    return { meta: data.meta, types: data.types, schools, calendar: prepareCalendar(data.calendar), exams: prepareExams(data.exams) };
+    return { meta: data.meta, types: data.types, schools, calendar: prepareCalendar(data.calendar), exams: prepareExams(data.exams),
+        privateSchools: preparePrivateSchools(data.privateSchools) };
 }
 
 /**

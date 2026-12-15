@@ -1,6 +1,6 @@
 {
   "meta": {
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "minScores": {
       "year": 2026,
       "round": 1,
@@ -1662,6 +1662,101 @@
       "addressSource": "https://artschool-varna.com/"
     }
   ],
+  "privateSchools": {
+    "checked": "2026-12-16",
+    "schools": [
+      {
+        "id": "balgarche",
+        "name": "ЧСУ „Аз съм българче“",
+        "kind": "Средно училище",
+        "schoolYear": "2026/2027",
+        "programs": [
+          "Профил „Чужди езици“ – интензивен немски и испански",
+          "Профил „Предприемачески“ – разширен английски, информационни технологии и испански"
+        ],
+        "admission": "Заявление, среща с управителите и учител, договор. Препоръка от класния ръководител – по желание.",
+        "address": "местност „Траката“, ул. „6-та“ № 41, Варна",
+        "phone": "0896 612 095",
+        "website": "https://balgarche.eu/",
+        "admissionUrl": "https://balgarche.eu/bg/priem/gimnazialen-etap/"
+      },
+      {
+        "id": "exupery",
+        "name": "ЧПГ „Антоан дьо Сент-Екзюпери“",
+        "kind": "Профилирана гимназия",
+        "schoolYear": "2027/2028",
+        "programs": [
+          "Интензивен испански, английски, информатика и информационни технологии"
+        ],
+        "admission": "Интервю, тест по английски и защита на творчески проект. Успех от 7. клас поне „Много добър“; гледат се и резултатите от НВО.",
+        "deadlines": "Ранен прием до 31 март. Първи прием: защита на проекта на 23 юни, договори до 1 юли. Втори прием: защита на 21 юли, договори до 31 юли.",
+        "address": "ул. „Васил Друмев“ № 73, Варна",
+        "phone": "0879 525 204",
+        "website": "https://www.exupery.net/",
+        "admissionUrl": "https://www.exupery.net/apply-online"
+      },
+      {
+        "id": "demokratichno",
+        "name": "ЧСУ „Демократично образование Варна“",
+        "kind": "Средно училище",
+        "schoolYear": "2026/2027",
+        "programs": [
+          "Интензивен английски"
+        ],
+        "admission": "Среща с родителите, пробен ден за ученика, отговор до два работни дни и договор.",
+        "address": "ул. „Янко Славчев“ № 115, Варна",
+        "phone": "0886 238 101",
+        "website": "https://www.demokratichno.com/",
+        "admissionUrl": "https://www.demokratichno.com/priem-i-taksi"
+      },
+      {
+        "id": "byron",
+        "name": "ЧЕГ „Джордж Байрон“",
+        "kind": "Езикова гимназия",
+        "schoolYear": "2026/2027",
+        "programs": [
+          "Профил „Чужди езици“ – английски и немски"
+        ],
+        "admission": "По документи: свидетелство за основно образование и акт за раждане.",
+        "deadlines": "За 2026/2027 г. документите се приемаха след 1 юни.",
+        "address": "ул. „Д-р Борис Божков“ № 1, Варна",
+        "phone": "0888 628 305",
+        "website": "https://www.byronschool-varna.com/",
+        "admissionUrl": "https://www.byronschool-varna.com/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC/"
+      },
+      {
+        "id": "konto-trade",
+        "name": "ЧТГ „Конто Трейд“",
+        "kind": "Търговска гимназия",
+        "schoolYear": "2026/2027",
+        "programs": [
+          "Митническа и данъчна администрация",
+          "Банково дело",
+          "Оперативно счетоводство"
+        ],
+        "admission": "По документи. Една паралелка с 10 места и интензивен английски.",
+        "deadlines": "За 2026/2027 г. документите се приемаха от 1 юли до 10 септември.",
+        "address": "ул. „Преспа“ № 1, Варна",
+        "phone": "052 656 740",
+        "website": "https://tradescl.com/",
+        "admissionUrl": "https://tradescl.com/%D0%BF%D1%80%D0%B8%D0%B5%D0%BC/"
+      },
+      {
+        "id": "mechtateli",
+        "name": "ЧСУ „Мечтатели“",
+        "kind": "Средно училище",
+        "schoolYear": "2025/2026",
+        "programs": [
+          "Чуждоезиков профил – испански (18 часа седмично) и английски, с повече математика и информационни технологии"
+        ],
+        "admission": "Среща с родителите, тест за функционална грамотност, мотивационно писмо и договор. Учениците от 7. клас на училището са с предимство.",
+        "address": "ул. „Евлоги Георгиев“ № 24, Варна",
+        "phone": "0879 810 730",
+        "website": "https://mechtateli.eu/",
+        "admissionUrl": "https://mechtateli.eu/uchilishte/priem-uchilishte/"
+      }
+    ]
+  },
   "exams": {
     "title": "НВО от предишни години",
     "archiveUrl": "https://www.mon.bg/obshto-obrazovanie/natsionalno-vanshno-otsenyavane-nvo/nvo-za-vii-klas/testove-i-verni-otgovori-ot-nvo-za-vii-klas-po-godini/",
