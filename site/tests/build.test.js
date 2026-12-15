@@ -35,7 +35,7 @@ test("build копира само публичните файлове", () => {
     try {
         const out = join(tmp, "site");
         build({ root, out, target: "staging", version: "abc1234" });
-        for (const p of ["index.html", "data/schools.json", "js/app.js", "css/styles.css", "robots.txt", "CNAME", ".nojekyll"]) assert.ok(existsSync(join(out, p)), p);
+        for (const p of ["index.html", "data/schools.json", "js/app.js", "css/styles.css", "fonts/sofia-sans-cyrillic.woff2", "fonts/OFL.txt", "calendar/all.ics", "calendar/nvo.ics", "robots.txt", "CNAME", ".nojekyll"]) assert.ok(existsSync(join(out, p)), p);
         const page = readFileSync(join(out, "index.html"), "utf8");
         assert.ok(page.includes('href="css/styles.css?v=abc1234"') && page.includes('src="js/app.js?v=abc1234"'));
         for (const f of readdirSync(join(out, "js"))) {

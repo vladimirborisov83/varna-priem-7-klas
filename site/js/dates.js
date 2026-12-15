@@ -22,6 +22,13 @@ function validDate(iso) {
     return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
 }
 
+/* Постоянно id от групата и заглавието: при променена дата записът в календара се обновява, а не се дублира. */
+function eventId(e) {
+    let h = 0x811c9dc5;
+    for (const ch of `${e.group}|${e.title}`) h = Math.imul(h ^ ch.codePointAt(0), 0x01000193) >>> 0;
+    return `${e.group}-${h.toString(16).padStart(8, "0")}`;
+}
+
 /** Проверява календара от schools.json и връща събитията подредени по дата. Хвърля грешка при несъответствие. */
 export function prepareCalendar(calendar) {
     if (!calendar) return null;
@@ -37,8 +44,9 @@ export function prepareCalendar(calendar) {
         if (e.end && e.until) throw new Error(`${where}: „до“ не може да е период`);
         if (e.time != null && !/^\d{2}:\d{2}$/.test(e.time)) throw new Error(`${where}: невалиден час ${e.time}`);
         if (!sourceUrls.has(e.source)) throw new Error(`${where}: източникът не е в calendar.sources`);
-        return { end: null, until: false, time: null, note: "", ...e };
+        return { end: null, until: false, time: null, note: "", ...e, id: eventId(e) };
     });
+    if (new Set(events.map(e => e.id)).size !== events.length) throw new Error("calendar: повтарящо се събитие");
     events.sort((a, b) => a.start.localeCompare(b.start));
     return { ...calendar, events };
 }
@@ -69,6 +77,17 @@ export function nextEvent(events, today) {
     return events.find(e => eventStatus(e, today) !== "past") ?? null;
 }
 
+/* Цели дни от today до iso (отрицателно за минала дата). */
+export function daysBetween(today, iso) {
+    const utc = s => { const { y, m, d } = parts(s); return Date.UTC(y, m - 1, d); };
+    return Math.round((utc(iso) - utc(today)) / 86400000);
+}
+
+/* „утре“, „след 12 дни“ – само за предстоящи дати. */
+export function formatDaysLeft(days) {
+    return days === 1 ? "утре" : `след ${days} дни`;
+}
+
 /**
  * За брояча в началото: следващият задължителен изпит от НВО, а след изпитите – следващата дата от приема.
  * Връща { event, days } (0 = днес) или null, когато кампанията е приключила.
@@ -78,8 +97,7 @@ export function countdown(events, today) {
     const event = ahead.find(e => e.group === "nvo" && e.time && !e.title.includes("по желание"))
         ?? ahead.find(e => e.group === "admission");
     if (!event) return null;
-    const utc = iso => { const { y, m, d } = parts(iso); return Date.UTC(y, m - 1, d); };
-    return { event, days: Math.round((utc(event.start) - utc(today)) / 86400000) };
+    return { event, days: daysBetween(today, event.start) };
 }
 
 /* По месеци: [{ key: "2027-06", label: "юни 2027", events }] */

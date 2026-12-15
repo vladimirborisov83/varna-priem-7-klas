@@ -1,6 +1,20 @@
+/* ---------- Шрифт: Sofia Sans (SIL OFL, fonts/OFL.txt) ---------- */
+
+@font-face {
+    font-family: "Sofia Sans"; font-weight: 400 800; font-display: swap;
+    src: url("../fonts/sofia-sans-cyrillic.woff2") format("woff2");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+    font-family: "Sofia Sans"; font-weight: 400 800; font-display: swap;
+    src: url("../fonts/sofia-sans-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ---------- Основа ---------- */
 
 :root {
+    color-scheme: light;
     --blue: #17477d;
     --blue-strong: #10365f;
     --blue-soft: #eaf2fb;
@@ -20,34 +34,47 @@
     --info-bg: #e8f0fb; --info: #1d4f8f;
     --err-bg: #fdecec;  --err: #9b1c1c;
 
+    /* Цвят според вида училище – винаги заедно с икона и надпис */
+    --math: #1d4f9c;        --math-bg: #e5effc;
+    --language: #5636b8;    --language-bg: #eeeafc;
+    --vocational: #974200;  --vocational-bg: #fdeee0;
+    --secondary: #12663b;   --secondary-bg: #e3f4ea;
+    --specialized: #9c1f62; --specialized-bg: #fce8f2;
+
     --radius: 14px;
     --shadow: 0 4px 16px rgb(15 23 42 / .08);
     --shadow-hover: 0 10px 26px rgb(15 23 42 / .14);
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --blue: #7cb1ec;
-        --blue-strong: #a3c8f2;
-        --blue-soft: #1d3656;
-        --on-blue: #0b1424;
-        --chart: #4a8ad0;
-        --text: #e2e8f0;
-        --text-2: #cbd5e1;
-        --muted: #94a3b8;
-        --bg: #0f172a;
-        --surface: #1a2536;
-        --surface-2: #152033;
-        --border: #334155;
+/* data-theme се задава от скрипта в <head>: изборът на посетителя или темата на устройството. */
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --blue: #7cb1ec;
+    --blue-strong: #a3c8f2;
+    --blue-soft: #1d3656;
+    --on-blue: #0b1424;
+    --chart: #4a8ad0;
+    --text: #e2e8f0;
+    --text-2: #cbd5e1;
+    --muted: #94a3b8;
+    --bg: #0f172a;
+    --surface: #1a2536;
+    --surface-2: #152033;
+    --border: #334155;
 
-        --ok-bg: #11301f;   --ok: #86efac;
-        --warn-bg: #3a2a0c; --warn: #fcd34d;
-        --info-bg: #15294a; --info: #93c5fd;
-        --err-bg: #3b1616;  --err: #fca5a5;
+    --ok-bg: #11301f;   --ok: #86efac;
+    --warn-bg: #3a2a0c; --warn: #fcd34d;
+    --info-bg: #15294a; --info: #93c5fd;
+    --err-bg: #3b1616;  --err: #fca5a5;
 
-        --shadow: 0 4px 16px rgb(0 0 0 / .35);
-        --shadow-hover: 0 10px 26px rgb(0 0 0 / .5);
-    }
+    --shadow: 0 4px 16px rgb(0 0 0 / .35);
+    --shadow-hover: 0 10px 26px rgb(0 0 0 / .5);
+
+    --math: #9cc5f7;        --math-bg: #1b3557;
+    --language: #c3b5fb;    --language-bg: #322a5c;
+    --vocational: #f8b98a;  --vocational-bg: #4a2b16;
+    --secondary: #8fdcb0;   --secondary-bg: #173d2a;
+    --specialized: #f3a6cf; --specialized-bg: #4b2039;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -56,7 +83,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 60px; }   /* място за закаченото меню */
 
 body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    font-family: "Sofia Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
@@ -73,6 +100,14 @@ a { color: var(--blue); }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 [hidden] { display: none !important; }
+
+.icon { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.2em; }
+
+.type-math        { --type: var(--math);        --type-bg: var(--math-bg); }
+.type-language    { --type: var(--language);    --type-bg: var(--language-bg); }
+.type-vocational  { --type: var(--vocational);  --type-bg: var(--vocational-bg); }
+.type-secondary   { --type: var(--secondary);   --type-bg: var(--secondary-bg); }
+.type-specialized { --type: var(--specialized); --type-bg: var(--specialized-bg); }
 
 .nowrap { white-space: nowrap; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -102,11 +137,20 @@ h2 { color: var(--blue); line-height: 1.3; margin-bottom: 12px; }
 /* ---------- Заглавна част ---------- */
 
 .site-header { background: linear-gradient(135deg, #17477d, #2563a6); color: #fff; padding: 44px 0 40px; }
+.site-header { position: relative; }
+.theme-toggle {
+    position: absolute; top: 10px; right: max(16px, 50% - 590px); display: inline-flex; align-items: center; gap: 6px;
+    border: 1px solid rgb(255 255 255 / .35); border-radius: 99px; background: none; color: #fff; padding: 4px 12px; font-size: 14px;
+}
+.theme-toggle:hover { background: rgb(255 255 255 / .14); }
+.theme-toggle:focus-visible { outline-color: #fff; }
+[data-theme="dark"] .icon-moon, :root:not([data-theme="dark"]) .icon-sun { display: none; }
 .hero { width: min(1180px, 100% - 32px); margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px 48px; align-items: center; }
 .site-header h1 { font-size: clamp(28px, 4.4vw, 46px); line-height: 1.15; letter-spacing: -.01em; margin-bottom: 12px; text-wrap: balance; }
 .site-header p { max-width: 560px; font-size: clamp(16px, 1.6vw, 18px); opacity: .94; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
 .hero-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 9px;
     color: #fff; border: 2px solid rgb(255 255 255 / .6); border-radius: 12px; padding: 12px 20px;
     font-weight: bold; text-decoration: none; text-align: center; transition: background-color .15s;
 }
@@ -201,6 +245,7 @@ input:focus, select:focus { border-color: var(--blue); }
     border-radius: var(--radius);
     overflow: hidden;
     box-shadow: var(--shadow);
+    border-top: 4px solid var(--type);
     display: flex;
     flex-direction: column;
     transition: transform .18s, box-shadow .18s;
@@ -224,10 +269,16 @@ input:focus, select:focus { border-color: var(--blue); }
 }
 
 .school-content { padding: 16px; display: flex; flex-direction: column; flex: 1; }
-/* Без пренасяне: баджът с бала е винаги горе вдясно; дълъг вид училище се пренася на 2 реда до него. */
 .school-meta { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 8px; }
-.school-type { color: var(--muted); font-size: 13px; font-weight: bold; min-width: 0; line-height: 1.5; }
-.school-meta .badge { flex-shrink: 0; margin-left: auto; }
+.school-type { display: inline-flex; align-items: center; gap: 6px; color: var(--type); background: var(--type-bg); border-radius: 8px; padding: 3px 9px; font-size: 13px; font-weight: bold; min-width: 0; line-height: 1.3; }
+.school-facts { list-style: none; padding: 10px 0 0; margin: 0 0 14px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 13px; color: var(--text-2); }
+.school-facts li { display: inline-flex; align-items: center; gap: 6px; }
+.school-facts .icon { color: var(--type); }
+/* Балът стои върху снимката; на телефон (долу) е при текста. */
+@media (min-width: 601px) {
+    .school-card { position: relative; }
+    .school-card .badge { position: absolute; top: 10px; right: 10px; font-size: 14px; padding: 4px 11px; background: var(--surface); color: var(--text); box-shadow: 0 2px 8px rgb(0 0 0 / .3); }
+}
 .badge {
     font-size: 12px;
     font-weight: bold;
@@ -239,7 +290,7 @@ input:focus, select:focus { border-color: var(--blue); }
 }
 .school-card h3 { font-size: 18px; line-height: 1.35; margin-bottom: 8px; }
 .school-summary { color: var(--text-2); font-size: 14px; flex: 1; margin-bottom: 14px; }
-.school-address { color: var(--muted); font-size: 13px; margin: -4px 0 8px; }
+.school-address { display: flex; gap: 5px; align-items: flex-start; color: var(--muted); font-size: 13px; margin: -4px 0 8px; }
 .dialog-address { margin: 4px 0 12px; }
 .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 
@@ -389,8 +440,11 @@ input:focus, select:focus { border-color: var(--blue); }
 .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip {
     border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
-    border-radius: 99px; padding: 5px 12px; font: inherit; font-size: 13px; cursor: pointer;
+    border-radius: 99px; padding: 5px 12px; font: inherit; font-size: 14px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 6px;
 }
+.chip .icon { color: var(--type); }
+.chip[aria-pressed="true"] .icon { color: inherit; }
 .chip[aria-pressed="true"] { background: var(--blue); border-color: var(--blue); color: var(--surface); font-weight: bold; }
 
 .chance-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
@@ -468,7 +522,7 @@ input:focus, select:focus { border-color: var(--blue); }
     .nav-long { display: none; }
     .nav-short { display: inline; }
 }
-@media (max-width: 720px) {
+@media (max-width: 780px) {
     html { scroll-padding-top: 92px; }
     .site-nav-links { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px; width: auto; padding: 7px 10px; }
     .site-nav a { grid-column: span 4; padding: 5px 2px; font-size: clamp(12px, 3.5vw, 14px); text-align: center; }
@@ -491,19 +545,21 @@ input:focus, select:focus { border-color: var(--blue); }
     .container { width: calc(100% - 22px); margin: 20px auto; }
     .calc-grid, .highlights { grid-template-columns: 1fr; }
     .hero-button { flex: 1 1 100%; }
+    .theme-toggle { top: 8px; right: 10px; padding: 8px; }
+    .theme-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* остава за екранните четци */
 
     /* Компактни карти: малка снимка вляво, а цялата карта отваря подробностите (там са описанието, адресът и сайтът). */
     .school-grid { grid-template-columns: 1fr; gap: 10px; }
-    .school-card { position: relative; flex-direction: row; min-height: 92px; }
+    .school-card { position: relative; flex-direction: row; min-height: 92px; border-top: 0; border-left: 4px solid var(--type); }
     .school-card .school-image, .school-card .image-placeholder { width: 112px; flex: none; height: auto; aspect-ratio: auto; align-self: stretch; }
     .school-card .school-image { height: 0; min-height: 100%; }
     .school-card .image-placeholder { font-size: 11px; padding: 6px; overflow: hidden; }
     .school-content { padding: 10px 30px 10px 12px; justify-content: center; min-width: 0; }
     .school-card h3 { order: -1; font-size: 16px; line-height: 1.3; margin-bottom: 6px; }
     .school-meta { margin-bottom: 0; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 4px 8px; }
-    .school-meta .badge { margin-left: 0; order: -1; }
-    .school-type { font-weight: normal; }
-    .school-card :is(.school-summary, .school-address, .button-secondary) { display: none; }
+    .school-meta .badge { order: -1; }
+    .school-type { padding: 2px 8px; }
+    .school-card :is(.school-summary, .school-address, .school-facts, .button-secondary) { display: none; }
     .school-card .button-primary { position: absolute; inset: 0; background: none; border-radius: var(--radius); font-size: 0; }
     .school-card .button-primary:focus-visible { outline-offset: -3px; }
     .school-card::after { content: "›" / ""; position: absolute; right: 12px; top: 50%; translate: 0 -55%; font-size: 24px; color: var(--muted); pointer-events: none; }
@@ -529,9 +585,18 @@ input:focus, select:focus { border-color: var(--blue); }
 .exams-table thead th { font-size: 14px; }
 .exams-table .hint { font-weight: normal; }
 .dates-month h3 { font-size: 16px; margin: 18px 0 8px; text-transform: capitalize; }
-.event-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-.event { display: grid; grid-template-columns: 11em 1fr; gap: 4px 14px; padding: 10px 12px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
-.event:first-child { border-top: 0; }
+.calendar-add { margin: 0 0 6px; }
+.calendar-add .button { display: inline-flex; align-items: center; gap: 8px; }
+.calendar-add .hint { margin-top: 6px; }
+
+/* Времева линия: черта отляво и точка за всяко събитие (минало – плътна сива, следващо – голяма). */
+.event-list { list-style: none; padding: 0; margin: 0; }
+.event { --dot: var(--border); position: relative; display: grid; grid-template-columns: 11em 1fr auto; gap: 4px 14px; padding: 10px 10px 10px 32px; border-radius: 10px; }
+.event::before { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.event::after { content: ""; position: absolute; left: 6px; top: 16px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 3px solid var(--dot); }
+.event-left { display: block; font-size: 13px; font-weight: normal; color: var(--text-2); }
+.event-add { align-self: start; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; color: var(--blue); font-size: 17px; }
+.event-add:hover { background: var(--blue-soft); }
 .event-date { font-weight: bold; font-variant-numeric: tabular-nums; }
 .event-title { margin: 0; }
 .event-meta { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -542,13 +607,17 @@ input:focus, select:focus { border-color: var(--blue); }
 .tag-aptitude { background: var(--warn-bg); color: var(--warn); }
 .tag-admission { background: var(--ok-bg); color: var(--ok); }
 .tag-special { background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
-.event-nvo { border-left-color: var(--info); }
-.event-aptitude { border-left-color: var(--warn); }
-.event-admission { border-left-color: var(--ok); }
-.event-past { opacity: .6; }
+.event-nvo { --dot: var(--info); }
+.event-aptitude { --dot: var(--warn); }
+.event-admission { --dot: var(--ok); }
+.event-past > * { opacity: .6; }
+.event-past::after { background: var(--border); border-color: var(--border); }
 .event-next, .event-now { background: var(--blue-soft); }
+:is(.event-next, .event-now)::after { left: 3px; top: 13px; width: 18px; height: 18px; background: var(--dot); border-color: var(--surface); box-shadow: 0 0 0 2px var(--dot); }
 @media (max-width: 600px) {
-    .event { grid-template-columns: 1fr; }
+    .event { grid-template-columns: minmax(0, 1fr) auto; }
+    .event-date, .event-body { grid-column: 1; }
+    .event-add { grid-column: 2; grid-row: 1 / span 2; }
 }
 
 /* ---------- Версия и тестова среда ---------- */

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { prepareData } from "../js/schools.js";
-import { prepareCalendar, formatEventDate, eventStatus, nextEvent, groupByMonth, todayIso, countdown } from "../js/dates.js";
+import { prepareCalendar, formatEventDate, eventStatus, nextEvent, groupByMonth, todayIso, countdown, daysBetween, formatDaysLeft } from "../js/dates.js";
 
 const raw = JSON.parse(readFileSync(new URL("../data/schools.json", import.meta.url), "utf8"));
 const { calendar } = prepareData(raw);
@@ -78,4 +78,10 @@ test("броячът сочи следващия задължителен изп
     assert.deepEqual(at("2027-06-19"), ["НВО по математика", 2]);
     assert.equal(countdown(calendar.events, "2027-06-22").event.start, "2027-07-09");
     assert.equal(at("2027-10-01"), null);
+});
+
+test("оставащи дни", () => {
+    assert.equal(daysBetween("2027-03-27", "2027-03-29"), 2);   // през смяната на часа
+    assert.equal(formatDaysLeft(1), "утре");
+    assert.equal(formatDaysLeft(12), "след 12 дни");
 });

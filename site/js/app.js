@@ -8,7 +8,7 @@ import {
 } from "./schools.js";
 import { DIPLOMA_SUBJECTS, assessAll, countLevels, classKey } from "./chances.js";
 import { EXAM_SUBJECTS } from "./exams.js";
-import { EVENT_GROUPS, formatEventDate, eventStatus, nextEvent, countdown, groupByMonth, todayIso } from "./dates.js";
+import { EVENT_GROUPS, formatEventDate, eventStatus, nextEvent, countdown, daysBetween, formatDaysLeft, groupByMonth, todayIso } from "./dates.js";
 
 const DATA_URL = "data/schools.json";
 const STORE_KEY = "varna-calc-v2";
@@ -27,6 +27,23 @@ function el(tag, className, text) {
     if (className) e.className = className;
     if (text != null) e.textContent = text;
     return e;
+}
+
+/** Икона от спрайта в index.html; само за украса – текстът до нея носи смисъла. */
+function icon(name) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "icon");
+    svg.setAttribute("aria-hidden", "true");
+    const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+    use.setAttribute("href", "#i-" + name);
+    svg.append(use);
+    return svg;
+}
+
+function typeTag(school) {
+    const tag = el("span", `school-type type-${school.type}`);
+    tag.append(icon(school.type), el("span", null, school.typeName));
+    return tag;
 }
 
 function externalLink(href, text, className) {
@@ -73,12 +90,26 @@ const sortSelect = $("sort");
 const resultsCount = $("results-count");
 let typeFilter = "all";
 
+/* Накратко за картата: брой паралелки и коефициентите на НВО. */
+function schoolFacts(school) {
+    const count = school.classes.length;
+    if (!count) return [];
+    const facts = [["classes", count === 1 ? "1 паралелка" : `${count} паралелки`]];
+    const formula = formulaDefaults(school);
+    if (formula?.scope === "school" && school.classes.every(c => c.weights)) {
+        facts.push(["calculator", WEIGHT_PRESETS.find(p => p.id === formula.weightsId).label.replace("математика", "мат.")]);
+    } else if (formula?.scope === "mixed") {
+        facts.push(["calculator", "различни коефициенти"]);
+    }
+    return facts;
+}
+
 function schoolCard(school) {
-    const card = el("article", "school-card");
+    const card = el("article", `school-card type-${school.type}`);
     const content = el("div", "school-content");
 
     const meta = el("div", "school-meta");
-    meta.append(el("span", "school-type", school.typeName));
+    meta.append(typeTag(school));
     const badge = scoreBadge(school);
     if (badge) {
         const b = el("span", "badge", badge);
@@ -97,8 +128,23 @@ function schoolCard(school) {
     if (school.website) actions.append(externalLink(school.website, "Официален сайт", "button button-secondary"));
 
     content.append(meta, el("h3", null, school.name));
-    if (school.address) content.append(el("p", "school-address", school.address));
-    content.append(el("p", "school-summary", school.description), actions);
+    if (school.address) {
+        const address = el("p", "school-address");
+        address.append(icon("map-pin"), el("span", null, school.address));
+        content.append(address);
+    }
+    content.append(el("p", "school-summary", school.description));
+    const facts = schoolFacts(school);
+    if (facts.length) {
+        const list = el("ul", "school-facts");
+        list.append(...facts.map(([name, text]) => {
+            const li = el("li");
+            li.append(icon(name), el("span", null, text));
+            return li;
+        }));
+        content.append(list);
+    }
+    content.append(actions);
     card.append(schoolImage(school, "(max-width: 600px) 120px, 300px"), content);
     return card;
 }
@@ -316,7 +362,7 @@ function openSchool(id, { updateHash = true } = {}) {
     dialogBody.replaceChildren(
         schoolImage(school, "(max-width: 780px) 100vw, 760px"),
         ...credit,
-        el("p", "muted", school.typeName),
+        typeTag(school),
         addressLine(school),
         detail("За училището", school.description),
         highlights,
@@ -863,7 +909,9 @@ function fillFilters() {
     const types = [{ id: "all", plural: "Всички" }, ...data.types.filter(t => used.has(t.id))];
     $("type-filter").replaceChildren(...types.map(t => {
         const count = filterSchools(data.schools, { type: t.id }).length;
-        const chip = el("button", "chip", `${t.plural} (${count})`);
+        const chip = el("button", `chip type-${t.id}`);
+        if (t.id !== "all") chip.append(icon(t.id));
+        chip.append(`${t.plural} (${count})`);
         chip.type = "button";
         chip.dataset.type = t.id;
         chip.addEventListener("click", () => { typeFilter = t.id; renderSchools(); });
@@ -930,6 +978,7 @@ function eventItem(e, today, next) {
     const when = el("div", "event-date", formatEventDate(e));
     const body = el("div", "event-body");
     body.append(el("p", "event-title", e.title));
+    if (status === "upcoming" && e === next) when.append(el("span", "event-left", formatDaysLeft(daysBetween(today, e.start))));
     const meta = el("p", "event-meta");
     meta.append(el("span", `event-tag tag-${e.group}`, EVENT_GROUPS[e.group].label));
     if (status === "now") meta.append(el("span", "event-status", "сега"));
@@ -937,6 +986,14 @@ function eventItem(e, today, next) {
     body.append(meta);
     if (e.note) body.append(el("p", "event-note", e.note));
     li.append(when, body);
+    if (status !== "past") {
+        const add = el("a", "event-add");
+        add.href = `calendar/${e.id}.ics`;
+        add.title = "Добави в календара";
+        add.setAttribute("aria-label", "Добави в календара: " + e.title);
+        add.append(icon("calendar-plus"));
+        li.append(add);
+    }
     return li;
 }
 
@@ -970,6 +1027,12 @@ function renderDates() {
     $("dates-filters").replaceChildren(...chips);
 
     const events = cal.events.filter(e => datesFilter === "all" || e.group === datesFilter);
+    const add = $("calendar-add");
+    add.href = `calendar/${datesFilter}.ics`;
+    add.replaceChildren(icon("calendar-plus"), datesFilter === "all"
+        ? `Добави всички дати в календара (${events.length})`
+        : `Добави в календара: ${EVENT_GROUPS[datesFilter].label} (${events.length})`);
+
     const months = groupByMonth(events).map(m => {
         const box = el("div", "dates-month");
         box.append(el("h3", null, m.label));
@@ -1055,6 +1118,36 @@ function trackSection() {
     addEventListener("resize", queue);
     update();
 }
+
+/* ---------- Светла и тъмна тема ---------- */
+
+const THEME_KEY = "varna-theme";
+
+/* Началната тема е зададена в <head>. Избор, който съвпада с устройството, не се пази – сайтът пак го следва. */
+function setupTheme() {
+    const root = document.documentElement;
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    const systemTheme = () => system.matches ? "dark" : "light";
+    const button = $("theme-toggle");
+    const apply = theme => {
+        root.dataset.theme = theme;
+        $("theme-label").textContent = theme === "dark" ? "Светла тема" : "Тъмна тема";
+    };
+    const saved = () => { try { return localStorage.getItem(THEME_KEY); } catch { return null; } };
+    button.addEventListener("click", () => {
+        const theme = root.dataset.theme === "dark" ? "light" : "dark";
+        apply(theme);
+        try {
+            if (theme === systemTheme()) localStorage.removeItem(THEME_KEY);
+            else localStorage.setItem(THEME_KEY, theme);
+        } catch { /* без localStorage изборът важи до затваряне на страницата */ }
+    });
+    system.addEventListener("change", () => { if (!saved()) apply(systemTheme()); });
+    apply(root.dataset.theme);
+    button.hidden = false;
+}
+
+setupTheme();
 
 /* ---------- Старт ---------- */
 

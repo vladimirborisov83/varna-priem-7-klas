@@ -8,8 +8,9 @@ import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } f
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { writeCalendar } from "./calendar.mjs";
 
-export const PUBLIC = ["index.html", "css", "js", "data", "images", "img"];
+export const PUBLIC = ["index.html", "css", "js", "data", "images", "img", "fonts"];
 export const PRODUCTION_URL = "https://varna.gimnazii.eu/";
 export const STAGING_DOMAIN = "staging.gimnazii.eu";
 const RELEASES = "https://github.com/vladimirborisov83/varna-priem-7-klas/releases/tag/";
@@ -55,6 +56,7 @@ export function build({ root, out, target, version }) {
         const file = join(out, "js", name);
         writeFileSync(file, versionImports(readFileSync(file, "utf8"), version));
     }
+    writeCalendar(root, out);
     if (target === "staging") {
         writeFileSync(join(out, "robots.txt"), "User-agent: *\nDisallow: /\n");
         writeFileSync(join(out, "CNAME"), STAGING_DOMAIN + "\n");

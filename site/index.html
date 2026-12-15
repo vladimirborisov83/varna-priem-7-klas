@@ -19,6 +19,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://varna.gimnazii.eu/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/sofia-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Темата се задава преди показването на страницата, за да няма примигване. Без избор следва устройството. -->
+<script>
+(() => {
+    let saved = null;
+    try { saved = localStorage.getItem("varna-theme"); } catch { /* без localStorage */ }
+    const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+})();
+</script>
 <link rel="stylesheet" href="css/styles.css">
 <script type="module" src="js/app.js"></script>
 <!-- Анонимна статистика на посещенията, без бисквитки (GoatCounter). Не брои localhost. -->
@@ -27,14 +37,35 @@
 <body>
 <a class="skip-link" href="#main">Към съдържанието</a>
 
+<!-- Икони: Lucide (lucide.dev), лиценз ISC -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-calendar-plus" viewBox="0 0 24 24"><path d="M8 2v4" /><path d="M16 2v4" /><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" /><path d="M3 10h18" /><path d="M16 19h6" /><path d="M19 16v6" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
+    <symbol id="i-math" viewBox="0 0 24 24"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2" /></symbol>
+    <symbol id="i-language" viewBox="0 0 24 24"><path d="m5 8 6 6" /><path d="m4 14 6-6 2-3" /><path d="M2 5h12" /><path d="M7 2h1" /><path d="m22 22-5-10-5 10" /><path d="M14 18h6" /></symbol>
+    <symbol id="i-vocational" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></symbol>
+    <symbol id="i-secondary" viewBox="0 0 24 24"><path d="M14 22v-4a2 2 0 1 0-4 0v4" /><path d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10" /><path d="M18 5v17" /><path d="m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6" /><path d="M6 5v17" /><circle cx="12" cy="9" r="2" /></symbol>
+    <symbol id="i-specialized" viewBox="0 0 24 24"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" /><path d="M11 12 5.12 2.2" /><path d="m13 12 5.88-9.8" /><path d="M8 7h8" /><circle cx="12" cy="17" r="5" /><path d="M12 18v-2h-.5" /></symbol>
+    <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /><circle cx="12" cy="12" r="10" /></symbol>
+    <symbol id="i-classes" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
+    <symbol id="i-calculator" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2" /><line x1="8" x2="16" y1="6" y2="6" /><line x1="16" x2="16" y1="14" y2="18" /><path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" /><path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" /></symbol>
+</svg>
+
 <header class="site-header">
+    <button type="button" class="theme-toggle" id="theme-toggle" hidden>
+        <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <span id="theme-label"></span>
+    </button>
     <div class="hero">
         <div class="hero-main">
             <h1>Прием след <span class="nowrap">7-ми</span> клас във Варна</h1>
             <p>Училища, специалности, минимални балове и калкулатор на бала&nbsp;– всичко на едно място.</p>
             <div class="hero-actions">
-                <a class="hero-button hero-button-primary" href="#chances">Виж къде да кандидатстваш</a>
-                <a class="hero-button" href="#schools">Разгледай училищата</a>
+                <a class="hero-button hero-button-primary" href="#chances"><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg>Виж къде да кандидатстваш</a>
+                <a class="hero-button" href="#schools"><svg class="icon" aria-hidden="true"><use href="#i-secondary"/></svg>Разгледай училищата</a>
             </div>
         </div>
         <!-- Попълва се от js/app.js; мястото е запазено, за да не подскача страницата. -->
@@ -98,6 +129,10 @@
         <p class="muted" id="dates-intro">Графикът на НВО, изпитите за способности и класирането според заповедите на МОН.</p>
         <div id="dates-next"></div>
         <div class="chip-group dates-filters" id="dates-filters" role="group" aria-label="Покажи датите за"></div>
+        <div class="calendar-add">
+            <a class="button button-primary" id="calendar-add" href="calendar/all.ics"></a>
+            <p class="hint">Записва датите в календара на телефона или компютъра. Ако МОН ги промени, записаното няма да се обнови само – провери тук отново.</p>
+        </div>
         <div id="dates-list"></div>
         <p class="hint" id="dates-sources"></p>
     </section>
