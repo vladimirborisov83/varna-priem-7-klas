@@ -7,6 +7,7 @@ import {
     yearRanges, mapsUrl
 } from "./schools.js";
 import { DIPLOMA_SUBJECTS, assessAll, countLevels, classKey } from "./chances.js";
+import { EXAM_SUBJECTS } from "./exams.js";
 import { EVENT_GROUPS, formatEventDate, eventStatus, nextEvent, groupByMonth, todayIso } from "./dates.js";
 
 const DATA_URL = "data/schools.json";
@@ -912,7 +913,48 @@ function renderDates() {
     src.append(". Датите може да бъдат променени – проверявай в сайта на МОН и РУО – Варна.");
 }
 
+/* ---------- Матури от предишни години ---------- */
+
+function renderExams() {
+    const section = $("exams");
+    const exams = data.exams;
+    if (!exams) { section.hidden = true; return; }
+    $("exams-heading").textContent = exams.title;
+
+    const table = el("table", "exams-table");
+    const head = el("tr");
+    head.append(el("th", "", "Година"), ...Object.values(EXAM_SUBJECTS).map(label => el("th", "", label)));
+    const thead = el("thead");
+    thead.append(head);
+    table.append(thead);
+    const body = el("tbody");
+    for (const y of exams.years) {
+        const row = el("tr");
+        const yearCell = el("th", "", String(y.year));
+        yearCell.scope = "row";
+        if (y.minutes) yearCell.append(el("span", "hint", ` · ${y.minutes} мин.`));
+        row.append(yearCell);
+        for (const key of Object.keys(EXAM_SUBJECTS)) {
+            const cell = el("td");
+            cell.append(y[key]
+                ? externalLink(y[key], "Тест (PDF)")
+                : externalLink(exams.archiveUrl, "В архива на МОН"));
+            row.append(cell);
+        }
+        body.append(row);
+        if (y.note) row.lastChild.append(el("div", "hint", y.note));
+    }
+    table.append(body);
+    $("exams-list").replaceChildren(table);
+
+    const note = $("exams-note");
+    note.replaceChildren("Всички изпитни материали и ключове: ");
+    note.append(externalLink(exams.archiveUrl, "архив на МОН"));
+    note.append(". Файловете не се съхраняват в този сайт.");
+}
+
 /* ---------- Старт ---------- */
+
 
 async function init() {
     try {
@@ -940,6 +982,7 @@ async function init() {
     fillChancesForm();
     loadChances();
     renderDates();
+    renderExams();
     renderSchools();
     syncDialogWithHash();
     window.addEventListener("hashchange", syncDialogWithHash);

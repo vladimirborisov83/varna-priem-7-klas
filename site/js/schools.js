@@ -1,5 +1,6 @@
 /* Работа с данните за училищата: проверка, търсене, подредба. Без DOM. */
 
+import { prepareExams } from "./exams.js";
 import { findPreset, formatPoints, formatRange } from "./calc.js";
 import { prepareCalendar } from "./dates.js";
 
@@ -92,7 +93,7 @@ export function prepareData(data) {
         };
     });
 
-    return { meta: data.meta, types: data.types, schools, calendar: prepareCalendar(data.calendar) };
+    return { meta: data.meta, types: data.types, schools, calendar: prepareCalendar(data.calendar), exams: prepareExams(data.exams) };
 }
 
 /* Профилите и специалностите без езика и дуалното обучение, без повторения:

@@ -453,6 +453,10 @@ input:focus, select:focus { border-color: var(--blue); }
 
 .dates-next { margin: 12px 0; }
 .dates-filters { margin-bottom: 14px; }
+.exams-table { width: 100%; border-collapse: collapse; }
+.exams-table th, .exams-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border, #ddd); vertical-align: top; }
+.exams-table thead th { font-size: 14px; }
+.table-wrap { overflow-x: auto; }
 .dates-month h3 { font-size: 16px; margin: 18px 0 8px; text-transform: capitalize; }
 .event-list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
 .event { display: grid; grid-template-columns: 11em 1fr; gap: 4px 14px; padding: 10px 12px; border-top: 1px solid var(--border); border-left: 4px solid var(--border); }
