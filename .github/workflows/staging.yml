@@ -1,0 +1,51 @@
+name: Deploy staging site
+
+# staging = тестовата версия (https://staging.gimnazii.eu/). Публикува се в отделното хранилище
+# varna-priem-7-klas-staging (GitHub Pages дава само един сайт на хранилище) с deploy key,
+# който има права само там. Без GoatCounter, с noindex и лента „Тестова версия“.
+on:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: staging
+      url: https://staging.gimnazii.eu/
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Run tests
+        working-directory: site
+        run: node --test
+
+      - name: Assemble staging files
+        run: node site/tools/build.mjs --out _site --target staging --version "${GITHUB_SHA::7}"
+
+      - name: Push to the staging repository
+        env:
+          DEPLOY_KEY: ${{ secrets.STAGING_DEPLOY_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_KEY" > ~/.ssh/staging_key
+          chmod 600 ~/.ssh/staging_key
+          cd _site
+          git init -q -b gh-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Staging ${GITHUB_SHA::7} from ${GITHUB_REPOSITORY}"
+          git -c core.sshCommand="ssh -i ~/.ssh/staging_key -o StrictHostKeyChecking=accept-new" \
+              push -f git@github.com:vladimirborisov83/varna-priem-7-klas-staging.git gh-pages

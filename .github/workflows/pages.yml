@@ -1,5 +1,7 @@
 name: Deploy site to GitHub Pages
 
+# main = живият сайт (https://varna.gimnazii.eu/). Всяко публикуване получава версия по дата
+# (v2026.12.15, при второ в същия ден v2026.12.15.2) – git tag и GitHub Release.
 on:
   push:
     branches: [main]
@@ -17,8 +19,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # нужни са таговете, за да се избере свободна версия
 
       - uses: actions/setup-node@v5
         with:
@@ -28,10 +34,17 @@ jobs:
         working-directory: site
         run: node --test
 
-      - name: Assemble published files (no tests/tools)
+      - name: Pick version
+        id: version
         run: |
-          mkdir _site
-          cp -r site/index.html site/css site/js site/data site/images site/img _site/
+          base=$(TZ=Europe/Sofia date +%Y.%m.%d)
+          v=$base; n=1
+          while git rev-parse -q --verify "refs/tags/v$v" >/dev/null; do n=$((n+1)); v="$base.$n"; done
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Version: $v"
+
+      - name: Assemble published files (no tests/tools)
+        run: node site/tools/build.mjs --out _site --target production --version "${{ steps.version.outputs.version }}"
 
       - uses: actions/configure-pages@v5
 
@@ -48,3 +61,15 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  release:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Tag and GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: v${{ needs.build.outputs.version }}
+        run: gh release create "$VERSION" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "$VERSION" --generate-notes

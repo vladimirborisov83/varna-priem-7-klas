@@ -10,7 +10,12 @@ A static Bulgarian-language site, "Кандидатстване след 7. кл
 
 ## Hosting
 
-GitHub repo `vladimirborisov83/varna-priem-7-klas` (public), live at https://varna.gimnazii.eu/ (custom domain set in the repo's Pages settings; DNS at SuperHosting.bg: CNAME `varna` → `vladimirborisov83.github.io`; the old github.io URL redirects there). Every push to `main` runs `.github/workflows/pages.yml`: tests, then deploys only the public parts of `site/` (not `tests/`, `tools/`, `package.json`). A push therefore publishes – treat it as outward-facing. `gh` lives at `C:\Program Files\GitHub CLI\gh.exe` (not on the bash PATH).
+GitHub repo `vladimirborisov83/varna-priem-7-klas` (public), live at https://varna.gimnazii.eu/ (custom domain set in the repo's Pages settings; DNS at SuperHosting.bg: CNAME `varna` → `vladimirborisov83.github.io`; the old github.io URL redirects there). `gh` lives at `C:\Program Files\GitHub CLI\gh.exe` (not on the bash PATH).
+
+Two branches, two sites. Both run the tests first and assemble files with `site/tools/build.mjs` (only the public parts of `site/`).
+- `staging` → https://staging.gimnazii.eu/ (`.github/workflows/staging.yml`). Force-pushes the build to branch `gh-pages` of the separate repo `varna-priem-7-klas-staging` (Pages allows one site per repo) using the deploy key in secret `STAGING_DEPLOY_KEY`, which can write only there. The build drops GoatCounter and adds noindex, robots.txt, a "Тестова версия" banner and the CNAME. DNS: CNAME `staging` → `vladimirborisov83.github.io`.
+- `main` → the live site (`.github/workflows/pages.yml`). Each deploy gets a date version (`v2026.12.15`, a second one that day `v2026.12.15.2`), shown in the footer, and becomes a git tag + GitHub Release with generated notes.
+- Workflow: commit to `staging`, push, check staging, then merge into `main` (a PR runs `.github/workflows/test.yml`). Pushing either branch publishes – treat both as outward-facing; pushing `main` releases to users. Roll back with `git revert` on `main`.
 
 ## Layout
 

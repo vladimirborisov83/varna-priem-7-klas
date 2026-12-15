@@ -1,0 +1,42 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { build, transformHtml } from "../tools/build.mjs";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const html = readFileSync(root + "index.html", "utf8");
+
+test("production: версията в долната част, GoatCounter остава, без noindex", () => {
+    const out = transformHtml(html, { target: "production", version: "2026.12.15" });
+    assert.match(out, /<a id="site-version" href="https:\/\/github\.com\/vladimirborisov83\/varna-priem-7-klas\/releases\/tag\/v2026\.12\.15">2026\.12\.15<\/a>/);
+    assert.match(out, /data-goatcounter/);
+    assert.doesNotMatch(out, /noindex|staging-banner/);
+});
+
+test("staging: без GoatCounter, с noindex и лента", () => {
+    const out = transformHtml(html, { target: "staging", version: "abc1234" });
+    assert.doesNotMatch(out, /goatcounter\.com\/count|gc\.zgo\.at/);
+    assert.match(out, /<meta name="robots" content="noindex, nofollow">/);
+    assert.match(out, /<body[^>]*>\n<div class="staging-banner"/);
+    assert.match(out, /тестова \(abc1234\)/);
+});
+
+test("transformHtml отказва невалидни входни данни", () => {
+    assert.throws(() => transformHtml(html, { target: "prod", version: "1" }), /target/);
+    assert.throws(() => transformHtml(html, { target: "production", version: "<x>" }), /версия/);
+    assert.throws(() => transformHtml("<html></html>", { target: "production", version: "1" }), /мястото за версията/);
+});
+
+test("build копира само публичните файлове", () => {
+    const tmp = mkdtempSync(join(tmpdir(), "varna-build-"));
+    try {
+        const out = join(tmp, "site");
+        build({ root, out, target: "staging", version: "abc1234" });
+        for (const p of ["index.html", "data/schools.json", "js/app.js", "css/styles.css", "robots.txt", "CNAME", ".nojekyll"]) assert.ok(existsSync(join(out, p)), p);
+        for (const p of ["tests", "tools", "package.json", "README.md"]) assert.ok(!existsSync(join(out, p)), p);
+        assert.equal(readFileSync(join(out, "CNAME"), "utf8").trim(), "staging.gimnazii.eu");
+    } finally { rmSync(tmp, { recursive: true, force: true }); }
+});
