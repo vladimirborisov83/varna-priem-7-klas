@@ -325,7 +325,7 @@ input:focus, select:focus { border-color: var(--blue); }
 }
 
 .dialog-body { padding: 16px 24px 24px; }
-.dialog-body .school-image, .dialog-body .image-placeholder { aspect-ratio: 21 / 9; border-radius: 10px; margin-bottom: 16px; }
+.dialog-body .school-image, .dialog-body .image-placeholder { aspect-ratio: 16 / 9; border-radius: 10px; margin-bottom: 16px; }
 .dialog-body .image-credit { font-size: 12px; color: var(--muted); margin: -10px 0 14px; }
 .dialog-body .image-credit a { color: inherit; }
 
