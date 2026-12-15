@@ -108,6 +108,15 @@ pwsh site/tools/optimize-images.ps1 -Source archive -Destination site/images -Qu
 
 Сайтът е на https://varna.gimnazii.eu/ (GitHub Pages; домейнът е в SuperHosting.bg – CNAME запис `varna` → `vladimirborisov83.github.io`). Старият адрес https://vladimirborisov83.github.io/varna-priem-7-klas/ пренасочва към него.
 
-Всеки `git push` в `main` пуска `.github/workflows/pages.yml`: първо тестовете, и само ако минат – публикува `index.html`, `css/`, `js/`, `data/`, `images/` и `img/`. След около минута промяната е на сайта. Ход на публикуването: раздел **Actions** в хранилището.
+Има два клона и два сайта:
+
+| Клон | Сайт | Какво става при `git push` |
+| --- | --- | --- |
+| `staging` | https://staging.gimnazii.eu/ | Тестова версия: тестовете, после публикуване в хранилището `varna-priem-7-klas-staging`. Без статистика, скрита от търсачките, с лента „Тестова версия“. |
+| `main` | https://varna.gimnazii.eu/ | Истинският сайт: тестовете, публикуване и нова версия (`v2026.12.15`) – tag и GitHub Release с описание на промените. Версията се вижда в долната част на страницата. |
+
+Обичайният ред: промени в `staging` → push → провери тестовата версия (и на телефон) → pull request `staging` → `main` (тестовете минават отново) → сливане. Сглобяването на файловете е в `tools/build.mjs`. Ход на публикуването: раздел **Actions**. Връщане назад: `git revert` на проблемния къмит в `main`.
+
+Тестовото хранилище се попълва автоматично със SSH ключ (deploy key), който има права само там; частната му част е в secret `STAGING_DEPLOY_KEY` на главното хранилище.
 
 Ако адресът се смени (друго име на хранилището или собствен домейн), обнови `og:url`, `og:image` и `canonical` в `index.html`.
