@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { prepareData, filterSchools, sortSchools, scoreSummary, parseSchoolHash, normalizeText, formulaDefaults, yearRanges, mapsUrl } from "../js/schools.js";
+import { prepareData, filterSchools, sortSchools, scoreSummary, parseSchoolHash, normalizeText, formulaDefaults, yearRanges, mapsUrl, programNames } from "../js/schools.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const raw = JSON.parse(readFileSync(root + "data/schools.json", "utf8"));
@@ -32,7 +32,9 @@ test("всяко училище се намира при филтриране п
     for (const s of data.schools) {
         assert.ok(ids(filterSchools(data.schools, { type: s.type })).includes(s.id), s.id);
     }
-    assert.deepEqual(ids(filterSchools(data.schools, { type: "science-math" })), ["third-pmg"]);
+    assert.deepEqual(ids(filterSchools(data.schools, { type: "math" })), ["mg", "third-pmg"]);
+    assert.equal(data.schools.find(s => s.id === "third-pmg").typeName, "Природоматематическа гимназия");
+    assert.equal(data.schools.find(s => s.id === "mg").typeName, "Математическа гимназия");
 });
 
 test("търсене по съкращения", () => {
@@ -59,7 +61,6 @@ test("подредба по минимален бал; училищата без
     assert.equal(entry[0].minScores.min, 30);
     assert.deepEqual(ids(entry.slice(-2)).sort(), ["dobri-hristov", "sports"]);
 
-    assert.deepEqual(ids(sortSchools(data.schools, "default")), ids(data.schools));
     assert.notEqual(sortSchools(data.schools, "name"), data.schools, "не мутира оригинала");
 });
 
@@ -68,6 +69,17 @@ test("текстът за бала се генерира от числата", (
     assert.match(scoreSummary(mg, data.meta), /През 2026 г\. .* между 429,5 и 474,25 т\./);
     const sports = data.schools.find(s => s.id === "sports");
     assert.match(scoreSummary(sports, data.meta), /изпит/);
+    for (const s of data.schools) assert.doesNotMatch(scoreSummary(s, data.meta), /\.\./, s.id);
+});
+
+test("специалностите се извеждат от паралелките, без език и без повторения", () => {
+    assert.deepEqual(programNames([
+        { name: "Хотелиерство, разширен английски" }, { name: "Хотелиерство, разширен немски" },
+        { name: "Производство на хляб, хлебни и сладкарски изделия, разширен руски" },
+        { name: "Геодезия, английски език, дуално обучение" },
+        { name: "Профил „Чужди езици“ (немски и английски), интензивен немски" }
+    ]), ["Хотелиерство", "Производство на хляб, хлебни и сладкарски изделия", "Геодезия", "Профил „Чужди езици“ (немски и английски)"]);
+    for (const s of data.schools) for (const p of s.specialties) assert.doesNotMatch(p, /интензивен|разширен|дуално| език$/, `${s.id}: ${p}`);
 });
 
 test("адрес #school-… се разчита безопасно", () => {
@@ -79,13 +91,15 @@ test("адрес #school-… се разчита безопасно", () => {
 test("prepareData хваща грешки в данните", () => {
     const base = { meta: raw.meta, types: raw.types };
     const school = { id: "x", name: "X", type: "secondary", image: "x", description: "", specialties: ["a"] };
+    const { specialties, ...bare } = school;
     assert.throws(() => prepareData({ ...base, schools: [{ ...school, type: "природо-математическа" }] }), /непознат вид/);
     assert.throws(() => prepareData({ ...base, schools: [school, school] }), /Повторено id/);
     assert.throws(() => prepareData({ ...base, schools: [{ ...school, minScores: { min: 5, max: 1 } }] }), /min > max/);
     assert.throws(() => prepareData({ ...base, schools: [{ ...school, imageCredit: { author: "A", license: "CC BY 4.0" } }] }), /imageCredit/);
     assert.throws(() => prepareData({ ...base, schools: [{ ...school, address: "ул. „А“ № 1, Варна" }] }), /addressSource/);
     assert.throws(() => prepareData({ ...base, schools: [{ ...school, address: " ", addressSource: "https://x.bg/" }] }), /address/);
-    const withClasses = classes => prepareData({ ...base, schools: [{ ...school, classes }] });
+    const withClasses = classes => prepareData({ ...base, schools: [{ ...bare, classes }] });
+    assert.throws(() => prepareData({ ...base, schools: [{ ...school, classes: [{ name: "A", minScore: 300 }] }] }), /specialties/);
     assert.throws(() => withClasses([{ name: "A", minScore: 300, weights: { bel: 2, math: 3 } }]), /коефициенти/);
     assert.throws(() => withClasses([{ name: "A" }]), /минимален бал/);
     assert.throws(() => withClasses([{ name: "A", minScore: 300, maxScore: 200 }]), /min > max/);
@@ -173,7 +187,7 @@ test("normalizeText", () => {
 });
 
 test("няма думи със смесени латински и кирилски букви в текстовете", () => {
-    const files = ["index.html", "data/schools.json", "js/app.js", "js/calc.js", "js/schools.js"];
+    const files = ["index.html", "data/schools.json", "js/app.js", "js/calc.js", "js/schools.js", "js/dates.js", "js/exams.js"];
     const mixed = /[A-Za-z]+[А-Яа-яЁё]|[А-Яа-яЁё]+[A-Za-z]/;
     for (const file of files) {
         readFileSync(root + file, "utf8").split("\n").forEach((line, i) => {

@@ -18,7 +18,7 @@ export const WEIGHT_PRESETS = [
     { id: "1-3", bel: 1, math: 3, label: "1 × БЕЛ + 3 × математика" }
 ];
 
-/* Разлика от минималния бал, под която шансът е „на ръба“. */
+/* Разлика от минималния бал, под която балът е „близо до минимума“. */
 export const EDGE_MARGIN = 10;
 
 export function gradeToPoints(grade) {
