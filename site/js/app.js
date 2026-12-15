@@ -82,6 +82,18 @@ function schoolImage(school, sizes, alt = "Сградата на " + school.name
     return img;
 }
 
+/* Кръглата емблема. Без alt: името на училището винаги е до нея. */
+function schoolLogo(school) {
+    const img = el("img", "school-logo");
+    img.src = `images/logo-${school.id}.webp`;
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = img.height = 56;
+    img.addEventListener("error", () => img.remove(), { once: true });
+    return img;
+}
+
 /* ---------- Списък с училища ---------- */
 
 const grid = $("school-grid");
@@ -147,6 +159,7 @@ function schoolCard(school) {
     }
     content.append(actions);
     card.append(schoolImage(school, "(max-width: 600px) 120px, 300px"), content);
+    if (school.logoSource) card.append(schoolLogo(school));
     return card;
 }
 
@@ -340,6 +353,8 @@ function openSchool(id, { updateHash = true } = {}) {
     if (!school) return;
 
     dialogTitle.textContent = school.name;
+    dialogTitle.parentElement.querySelector(".school-logo")?.remove();
+    if (school.logoSource) dialogTitle.before(schoolLogo(school));
 
     const scoreCard = el("div", "score-card");
     scoreCard.append(
@@ -373,6 +388,12 @@ function openSchool(id, { updateHash = true } = {}) {
         if (license) p.append(externalLink(licenseUrl, license), document.createTextNode(", "));
         p.append(externalLink(url, "източник"));
         credit.push(p);
+    }
+    if (school.logoSource) {
+        const p = credit[0] ?? el("p", "image-credit");
+        const where = new URL(school.logoSource).hostname.endsWith("facebook.com") ? "Facebook страницата" : "сайтът";
+        p.append(document.createTextNode(`${credit.length ? ". " : ""}Емблема: ${where} на училището, `), externalLink(school.logoSource, "източник"));
+        if (!credit.length) credit.push(p);
     }
 
     dialogBody.replaceChildren(
