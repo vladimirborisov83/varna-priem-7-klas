@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,7 +35,12 @@ test("build копира само публичните файлове", () => {
     try {
         const out = join(tmp, "site");
         build({ root, out, target: "staging", version: "abc1234" });
-        for (const p of ["index.html", "data/schools.json", "js/app.js", "css/styles.css", "robots.txt", "CNAME", ".nojekyll"]) assert.ok(existsSync(join(out, p)), p);
+        for (const p of ["index.html", "data/schools.json", "js/app.js", "css/styles.css", "fonts/sofia-sans-cyrillic.woff2", "fonts/OFL.txt", "calendar/all.ics", "calendar/nvo.ics", "robots.txt", "CNAME", ".nojekyll"]) assert.ok(existsSync(join(out, p)), p);
+        const page = readFileSync(join(out, "index.html"), "utf8");
+        assert.ok(page.includes('href="css/styles.css?v=abc1234"') && page.includes('src="js/app.js?v=abc1234"'));
+        for (const f of readdirSync(join(out, "js"))) {
+            assert.doesNotMatch(readFileSync(join(out, "js", f), "utf8"), /["']\.\/[\w-]+\.js["']/, f + ": import без версия");
+        }
         for (const p of ["tests", "tools", "package.json", "README.md"]) assert.ok(!existsSync(join(out, p)), p);
         assert.equal(readFileSync(join(out, "CNAME"), "utf8").trim(), "staging.gimnazii.eu");
     } finally { rmSync(tmp, { recursive: true, force: true }); }

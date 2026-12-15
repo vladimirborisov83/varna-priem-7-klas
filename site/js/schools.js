@@ -1,7 +1,7 @@
 /* Работа с данните за училищата: проверка, търсене, подредба. Без DOM. */
 
 import { prepareExams } from "./exams.js";
-import { findPreset, formatPoints, formatRange } from "./calc.js";
+import { MAX_SCORE, findPreset, formatPoints, formatRange } from "./calc.js";
 import { prepareCalendar } from "./dates.js";
 
 /**
@@ -25,10 +25,11 @@ export function prepareData(data) {
             names.add(c.name);
             if (!Number.isFinite(c.minScore)) throw new Error(`${where}: липсва минимален бал`);
             if (c.maxScore != null && !(c.minScore <= c.maxScore)) throw new Error(`${where}: min > max`);
+            if (c.places != null && !(Number.isInteger(c.places) && c.places > 0)) throw new Error(`${where}: невалиден брой места`);
             // Коефициентите не са в справката на РУО; ако са въведени, трябва да са допустими.
             if (c.weights && !findPreset(c.weights.bel, c.weights.math)) throw new Error(`${where}: невалидни коефициенти`);
             if (c.aptitudeExam && c.weights) throw new Error(`${where}: паралелка с изпит не може да има само коефициенти на НВО`);
-            return { weights: null, certificateSubjects: [], maxScore: null, aptitudeExam: false, source: null, ...c };
+            return { weights: null, certificateSubjects: [], maxScore: null, aptitudeExam: false, source: null, places: null, ...c };
         });
 
         // Диапазонът на училището се изчислява от паралелките – един източник на истина.
@@ -88,12 +89,33 @@ export function prepareData(data) {
             specialties,
             minScores,
             classes,
+            places: classes.length && classes.every(c => c.places) ? classes.reduce((n, c) => n + c.places, 0) : null,
             history,
             typeName: s.typeName ?? types.get(s.type).name
         };
     });
 
     return { meta: data.meta, types: data.types, schools, calendar: prepareCalendar(data.calendar), exams: prepareExams(data.exams) };
+}
+
+/**
+ * Един ред от план-приема (един код) може да е няколко класа или част от клас.
+ * Класът е с 26 места (в Четвърта езикова – с 24); 13 места са половин клас, споделен с друга специалност.
+ */
+export function classGroups(places) {
+    return places / (places % 24 === 0 ? 24 : 26);
+}
+
+/* Колко класа общо приема училището; null, ако местата не са известни. */
+export function schoolGroups(school) {
+    return school.places ? school.classes.reduce((n, c) => n + classGroups(c.places), 0) : null;
+}
+
+/* „52 места (2 класа)“, „13 места (половин клас)“ */
+export function formatPlaces(places) {
+    const groups = classGroups(places);
+    const text = groups === 0.5 ? "половин клас" : groups === 1 ? "1 клас" : `${groups} класа`;
+    return `${places} места (${text})`;
 }
 
 /* Профилите и специалностите без езика и дуалното обучение, без повторения:
@@ -118,11 +140,13 @@ export function searchText(school) {
     ].join(" "));
 }
 
-/* Всички думи от заявката трябва да се срещат (в произволен ред). */
-export function filterSchools(schools, { query = "", type = "all" } = {}) {
+/* Всички думи от заявката трябва да се срещат (в произволен ред).
+   maxScore: поне една паралелка с минимален бал до толкова; училищата без балове (изпит за способности) отпадат. */
+export function filterSchools(schools, { query = "", type = "all", maxScore = null } = {}) {
     const words = normalizeText(query).split(" ").filter(Boolean);
     return schools.filter(s => {
         if (type !== "all" && s.type !== type) return false;
+        if (maxScore != null && !(s.minScores && s.minScores.min <= maxScore)) return false;
         const haystack = searchText(s);
         return words.every(w => haystack.includes(w));
     });
@@ -177,6 +201,25 @@ export function yearRanges(school, meta) {
     const current = school.minScores && school.classes.length
         ? [{ year: meta.minScores.year, ...school.minScores }] : [];
     return [...current, ...school.history.map(h => ({ year: h.year, ...h.minScores }))];
+}
+
+/**
+ * Скала за графиката „Минимален бал по години“: кръгли граници около всички стойности.
+ * Обхваща поне 100 точки, за да не изглеждат малките разлики големи. ticks са във възходящ ред.
+ */
+export function chartScale(ranges) {
+    const min = Math.min(...ranges.map(r => r.min));
+    const max = Math.max(...ranges.map(r => r.max));
+    const step = max - min <= 100 ? 25 : max - min <= 200 ? 50 : 100;
+    let lo = Math.floor(min / step) * step;
+    let hi = Math.min(Math.ceil(max / step) * step, MAX_SCORE);
+    while (hi - lo < 100) {
+        if (hi < MAX_SCORE) hi += step;
+        else lo -= step;
+    }
+    const ticks = [];
+    for (let t = lo; t <= hi; t += step) ticks.push(t);
+    return { lo, hi, ticks };
 }
 
 export function scoreBadge(school) {
