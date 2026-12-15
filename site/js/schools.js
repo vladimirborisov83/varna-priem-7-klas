@@ -70,6 +70,10 @@ export function prepareData(data) {
             throw new Error(`${s.id}: address изисква непразен текст и addressSource (адрес на страница)`);
         }
 
+        // Специалностите се извеждат от паралелките; пишат се на ръка само за училища без паралелки.
+        if (classes.length && s.specialties) throw new Error(`${s.id}: specialties се извежда от паралелките – премахни го`);
+        const specialties = classes.length ? programNames(classes) : s.specialties ?? [];
+
         return {
             aliases: [],
             address: null,
@@ -77,9 +81,10 @@ export function prepareData(data) {
             image: null,
             imageCredit: null,
             website: "",
-            admission: "Провери актуалните паралелки, места и формулата за балообразуване в официалния план-прием.",
+            admission: "",
             aptitudeExam: false,
             ...s,
+            specialties,
             minScores,
             classes,
             history,
@@ -88,6 +93,12 @@ export function prepareData(data) {
     });
 
     return { meta: data.meta, types: data.types, schools, calendar: prepareCalendar(data.calendar) };
+}
+
+/* Профилите и специалностите без езика и дуалното обучение, без повторения:
+   „Хотелиерство, разширен немски“ → „Хотелиерство“. */
+export function programNames(classes) {
+    return [...new Set(classes.map(c => c.name.replace(/, (интензивен |разширен |\p{L}+ език(?=,|$)).*$/u, "")))];
 }
 
 /* Малки букви, без кавички и препинателни знаци: „3. ПМГ“ → „3 пмг“. */
@@ -117,10 +128,9 @@ export function filterSchools(schools, { query = "", type = "all" } = {}) {
 }
 
 export const SORT_MODES = [
-    { id: "default", label: "Първоначален ред" },
     { id: "name", label: "По азбучен ред" },
-    { id: "top-desc", label: "Най-силна паралелка: от най-висок минимален бал" },
-    { id: "entry-asc", label: "Най-достъпна паралелка: от най-нисък минимален бал" }
+    { id: "top-desc", label: "По най-висок минимален бал" },
+    { id: "entry-asc", label: "По най-нисък минимален бал" }
 ];
 
 export function sortSchools(list, mode) {
@@ -150,9 +160,9 @@ export function scoreSummary(school, meta) {
     const { year, round } = meta.minScores;
     const { min, max } = school.minScores;
     const what = min === max
-        ? `минималният бал след ${round}. класиране е ${formatPoints(min)} т.`
-        : `минималните балове след ${round}. класиране са между ${formatPoints(min)} и ${formatPoints(max)} т. според паралелката`;
-    return `През ${year} г. ${what}. Стойностите са ориентир, а не гаранция за прием.`;
+        ? `минималният бал след ${round}. етап на класиране е ${formatPoints(min)} т.`
+        : `минималните балове след ${round}. етап на класиране са между ${formatPoints(min)} и ${formatPoints(max)} т. според паралелката.`;
+    return `През ${year} г. ${what} Стойностите са ориентир, а не гаранция за прием.`;
 }
 
 /* Диапазон на минималните балове по години, от най-новата: текущата и предходните. */

@@ -80,10 +80,10 @@ function schoolCard(school) {
     const badge = scoreBadge(school);
     if (badge) {
         const b = el("span", "badge", badge);
-        b.title = `Минимални балове ${data.meta.minScores.year} г., ${data.meta.minScores.round}. класиране`;
+        b.title = `Минимални балове ${data.meta.minScores.year} г., ${data.meta.minScores.round}. етап на класиране`;
         meta.append(b);
     } else if (school.aptitudeExam) {
-        meta.append(el("span", "badge", "с изпит"));
+        meta.append(el("span", "badge", "изпит за способности"));
     }
 
     const actions = el("div", "card-actions");
@@ -130,9 +130,9 @@ function detail(heading, content) {
 function classTable(school) {
     const { year, round } = data.meta.minScores;
     const section = el("section", "detail");
-    section.append(el("h3", null, `Паралелки и балове на приетите – ${round}. класиране ${year} г.`));
+    section.append(el("h3", null, `Паралелки и балове на приетите – ${round}. етап на класиране ${year} г.`));
     section.append(scoresTable(school.classes, { formulas: true }),
-        el("p", "hint", "Мин. е балът на последния приет, макс. – на първия. Не са гаранция за следващата година."));
+        el("p", "hint", `Мин. е балът на последния приет, макс. – на първия след ${round}. етап. Не са гаранция за следващата година.`));
 
     const sources = [...new Set(school.classes.map(c => c.source).filter(Boolean))];
     if (sources.length) {
@@ -192,7 +192,7 @@ function historySection(school) {
         box.append(el("summary", null, `Паралелки през ${h.year} г. (${h.classes.length})`), scoresTable(h.classes));
         const src = sources.get(h.year);
         if (src?.url) {
-            const p = el("p", "hint", `${src.round}. класиране, справка на РУО – Варна: `);
+            const p = el("p", "hint", `${src.round}. етап на класиране, справка на РУО – Варна: `);
             p.append(externalLink(src.url, "архивно копие"));
             box.append(p);
         }
@@ -202,12 +202,12 @@ function historySection(school) {
     return section;
 }
 
-/* „НВО: 1 × БЕЛ + 3 × мат.; свидетелство: математика и ИТ“ – само за въведените данни. */
+/* „НВО: 1 × БЕЛ + 3 × мат.; свидетелство: математика + информационни технологии“ – само за въведените данни. */
 function classFormula(c) {
     if (c.aptitudeExam) return "Балът включва изпит за проверка на способностите.";
     const parts = [];
     if (c.weights) parts.push(`НВО: ${c.weights.bel} × БЕЛ + ${c.weights.math} × мат.`);
-    if (c.certificateSubjects.length === 2) parts.push(`свидетелство: ${c.certificateSubjects.join(" и ").toLocaleLowerCase("bg")}`);
+    if (c.certificateSubjects.length === 2) parts.push(`свидетелство: ${c.certificateSubjects.join(" + ").toLocaleLowerCase("bg")}`);
     return parts.join("; ");
 }
 
@@ -231,8 +231,8 @@ function openSchool(id, { updateHash = true } = {}) {
     const scoreCard = el("div", "score-card");
     scoreCard.append(
         el("div", "label", `Минимален бал ${data.meta.minScores.year} г.`),
-        el("div", "value", school.minScores ? formatRange(school.minScores) : school.aptitudeExam ? "с изпит" : "няма данни"),
-        el("div", "caption", school.minScores ? "точки, от най-достъпната до най-силната паралелка" : "виж условията на училището")
+        el("div", "value", school.minScores ? formatRange(school.minScores) : school.aptitudeExam ? "изпит за способности" : "няма данни"),
+        el("div", "caption", school.minScores ? (school.classes.length > 1 ? "точки – от най-ниския до най-високия според паралелката" : "точки") : "виж условията на училището")
     );
     const specialtyCard = el("div", "specialty-card");
     const ul = el("ul");
@@ -271,7 +271,7 @@ function openSchool(id, { updateHash = true } = {}) {
         highlights,
         ...(school.classes.length ? [classTable(school)] : []),
         ...(school.history.length ? [historySection(school)] : []),
-        detail("Прием след 7. клас", school.admission),
+        ...(school.admission ? [detail("Особености на приема", school.admission)] : []),
         detail("За бала", scoreSummary(school, data.meta)),
         actions
     );
@@ -450,9 +450,9 @@ function verdictForClass(total, cls) {
     const min = formatPoints(cls.minScore);
     const d = formatPoints(Math.abs(diff));
     const of = `минималния бал на паралелката през ${year} г. (${min} т.)`;
-    if (level === "above") return verdict(level, "Над миналогодишния минимум", `С ${d} т. над ${of}.`);
-    if (level === "below") return verdict(level, "Под миналогодишния минимум", `С ${d} т. под ${of}.`);
-    return verdict(level, `На ръба (±${EDGE_MARGIN} т.)`, `${diff >= 0 ? "Над" : "Под"} ${of} с ${d} т. Малка промяна в минимума решава.`);
+    if (level === "above") return verdict(level, `Над минимума за ${year} г.`, `С ${d} т. над ${of}.`);
+    if (level === "below") return verdict(level, `Под минимума за ${year} г.`, `С ${d} т. под ${of}.`);
+    return verdict(level, `Близо до минимума (±${EDGE_MARGIN} т.)`, `${diff >= 0 ? "Над" : "Под"} ${of} с ${d} т. Минимумът се променя всяка година, затова е възможно и да влезеш, и да не влезеш.`);
 }
 
 function verdictForRange(total, school) {
@@ -463,17 +463,17 @@ function verdictForRange(total, school) {
     switch (level) {
         case "above":
             return verdict(level, "Над минимума на всички паралелки",
-                `С ${fmt(total - max)} т. над минимума дори на най-силната паралелка през ${year} г. (${formatPoints(max)} т.).`);
+                `С ${fmt(total - max)} т. над най-високия минимален бал в училището през ${year} г. (${formatPoints(max)} т.).`);
         case "below":
             return verdict(level, "Под минимума на всички паралелки",
-                `До минимума на най-достъпната паралелка през ${year} г. (${formatPoints(min)} т.) не достигат ${fmt(min - total)} т.`);
+                `До най-ниския минимален бал в училището през ${year} г. (${formatPoints(min)} т.) не достигат ${fmt(min - total)} т.`);
         case "edge":
-            return verdict(level, `На ръба (±${EDGE_MARGIN} т.)`,
-                `${total >= min ? "Над" : "Под"} минимума на най-достъпната паралелка през ${year} г. (${formatPoints(min)} т.) с ${fmt(total - min)} т.`);
+            return verdict(level, `Близо до минимума (±${EDGE_MARGIN} т.)`,
+                `${total >= min ? "Над" : "Под"} най-ниския минимален бал в училището през ${year} г. (${formatPoints(min)} т.) с ${fmt(total - min)} т.`);
         default:
             return verdict(level, "Зависи от паралелката", total >= max
-                ? `Над минимума на всички паралелки, но при най-силната (${formatPoints(max)} т.) разликата е само ${fmt(total - max)} т.`
-                : `Над минимума на най-достъпната паралелка (${formatPoints(min)} т.) с ${fmt(total - min)} т., но под този на най-силната (${formatPoints(max)} т.) с ${fmt(max - total)} т. Провери минимума на паралелката, която те интересува.`);
+                ? `Над минимума на всички паралелки, но над най-високия (${formatPoints(max)} т.) разликата е само ${fmt(total - max)} т.`
+                : `Над най-ниския минимален бал в училището (${formatPoints(min)} т.) с ${fmt(total - min)} т., но под най-високия (${formatPoints(max)} т.) с ${fmt(max - total)} т. Провери минимума на паралелката, която те интересува.`);
     }
 }
 
@@ -547,11 +547,11 @@ const chancesResult = $("chances-result");
 const ch = { bel: $("chances-bel"), math: $("chances-math"), grades: new Map() };
 const LEVELS = {
     above: { label: "Над минимума", filter: "Над" },
-    edge: { label: "Близо", filter: "Близо" },
+    edge: { label: "Близо до минимума", filter: "Близо" },
     below: { label: "Под минимума", filter: "Под" },
     missing: { label: "Липсва оценка" },
     unknown: { label: "Няма формула" },
-    aptitude: { label: "С изпит" }
+    aptitude: { label: "Изпит за способности" }
 };
 let chancesState = { wishes: [], filter: "all", school: "all", shown: false };
 
@@ -565,7 +565,7 @@ function fillChancesForm() {
         const sel = el("select");
         sel.id = id;
         sel.name = "grade-" + s.id;
-        sel.append(option("", "Няма / не помня"), ...GRADES.map(g => option(String(g.value), g.label)));
+        sel.append(option("", "Не е въведена"), ...GRADES.map(g => option(String(g.value), g.label)));
         field.append(label, sel);
         box.append(field);
         ch.grades.set(s.id, sel);
@@ -638,7 +638,7 @@ function renderChances(rows) {
     const year = data.meta.minScores.year;
 
     const summary = el("p", "chances-summary",
-        `Сравнено с минималните балове от ${year} г. (1. класиране): ` +
+        `Сравнено с минималните балове от ${year} г. (${data.meta.minScores.round}. етап на класиране): ` +
         `над минимума – ${counts.above}, близо (±${EDGE_MARGIN} т.) – ${counts.edge}, под минимума – ${counts.below} паралелки.`);
     if (counts.missing) summary.append(` За ${counts.missing} липсва оценка от свидетелството.`);
 
@@ -781,7 +781,7 @@ function chanceDetail(r) {
     if (r.level === "missing") return `Нужна е оценка по: ${r.missing.join(", ").toLocaleLowerCase("bg")}; ${min}`;
     const [s1, s2] = r.cls.certificateSubjects.map(s => s.toLocaleLowerCase("bg"));
     return `Твоят бал: ${formatPoints(r.score.total)} т. (НВО ${r.cls.weights.bel} × БЕЛ + ${r.cls.weights.math} × мат. = ${formatPoints(r.score.nvo)}; ` +
-        `${s1} и ${s2} = ${r.score.certificate}) · ${min}`;
+        `${s1} + ${s2} = ${r.score.certificate}) · ${min}`;
 }
 
 function historyText(r) {
@@ -817,7 +817,12 @@ function fillSources() {
     const { updated, minScores, sources } = data.meta;
     const date = new Date(updated + "T00:00:00").toLocaleDateString("bg-BG", { day: "numeric", month: "long", year: "numeric" });
     $("data-info").textContent =
-        `Данните са обновени на ${date}. Баловете са минималните след ${minScores.round}. класиране за ${minScores.year} г. ${minScores.note}`;
+        `Данните са обновени на ${date.replace(/\.$/, "")}. Баловете са минималните след ${minScores.round}. етап на класиране през ${minScores.year} г. ${minScores.note}`;
+    // Паралелките са от последния прием; за следващия план-приемът още може да се промени.
+    const next = data.calendar && data.calendar.year > minScores.year ? `За приема през ${data.calendar.year} г.` : "За следващия прием";
+    for (const id of ["schools-year", "chances-year"]) {
+        $(id).textContent = `Паралелките, баловете и формулите са от приема през ${minScores.year} г. ${next} може да са други – провери новия план-прием на РУО – Варна.`;
+    }
     $("source-list").replaceChildren(...sources.map(s => {
         const li = el("li");
         li.append(externalLink(s.url, s.title));
@@ -832,7 +837,7 @@ searchInput.closest("form").addEventListener("submit", e => e.preventDefault());
 $("clear-filters").addEventListener("click", () => {
     searchInput.value = "";
     typeFilter.value = "all";
-    sortSelect.value = "default";
+    sortSelect.value = "name";
     renderSchools();
     searchInput.focus();
 });
@@ -925,6 +930,7 @@ async function init() {
                 : "Данните за училищата не можаха да се заредят. Опитай да презаредиш страницата."));
         return;
     }
+    data.schools = sortSchools(data.schools, "name");   // картите и падащите менюта са по азбучен ред
     schoolsById = new Map(data.schools.map(s => [s.id, s]));
 
     fillFilters();
