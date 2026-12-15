@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { prepareData, filterSchools, sortSchools, scoreSummary, parseSchoolHash, normalizeText, formulaDefaults, yearRanges, chartScale, mapsUrl, programNames } from "../js/schools.js";
+import { prepareData, filterSchools, sortSchools, scoreSummary, parseSchoolHash, normalizeText, formulaDefaults, yearRanges, chartScale, classGroups, schoolGroups, formatPlaces, mapsUrl, programNames } from "../js/schools.js";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const raw = JSON.parse(readFileSync(root + "data/schools.json", "utf8"));
@@ -108,7 +108,7 @@ test("prepareData хваща грешки в данните", () => {
 
     const ok = withClasses([{ name: "Информатика", minScore: 310.5 }, { name: "Математика", minScore: 300, maxScore: 420, weights: { bel: 1, math: 3 } }]);
     assert.deepEqual(ok.schools[0].minScores, { min: 300, max: 310.5 });
-    assert.deepEqual(ok.schools[0].classes[0], { name: "Информатика", minScore: 310.5, weights: null, certificateSubjects: [], maxScore: null, aptitudeExam: false, source: null });
+    assert.deepEqual(ok.schools[0].classes[0], { name: "Информатика", minScore: 310.5, weights: null, certificateSubjects: [], maxScore: null, aptitudeExam: false, source: null, places: null });
     assert.throws(() => withClasses([{ name: "A", minScore: 300, aptitudeExam: true, weights: { bel: 2, math: 2 } }]), /изпит/);
 
     const withHistory = history => prepareData({ ...base, schools: [{ ...school, history }] });
@@ -250,4 +250,23 @@ test("скалата на графиката обхваща всички бал�
         assert.ok(ticks[0] === lo && ticks.at(-1) === hi && ticks.length >= 3 && ticks.length <= 6, `${s.id} ${ticks}`);
     }
     assert.deepEqual(chartScale([{ min: 490, max: 495 }]), { lo: 400, hi: 500, ticks: [400, 425, 450, 475, 500] });
+});
+
+test("местата отговарят на план-приема за 2026/2027 г.", () => {
+    const expected = {
+        mg: [208, 8], "first-language": [234, 9], "fourth-language": [216, 9], pushkin: [104, 4], "third-pmg": [130, 5],
+        trade: [130, 5], tourism: [234, 9], technical: [260, 10], electrical: [208, 8], textile: [130, 5], forest: [104, 4],
+        maritime: [182, 7], construction: [234, 9], computer: [104, 4], yavorov: [78, 3], karavelov: [52, 2], bozveli: [78, 3],
+        yoan: [182, 7], preslavski: [182, 7], bogorov: [156, 6], mendeleev: [130, 5], "nayden-gerov": [52, 2],
+        "geo-milev": [52, 2], debelyanov: [52, 2], "elin-pelin": [26, 1]
+    };
+    const actual = Object.fromEntries(data.schools.filter(s => s.places).map(s => [s.id, [s.places, schoolGroups(s)]]));
+    assert.deepEqual(actual, expected);
+    for (const c of data.schools.flatMap(s => s.classes)) {
+        assert.ok(classGroups(c.places) === 0.5 || Number.isInteger(classGroups(c.places)), `${c.name}: ${c.places}`);
+    }
+    assert.equal(formatPlaces(52), "52 места (2 класа)");
+    assert.equal(formatPlaces(48), "48 места (2 класа)");
+    assert.equal(formatPlaces(26), "26 места (1 клас)");
+    assert.equal(formatPlaces(13), "13 места (половин клас)");
 });

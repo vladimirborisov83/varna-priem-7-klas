@@ -423,6 +423,7 @@ input:focus, select:focus { border-color: var(--blue); }
 .class-table th, .class-table td { padding: 8px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--border); }
 .class-table thead th { border-top: 0; background: var(--surface-2); color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
 .class-table tbody th { font-weight: normal; color: var(--text-2); }
+.class-places { display: block; font-size: 13px; color: var(--text); margin-top: 2px; }
 .class-formula { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
 .class-table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .class-table tbody td.num:first-of-type { font-weight: bold; color: var(--text); }

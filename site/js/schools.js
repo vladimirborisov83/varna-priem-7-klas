@@ -25,10 +25,11 @@ export function prepareData(data) {
             names.add(c.name);
             if (!Number.isFinite(c.minScore)) throw new Error(`${where}: липсва минимален бал`);
             if (c.maxScore != null && !(c.minScore <= c.maxScore)) throw new Error(`${where}: min > max`);
+            if (c.places != null && !(Number.isInteger(c.places) && c.places > 0)) throw new Error(`${where}: невалиден брой места`);
             // Коефициентите не са в справката на РУО; ако са въведени, трябва да са допустими.
             if (c.weights && !findPreset(c.weights.bel, c.weights.math)) throw new Error(`${where}: невалидни коефициенти`);
             if (c.aptitudeExam && c.weights) throw new Error(`${where}: паралелка с изпит не може да има само коефициенти на НВО`);
-            return { weights: null, certificateSubjects: [], maxScore: null, aptitudeExam: false, source: null, ...c };
+            return { weights: null, certificateSubjects: [], maxScore: null, aptitudeExam: false, source: null, places: null, ...c };
         });
 
         // Диапазонът на училището се изчислява от паралелките – един източник на истина.
@@ -88,12 +89,33 @@ export function prepareData(data) {
             specialties,
             minScores,
             classes,
+            places: classes.length && classes.every(c => c.places) ? classes.reduce((n, c) => n + c.places, 0) : null,
             history,
             typeName: s.typeName ?? types.get(s.type).name
         };
     });
 
     return { meta: data.meta, types: data.types, schools, calendar: prepareCalendar(data.calendar), exams: prepareExams(data.exams) };
+}
+
+/**
+ * Един ред от план-приема (един код) може да е няколко класа или част от клас.
+ * Класът е с 26 места (в Четвърта езикова – с 24); 13 места са половин клас, споделен с друга специалност.
+ */
+export function classGroups(places) {
+    return places / (places % 24 === 0 ? 24 : 26);
+}
+
+/* Колко класа общо приема училището; null, ако местата не са известни. */
+export function schoolGroups(school) {
+    return school.places ? school.classes.reduce((n, c) => n + classGroups(c.places), 0) : null;
+}
+
+/* „52 места (2 класа)“, „13 места (половин клас)“ */
+export function formatPlaces(places) {
+    const groups = classGroups(places);
+    const text = groups === 0.5 ? "половин клас" : groups === 1 ? "1 клас" : `${groups} класа`;
+    return `${places} места (${text})`;
 }
 
 /* Профилите и специалностите без езика и дуалното обучение, без повторения:

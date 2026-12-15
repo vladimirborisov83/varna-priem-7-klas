@@ -4,7 +4,7 @@ import {
 } from "./calc.js";
 import {
     prepareData, filterSchools, sortSchools, SORT_MODES, scoreSummary, scoreBadge, parseSchoolHash, formulaDefaults,
-    yearRanges, chartScale, mapsUrl
+    yearRanges, chartScale, mapsUrl, schoolGroups, formatPlaces
 } from "./schools.js";
 import { DIPLOMA_SUBJECTS, assessAll, countLevels, classKey } from "./chances.js";
 import { EXAM_SUBJECTS } from "./exams.js";
@@ -90,11 +90,11 @@ const sortSelect = $("sort");
 const resultsCount = $("results-count");
 let typeFilter = "all";
 
-/* Накратко за картата: брой паралелки и коефициентите на НВО. */
+/* Накратко за картата: места, брой класове и коефициентите на НВО. */
 function schoolFacts(school) {
-    const count = school.classes.length;
-    if (!count) return [];
-    const facts = [["classes", count === 1 ? "1 паралелка" : `${count} паралелки`]];
+    const facts = [];
+    const groups = schoolGroups(school);
+    if (groups) facts.push(["classes", `${school.places} места (${groups === 1 ? "1 клас" : `${groups} класа`})`]);
     const formula = formulaDefaults(school);
     if (formula?.scope === "school" && school.classes.every(c => c.weights)) {
         facts.push(["calculator", WEIGHT_PRESETS.find(p => p.id === formula.weightsId).label.replace("математика", "мат.")]);
@@ -196,6 +196,14 @@ function classTable(school) {
     section.append(scoresTable(school.classes, { formulas: true }),
         el("p", "hint", `Мин. е балът на последния приет, макс. – на първия след ${round}. етап. Не са гаранция за следващата година.`));
 
+    const { places } = data.meta;
+    if (places && school.places) {
+        const p = el("p", "hint", `Места по план-приема за ${places.schoolYear} г.: общо ${school.places}. `);
+        if (school.classes.some(c => c.places === 13)) p.append("13 места са половин клас – другата половина обикновено е с друга специалност. ");
+        p.append("Източник: ", externalLink(places.url, "справочник на ЦКО – Варна"), ".");
+        section.append(p);
+    }
+
     const sources = [...new Set(school.classes.map(c => c.source).filter(Boolean))];
     if (sources.length) {
         const p = el("p", "hint", "Формулите за бала са от: ");
@@ -224,6 +232,7 @@ function scoresTable(classes, { formulas = false } = {}) {
         const name = el("th", null, c.name);
         name.scope = "row";
         name.title = `Официално: ${c.officialName ?? c.name}${c.code ? ` (код ${c.code})` : ""}`;
+        if (c.places) name.append(el("span", "class-places", formatPlaces(c.places)));
         const formula = formulas ? classFormula(c) : "";
         if (formula) name.append(el("span", "class-formula", formula));
         tr.append(name, el("td", "num", formatPoints(c.minScore)), el("td", "num", c.maxScore != null ? formatPoints(c.maxScore) : "–"));
@@ -286,7 +295,7 @@ function historySection(school) {
     const sources = new Map((data.meta.history ?? []).map(h => [h.year, h]));
     for (const h of school.history) {
         const box = el("details", "year-classes");
-        box.append(el("summary", null, `Паралелки през ${h.year} г. (${h.classes.length})`), scoresTable(h.classes));
+        box.append(el("summary", null, `Профили и специалности през ${h.year} г. (${h.classes.length})`), scoresTable(h.classes));
         const src = sources.get(h.year);
         if (src?.url) {
             const p = el("p", "hint", `${src.round}. етап на класиране, справка на РУО – Варна: `);
@@ -863,6 +872,7 @@ function chanceRow(r, rows) {
     schoolLink.type = "button";
     schoolLink.addEventListener("click", () => openSchool(r.school.id));
     main.append(el("span", "chance-class", r.cls.name), schoolLink, el("p", "chance-detail", chanceDetail(r)));
+    if (r.cls.places) main.append(el("p", "chance-detail", `${formatPlaces(r.cls.places)} през ${data.meta.minScores.year} г.`));
     const hist = historyText(r);
     if (hist) main.append(el("p", "chance-history", hist));
 
