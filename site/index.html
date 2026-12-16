@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://varna.gimnazii.eu/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/sofia-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Темата се задава преди показването на страницата, за да няма примигване. Без избор следва устройството. -->
 <script>
@@ -82,13 +83,15 @@
 </header>
 
 <nav class="site-nav" id="site-nav" aria-label="Основни раздели">
+    <!-- #top без елемент с такова id: браузърът сам отива в началото -->
+    <a class="site-brand" href="#top" aria-label="Към началото на страницата" title="Към началото"><img src="img/logo.svg" alt="" width="40" height="40"></a>
     <div class="site-nav-links">
         <a href="#schools">Училища</a>
         <a href="#private"><span class="nav-long">Частни училища</span><span class="nav-short">Частни</span></a>
         <a href="#dates"><span class="nav-long">Важни дати</span><span class="nav-short">Дати</span></a>
         <a href="#calculator">Калкулатор</a>
         <a href="#exams"><span class="nav-long">Минали изпити</span><span class="nav-short">Изпити</span></a>
-        <a href="#chances"><span class="nav-long">Къде да кандидатствам?</span><span class="nav-short">Кандидатстване</span></a>
+        <a href="#chances"><span class="nav-long">Къде да кандидатствам?</span><span class="nav-short">Шансове</span></a>
         <a href="#glossary">Речник</a>
         <a href="#sources">Източници</a>
     </div>
