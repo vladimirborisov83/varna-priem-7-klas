@@ -664,13 +664,19 @@ input:focus, select:focus { border-color: var(--blue); }
 .nvo-works { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px 28px; margin: 0 0 12px; }
 .nvo-works dt { font-weight: bold; }
 .nvo-works dd { margin: 3px 0 0; color: var(--text-2); }
+.nvo-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+#nvo-math { margin-top: 34px; }
+.nvo-areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 4px 28px; }
+.nvo-part .nvo-answer { margin-top: 2px; }
+.nvo-part .nvo-answer summary { width: fit-content; padding: 4px 0; font-size: 14px; }
+.nvo-part .nvo-answer p { margin: 0; font-weight: bold; }
 .nvo-sources { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
 @media (max-width: 760px) {
     .nvo-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .nvo-facts > div { padding: 10px; }
     .nvo-facts dd { font-size: 17px; }
     .nvo-part .exams-table :is(th, td) { padding: 8px 7px; }
-    .nvo-part:first-of-type .exams-table td { overflow-wrap: anywhere; hyphens: auto; }
+    .nvo-tasks td { overflow-wrap: anywhere; hyphens: auto; }
     .nvo-part .exams-table td:last-child { min-width: 3.4em; }
 }
 

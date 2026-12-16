@@ -5,21 +5,31 @@ import { readFileSync } from "node:fs";
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const html = read("index.html");
 const section = html.slice(html.indexOf(`<section id="nvo"`), html.indexOf(`<section id="exams"`));
+const [bel, math] = section.split(/(?=<h3 class="nvo-subject" id="nvo-math">)/);
+const tables = part => [...part.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map(m => m[1]);
+const sum = list => list.reduce((a, b) => a + Number(b), 0);
+const taskPoints = table => [...table.matchAll(/<\/td><td>(\d+)/g)].map(m => m[1]);
 const { calendar } = JSON.parse(read("data/schools.json"));
 
-test("датата на НВО по БЕЛ в раздела съвпада с календара", () => {
-    const event = calendar.events.find(e => e.title === "НВО по български език и литература");
-    assert.ok(section.includes(`<time datetime="${event.start}T${event.time}">`));
+test("датите на двата изпита в раздела съвпадат с календара", () => {
+    for (const [part, title] of [[bel, "НВО по български език и литература"], [math, "НВО по математика"]]) {
+        const event = calendar.events.find(e => e.title === title);
+        assert.ok(part.includes(`<time datetime="${event.start}T${event.time}">`), title);
+    }
 });
 
 test("точките по задачи са общо 100, а критериите за преразказа – 35", () => {
-    const tables = [...section.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map(m => m[1]);
-    const sum = list => list.reduce((a, b) => a + Number(b), 0);
-    const tasks = [...tables[0].matchAll(/<\/td><td>(\d+)/g)].map(m => m[1]);
-    assert.equal(tasks.length, 7);
-    assert.equal(sum(tasks), 100);
-    assert.equal(sum([...tables[1].matchAll(/<td>0–(\d)</g)].map(m => m[1])), 35);
-    assert.equal(sum([...tables[1].matchAll(/<\/th><td>(\d+)</g)].map(m => m[1])), 35);
+    const [tasks, criteria] = tables(bel);
+    assert.equal(taskPoints(tasks).length, 7);
+    assert.equal(sum(taskPoints(tasks)), 100);
+    assert.equal(sum([...criteria.matchAll(/<td>0–(\d)</g)].map(m => m[1])), 35);
+    assert.equal(sum([...criteria.matchAll(/<\/th><td>(\d+)</g)].map(m => m[1])), 35);
+});
+
+test("математика: 65 точки за първата част и 35 за втората", () => {
+    const points = taskPoints(tables(math)[0]);
+    assert.equal(sum(points.slice(0, 2)), 65);
+    assert.equal(sum(points.slice(2)), 35);
 });
 
 test("има 15 теми по български език, както в модела на МОН", () => {

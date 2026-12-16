@@ -227,9 +227,10 @@
     <!-- Изисквания за НВО. Статичен текст: провери го всяка есен по новия модел на МОН (датата се сверява с calendar в tests/nvo.test.js). -->
     <section id="nvo" class="panel" aria-labelledby="nvo-heading">
         <h2 id="nvo-heading">НВО: какво се изисква</h2>
-        <p class="muted">Какво включва изпитът след 7. клас през 2027 г., как протича и как се оценява. Засега е описан изпитът по български език и литература, а математиката предстои. За упражнение: <a href="#exams">тестовете от предишни години</a>.</p>
+        <p class="muted">Какво включват двата изпита след 7. клас през 2027 г., как протичат и как се оценяват. За упражнение: <a href="#exams">тестовете от предишни години</a>.</p>
+        <p class="nvo-jump"><a class="button button-secondary" href="#nvo-bel">Български език</a> <a class="button button-secondary" href="#nvo-math">Математика</a></p>
 
-        <h3 class="nvo-subject">Български език и литература (БЕЛ)</h3>
+        <h3 class="nvo-subject" id="nvo-bel">Български език и литература (БЕЛ)</h3>
         <dl class="nvo-facts">
             <div><dt>Дата</dt><dd><time datetime="2027-06-18T09:00">18 юни 2027</time><span>петък, 9:00 ч.</span></dd></div>
             <div><dt>Задачи</dt><dd>26<span>25 в теста и преразказ</span></dd></div>
@@ -239,10 +240,10 @@
         <p>Според МОН изпитите след 7. клас остават без промяна спрямо 2026 г. Най-много точки носи преразказът (35), а след него – поправянето на грешки в текст (14 през 2024 г.). Двете заедно са почти половината от изпита.</p>
 
         <details class="nvo-part" open>
-            <summary>Задачи и точки</summary>
+            <summary>Задачи и точки по БЕЛ</summary>
             <p>В изпита има 18 задачи с избираем отговор, 6 с кратък свободен отговор, 1 с разширен свободен отговор и 1 за създаване на текст (преразказът).</p>
             <div class="table-wrap">
-                <table class="exams-table">
+                <table class="exams-table nvo-tasks">
                     <thead><tr><th scope="col">Задачи</th><th scope="col">Какво се иска</th><th scope="col">Точки</th></tr></thead>
                     <tbody>
                         <tr><th scope="row">1–12</th><td>Избираем отговор: разбиране на нехудожествен текст и таблица, значение на думите, части на речта, вид на изречението</td><td>19 <span class="hint">(по 1 или 2)</span></td></tr>
@@ -340,7 +341,7 @@
         </details>
 
         <details class="nvo-part">
-            <summary>Резултати и текстове от предишни години</summary>
+            <summary>Резултати по БЕЛ и текстове от предишни години</summary>
             <h4>Среден резултат по БЕЛ (от 100 точки)</h4>
             <div class="table-wrap">
                 <table class="exams-table">
@@ -371,7 +372,7 @@
             <p class="hint">Текстовете от 2022, 2023 и 2024 г. са в <a href="#exams">тестовете от предишни години</a>.</p>
         </details>
 
-        <p class="hint nvo-sources">Източници:
+        <p class="hint nvo-sources">Източници за БЕЛ:
             <a href="https://www.mon.bg/nfs/2026/09/7klas-bel-model-nvo_2027-21092026.pdf" target="_blank" rel="noopener noreferrer">модел на НВО по БЕЛ за 2026/2027 г. (МОН)</a>;
             <a href="https://www.mon.bg/nfs/2026/08/zapoved-org-prov-nvo-iv-vii-x-klas-2026-2027-31082026.pdf" target="_blank" rel="noopener noreferrer">заповед за датите (МОН)</a>;
             <a href="https://www.mon.bg/nfs/2024/06/nvo_bel-7klotgovori_19062024.pdf" target="_blank" rel="noopener noreferrer">тест и ключ от 2024 г. (МОН)</a>;
@@ -380,6 +381,131 @@
             <a href="https://news.bg/education/bez-promyana-za-4-ti-i-7-mi-klas-mon-publikuva-modelite-za-nvo-za-tazi-uchebna-godina.html" target="_blank" rel="noopener noreferrer">„Без промяна за 4-ти и 7-ми клас“ (News.bg)</a>;
             <a href="https://www.toest.bg/nvo-endgame/" target="_blank" rel="noopener noreferrer">средни резултати („Тоест“)</a>;
             <a href="https://www.bta.bg/bg/news/lik/1149133-razkaz-ot-hristo-rayanov-sa-prerazkazvali-sedmoklasnitsite-na-izpita-po-bel-a-d" target="_blank" rel="noopener noreferrer">текстове за преразказ (БТА)</a>.
+        </p>
+
+        <h3 class="nvo-subject" id="nvo-math">Математика</h3>
+        <dl class="nvo-facts">
+            <div><dt>Дата</dt><dd><time datetime="2027-06-21T09:00">21 юни 2027</time><span>понеделник, 9:00 ч.</span></dd></div>
+            <div><dt>Задачи</dt><dd>24<span>21 с отговор и 3 с решение</span></dd></div>
+            <div><dt>Време</dt><dd>180 мин.<span>90 + 90 мин. в две части</span></dd></div>
+            <div><dt>Точки</dt><dd>100<span>65 от първата и 35 от втората част</span></dd></div>
+        </dl>
+        <p>Изпитът е само по математика, без задачи от други предмети, и е във формата от 2026 г. Трите задачи с пълно решение носят повече от една трета от точките (35).</p>
+
+        <details class="nvo-part" open>
+            <summary>Задачи и точки по математика</summary>
+            <div class="table-wrap">
+                <table class="exams-table nvo-tasks">
+                    <thead><tr><th scope="col">Задачи</th><th scope="col">Какво се иска</th><th scope="col">Точки</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">1–14</th><td>Избираем отговор: четири възможности, една вярна</td><td>35 <span class="hint">(по 2 или 3)</span></td></tr>
+                        <tr><th scope="row">15–21</th><td>Кратък свободен отговор: записва се само отговорът, без решение. Някои задачи имат подточки А) и Б)</td><td>30 <span class="hint">(по 4 или 5)</span></td></tr>
+                        <tr><th scope="row">22</th><td>Пълно решение: през 2026 г. – израз, неравенство и уравнение</td><td>12</td></tr>
+                        <tr><th scope="row">23</th><td>Пълно решение: през 2026 г. – текстова задача с части от цяло и уравнение</td><td>11</td></tr>
+                        <tr><th scope="row">24</th><td>Пълно решение: през 2026 г. – геометрична задача с доказателства</td><td>12</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="hint">Точките по задачи са от ключа за НВО 2026. Моделът за 2027 г. определя вида и броя на задачите и точките за двете части, но не и темите и точките на отделните задачи – те може да са други.</p>
+        </details>
+
+        <details class="nvo-part">
+            <summary>Как се пишат и оценяват решенията</summary>
+            <ul class="nvo-list">
+                <li>В първата част се оценява само отговорът. При задачите с кратък отговор непълният отговор може да донесе част от точките.</li>
+                <li>Във втората част се пише <strong>пълното решение</strong> с обосновки и чертежи, в свитъка за белова.</li>
+                <li>Всяко вярно и пълно решение получава всички точки, дори да е различно от примерното в ключа.</li>
+                <li>При непълно решение се дават точки за верните <strong>междинни резултати</strong>, затова си струва да се запише докъдето е стигнато.</li>
+                <li>Всеки получава <strong>лист с формули</strong>, който може да се ползва по време на изпита.</li>
+                <li>Ученик, който използва мобилен телефон или преписва от калкулатор, таблет или друго устройство, се отстранява от изпита.</li>
+            </ul>
+            <p class="hint">По модела за 2027 г., ключа за НВО 2026 и инструктажа за квесторите за 2025/2026 г.</p>
+        </details>
+
+        <details class="nvo-part">
+            <summary>Теми по математика</summary>
+            <p>Изпитът обхваща наученото от 5. до 7. клас включително:</p>
+            <div class="nvo-areas">
+                <div>
+                    <h4>Числа и алгебра</h4>
+                    <ul>
+                        <li>Естествени числа: кратни и делители, прости и съставни числа, признаци за делимост</li>
+                        <li>Рационални числа: действия, степенуване, свойства на равенствата и неравенствата</li>
+                        <li>Проценти – основни задачи</li>
+                        <li>Цели изрази, тъждествени изрази, формули за съкратено умножение</li>
+                        <li>Разлагане на многочлени на множители</li>
+                        <li>Линейни уравнения и уравнения, които се свеждат до линейни</li>
+                        <li>Модулни уравнения от вида |ax + b| = c</li>
+                        <li>Линейни неравенства с едно неизвестно</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Геометрия</h4>
+                    <ul>
+                        <li>Лице и периметър на равнинни фигури, многоъгълници</li>
+                        <li>Координатна система, разстояние от точка до права</li>
+                        <li>Ръбести тела: куб, правоъгълен паралелепипед, призма, пирамида</li>
+                        <li>Валчести тела: цилиндър, конус, сфера и кълбо</li>
+                        <li>Съседни и противоположни ъгли, перпендикулярни и успоредни прави</li>
+                        <li>Триъгълник: сбор на ъглите, външен ъгъл, неравенства между страни и ъгли</li>
+                        <li>Еднакви триъгълници, питагорови тройки числа</li>
+                        <li>Симетрала на отсечка и ъглополовяща на ъгъл</li>
+                        <li>Равнобедрен, равностранен и правоъгълен триъгълник; медиана към хипотенузата; ъгъл от 30°</li>
+                        <li>Успоредник, правоъгълник, ромб и квадрат</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Данни, вероятности и моделиране</h4>
+                    <ul>
+                        <li>Разчитане на диаграми и графики</li>
+                        <li>Множества и операции с тях</li>
+                        <li>Вероятност на случайно събитие</li>
+                        <li>Отношения и пропорции, права и обратна пропорционалност</li>
+                        <li>Средноаритметично</li>
+                        <li>Текстови задачи с изрази, линейни уравнения и неравенства</li>
+                    </ul>
+                </div>
+            </div>
+        </details>
+
+        <details class="nvo-part">
+            <summary>Примерни задачи от модела</summary>
+            <ol class="nvo-steps">
+                <li>Петко може сам да подреди детската стая за 30 минути, а брат му Матей – за 45 минути. За колко минути двамата заедно ще подредят стаята?
+                    <details class="nvo-answer"><summary>Покажи отговора</summary><p>18 минути</p></details></li>
+                <li>На прожекция в киносалон зрителите заели 80% от местата, а 18 места останали свободни. Колко са всичките места?
+                    <details class="nvo-answer"><summary>Покажи отговора</summary><p>90 места</p></details></li>
+                <li>Ъглополовящите на ∠BAC и ∠ABC се пресичат в точка O, като ∠AOB = 105°. Намерете мярката на ∠ACB.
+                    <details class="nvo-answer"><summary>Покажи отговора</summary><p>30°</p></details></li>
+            </ol>
+            <p class="hint">Същите задачи бяха и на изпита през 2026 г. Според МОН примерите не са типови, така че задачите през 2027 г. може да са съвсем други.</p>
+        </details>
+
+        <details class="nvo-part">
+            <summary>Резултати по математика от предишни години</summary>
+            <h4>Среден резултат по математика (от 100 точки)</h4>
+            <div class="table-wrap">
+                <table class="exams-table">
+                    <thead><tr><th scope="col">Година</th><th scope="col">България</th><th scope="col">Област Варна</th><th scope="col">Град Варна</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">2026</th><td>38,45</td><td>46,14</td><td>53,10</td></tr>
+                        <tr><th scope="row">2025</th><td>42,74</td><td>49,46</td><td>55,80</td></tr>
+                        <tr><th scope="row">2024</th><td>42,94</td><td>51,28</td><td>58,03</td></tr>
+                        <tr><th scope="row">2023</th><td>35,29</td><td>42,57</td><td>48,76</td></tr>
+                        <tr><th scope="row">2022</th><td>35,32</td><td>43,25</td><td>50,40</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="hint">Числата за Варна са изчислени за този сайт от <a href="https://data.egov.bg/data?sort=name&amp;order=asc&amp;tag%5B0%5D=3852" target="_blank" rel="noopener noreferrer">резултатите по училища на МОН</a> (<a href="https://github.com/ivandavidov/nvo/tree/main/data/mon" target="_blank" rel="noopener noreferrer">копие на файловете</a>) според броя на явилите се ученици. Не са официално обявени и може леко да се различават от други публикации.</p>
+            <p>Резултатите от различни години не са напълно сравними, защото форматът се променя. През 2024 г. задачите бяха 23, от които 20 с избираем отговор, а през 2026 г. – 24, от които 14 с избираем отговор. За упражнение в сегашния формат е най-подходящ <a href="https://bntnews.bg/f/news/o/1399/94b254cba26b68b32e1d54dff382c79a.pdf" target="_blank" rel="noopener noreferrer">тестът от 2026 г.</a></p>
+        </details>
+
+        <p class="hint nvo-sources">Източници за математиката:
+            <a href="https://www.mon.bg/nfs/2026/09/7-21092026.pdf" target="_blank" rel="noopener noreferrer">модел на НВО по математика за 2026/2027 г. (МОН)</a>;
+            <a href="https://bntnews.bg/f/news/o/1399/94b254cba26b68b32e1d54dff382c79a.pdf" target="_blank" rel="noopener noreferrer">тест и ключ от 2026 г. (МОН, копие в сайта на БНТ)</a>;
+            <a href="https://www.mon.bg/nfs/2024/06/nvo_math-7klotgovori_21062024.pdf" target="_blank" rel="noopener noreferrer">тест и ключ от 2024 г. (МОН)</a>;
+            <a href="https://www.mon.bg/nfs/2026/08/zapoved-org-prov-nvo-iv-vii-x-klas-2026-2027-31082026.pdf" target="_blank" rel="noopener noreferrer">заповед за датите (МОН)</a>;
+            <a href="https://www.toest.bg/nvo-endgame/" target="_blank" rel="noopener noreferrer">средни резултати за страната („Тоест“)</a>.
         </p>
     </section>
 
