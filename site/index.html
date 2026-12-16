@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://varna.gimnazii.eu/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" href="fonts/sofia-sans-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <!-- Темата се задава преди показването на страницата, за да няма примигване. Без избор следва устройството. -->
 <script>
@@ -47,6 +48,8 @@
     <symbol id="i-vocational" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></symbol>
     <symbol id="i-secondary" viewBox="0 0 24 24"><path d="M14 22v-4a2 2 0 1 0-4 0v4" /><path d="m18 10 3.447 1.724a1 1 0 0 1 .553.894V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7.382a1 1 0 0 1 .553-.894L6 10" /><path d="M18 5v17" /><path d="m4 6 7.106-3.553a2 2 0 0 1 1.788 0L20 6" /><path d="M6 5v17" /><circle cx="12" cy="9" r="2" /></symbol>
     <symbol id="i-specialized" viewBox="0 0 24 24"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15" /><path d="M11 12 5.12 2.2" /><path d="m13 12 5.88-9.8" /><path d="M8 7h8" /><circle cx="12" cy="17" r="5" /><path d="M12 18v-2h-.5" /></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
+    <symbol id="i-admission" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><path d="M12 11h4" /><path d="M12 16h4" /><path d="M8 11h.01" /><path d="M8 16h.01" /></symbol>
     <symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></symbol>
     <symbol id="i-compass" viewBox="0 0 24 24"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /><circle cx="12" cy="12" r="10" /></symbol>
     <symbol id="i-classes" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></symbol>
@@ -80,12 +83,15 @@
 </header>
 
 <nav class="site-nav" id="site-nav" aria-label="Основни раздели">
+    <!-- #top без елемент с такова id: браузърът сам отива в началото -->
+    <a class="site-brand" href="#top" aria-label="Към началото на страницата" title="Към началото"><img src="img/logo.svg" alt="" width="40" height="40"></a>
     <div class="site-nav-links">
         <a href="#schools">Училища</a>
+        <a href="#private"><span class="nav-long">Частни училища</span><span class="nav-short">Частни</span></a>
         <a href="#dates"><span class="nav-long">Важни дати</span><span class="nav-short">Дати</span></a>
         <a href="#calculator">Калкулатор</a>
         <a href="#exams"><span class="nav-long">Минали изпити</span><span class="nav-short">Изпити</span></a>
-        <a href="#chances"><span class="nav-long">Къде да кандидатствам?</span><span class="nav-short">Кандидатстване</span></a>
+        <a href="#chances"><span class="nav-long">Къде да кандидатствам?</span><span class="nav-short">Шансове</span></a>
         <a href="#glossary">Речник</a>
         <a href="#sources">Източници</a>
     </div>
@@ -93,7 +99,7 @@
 
 <main id="main" class="container">
     <section id="schools" aria-labelledby="schools-heading">
-        <h2 id="schools-heading">Училища във Варна</h2>
+        <h2 id="schools-heading">Държавни и общински училища във Варна</h2>
         <p class="muted" id="schools-year"></p>
 
         <form class="controls" role="search" aria-label="Търсене и филтриране на училища">
@@ -122,6 +128,17 @@
 
         <div id="school-grid" class="school-grid"></div>
         <noscript><p class="notice notice-error">За търсенето и калкулатора е нужен JavaScript.</p></noscript>
+    </section>
+
+    <section id="private" class="panel" aria-labelledby="private-heading">
+        <h2 id="private-heading">Частни училища</h2>
+        <p class="muted">
+            Всяко приема в 8. клас по свои правила – с документи, среща или тест. Няма данни за минимален бал, затова
+            тези училища не участват в калкулатора и в „Къде да кандидатствам?“. Обучението е платено – за таксата питай училището.
+        </p>
+        <p class="notice notice-info"><strong>Провери сроковете навреме.</strong> Някои частни училища сключват договори още преди резултатите от държавното класиране.</p>
+        <div id="private-grid" class="private-grid"></div>
+        <p class="hint" id="private-info"></p>
     </section>
 
     <section id="dates" class="panel" aria-labelledby="dates-heading">

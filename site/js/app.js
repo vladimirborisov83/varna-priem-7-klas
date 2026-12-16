@@ -8,6 +8,7 @@ import {
 } from "./schools.js";
 import { DIPLOMA_SUBJECTS, assessAll, countLevels, classKey } from "./chances.js";
 import { EXAM_SUBJECTS } from "./exams.js";
+import { phoneHref } from "./private.js";
 import { EVENT_GROUPS, formatEventDate, eventStatus, nextEvent, countdown, daysBetween, formatDaysLeft, groupByMonth, todayIso } from "./dates.js";
 
 const DATA_URL = "data/schools.json";
@@ -66,18 +67,30 @@ function imagePlaceholder(school) {
     return ph;
 }
 
-function schoolImage(school, sizes) {
+function schoolImage(school, sizes, alt = "Сградата на " + school.name) {
     if (!school.image) return imagePlaceholder(school);
     const img = el("img", "school-image");
     img.src = `images/${school.image}-600.jpg`;
     img.srcset = `images/${school.image}-600.jpg 600w, images/${school.image}-1200.jpg 1200w`;
     img.sizes = sizes;
-    img.alt = "Сградата на " + school.name;
+    img.alt = alt;
     img.loading = "lazy";
     img.decoding = "async";
     img.width = 600;
     img.height = 338;
     img.addEventListener("error", () => img.replaceWith(imagePlaceholder(school)), { once: true });
+    return img;
+}
+
+/* Кръглата емблема. Без alt: името на училището винаги е до нея. */
+function schoolLogo(school) {
+    const img = el("img", "school-logo");
+    img.src = `images/logo-${school.id}.webp`;
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = img.height = 56;
+    img.addEventListener("error", () => img.remove(), { once: true });
     return img;
 }
 
@@ -146,6 +159,7 @@ function schoolCard(school) {
     }
     content.append(actions);
     card.append(schoolImage(school, "(max-width: 600px) 120px, 300px"), content);
+    if (school.logoSource) card.append(schoolLogo(school));
     return card;
 }
 
@@ -168,7 +182,13 @@ function renderSchools() {
     if (list.length) {
         grid.replaceChildren(...list.map(schoolCard));
     } else {
-        grid.replaceChildren(el("p", "empty-state", "Няма намерени училища. Опитай с друга дума или изчисти филтрите."));
+        const empty = el("p", "empty-state", "Няма намерени училища. Опитай с друга дума или изчисти филтрите.");
+        if (data.privateSchools) {
+            const link = el("a", null, "отделен раздел");
+            link.href = "#private";
+            empty.append(" Частните училища са в ", link, ".");
+        }
+        grid.replaceChildren(empty);
     }
     const noScores = limit == null ? 0 : filterSchools(data.schools, criteria).filter(s => !s.minScores).length;
     resultsCount.textContent = `Показани: ${list.length} от ${data.schools.length} училища.`
@@ -333,6 +353,8 @@ function openSchool(id, { updateHash = true } = {}) {
     if (!school) return;
 
     dialogTitle.textContent = school.name;
+    dialogTitle.parentElement.querySelector(".school-logo")?.remove();
+    if (school.logoSource) dialogTitle.before(schoolLogo(school));
 
     const scoreCard = el("div", "score-card");
     scoreCard.append(
@@ -366,6 +388,12 @@ function openSchool(id, { updateHash = true } = {}) {
         if (license) p.append(externalLink(licenseUrl, license), document.createTextNode(", "));
         p.append(externalLink(url, "източник"));
         credit.push(p);
+    }
+    if (school.logoSource) {
+        const p = credit[0] ?? el("p", "image-credit");
+        const where = new URL(school.logoSource).hostname.endsWith("facebook.com") ? "Facebook страницата" : "сайтът";
+        p.append(document.createTextNode(`${credit.length ? ". " : ""}Емблема: ${where} на училището, `), externalLink(school.logoSource, "източник"));
+        if (!credit.length) credit.push(p);
     }
 
     dialogBody.replaceChildren(
@@ -964,6 +992,59 @@ $("clear-filters").addEventListener("click", () => {
     searchInput.focus();
 });
 
+/* ---------- Частни училища ---------- */
+
+function privateCard(school) {
+    const card = el("article", "private-card");
+    if (school.image) {
+        const credit = el("p", "image-credit", `Емблема: ${school.imageCredit.author}, `);
+        credit.append(externalLink(school.imageCredit.url, "източник"));
+        card.append(schoolImage(school, "(max-width: 600px) 100vw, 400px", "Емблемата на " + school.name), credit);
+    }
+    card.append(el("p", "private-kind", school.kind), el("h3", null, school.name));
+
+    const programs = el("ul", "private-programs");
+    programs.append(...school.programs.map(p => el("li", null, p)));
+    card.append(programs);
+
+    const details = el("ul", "private-details");
+    const row = (name, ...content) => {
+        const li = el("li");
+        const text = el("span");
+        text.append(...content);
+        li.append(icon(name), text);
+        details.append(li);
+    };
+    row("admission", el("strong", null, "Прием: "), school.admission);
+    if (school.deadlines) row("calendar-plus", el("strong", null, "Срокове: "), school.deadlines);
+    row("map-pin", school.address, " (", externalLink(mapsUrl(school), "на картата"), ")");
+    const phone = el("a", null, school.phone);
+    phone.href = phoneHref(school.phone);
+    row("phone", phone);
+    card.append(details);
+
+    const actions = el("div", "card-actions");
+    const admission = externalLink(school.admissionUrl, "Условия за прием", "button button-primary");
+    admission.setAttribute("aria-label", "Условия за прием – " + school.name);
+    const site = externalLink(school.website, "Официален сайт", "button button-secondary");
+    site.setAttribute("aria-label", "Официален сайт – " + school.name);
+    actions.append(admission, site);
+    card.append(el("p", "hint", `По данни на училището за ${school.schoolYear} г.`), actions);
+    return card;
+}
+
+function renderPrivate() {
+    const list = data.privateSchools;
+    if (!list) {
+        $("private").hidden = true;
+        document.querySelector('.site-nav a[href="#private"]').hidden = true;
+        return;
+    }
+    $("private-grid").replaceChildren(...list.schools.map(privateCard));
+    const date = new Date(list.checked + "T00:00:00").toLocaleDateString("bg-BG", { day: "numeric", month: "long", year: "numeric" });
+    $("private-info").textContent = `Данните са от сайтовете на училищата, проверени на ${date.replace(/\.$/, "")}. Списъкът може да не е пълен. Подредбата е по азбучен ред и не е класация.`;
+}
+
 /* ---------- Брояч в началото ---------- */
 
 function renderCountdown() {
@@ -1189,6 +1270,7 @@ async function init() {
     renderCountdown();
     renderDates();
     renderExams();
+    renderPrivate();
     renderSchools();
     syncDialogWithHash();
     window.addEventListener("hashchange", syncDialogWithHash);

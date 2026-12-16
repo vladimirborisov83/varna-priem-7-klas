@@ -3,6 +3,7 @@
 import { prepareExams } from "./exams.js";
 import { MAX_SCORE, findPreset, formatPoints, formatRange } from "./calc.js";
 import { prepareCalendar } from "./dates.js";
+import { preparePrivateSchools } from "./private.js";
 
 /**
  * Проверява и допълва данните от schools.json. Хвърля грешка при несъответствие,
@@ -66,6 +67,9 @@ export function prepareData(data) {
             }
         }
 
+        // Емблемата е images/logo-<id>.webp; тук се пази само страницата, от която е взета.
+        if (s.logoSource != null && !/^https?:\/\//.test(s.logoSource)) throw new Error(`${s.id}: logoSource трябва да е адрес на страница`);
+
         // Адресът е по избор (не всички училища го публикуват), но винаги с източник.
         if ((s.address != null || s.addressSource != null) &&
             (typeof s.address !== "string" || !s.address.trim() || !/^https?:\/\//.test(s.addressSource ?? ""))) {
@@ -82,6 +86,7 @@ export function prepareData(data) {
             addressSource: null,
             image: null,
             imageCredit: null,
+            logoSource: null,
             website: "",
             admission: "",
             aptitudeExam: false,
@@ -95,7 +100,8 @@ export function prepareData(data) {
         };
     });
 
-    return { meta: data.meta, types: data.types, schools, calendar: prepareCalendar(data.calendar), exams: prepareExams(data.exams) };
+    return { meta: data.meta, types: data.types, schools, calendar: prepareCalendar(data.calendar), exams: prepareExams(data.exams),
+        privateSchools: preparePrivateSchools(data.privateSchools) };
 }
 
 /**

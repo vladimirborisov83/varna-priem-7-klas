@@ -24,6 +24,7 @@ test("всяка снимка съществува в двата размера,
         for (const size of [600, 1200]) {
             assert.ok(existsSync(`${root}images/${s.image}-${size}.jpg`), `${s.image}-${size}.jpg`);
         }
+        assert.ok(s.logoSource && existsSync(`${root}images/logo-${s.id}.webp`), `logo-${s.id}.webp`);
     }
     for (const f of readdirSync(root + "images")) assert.equal(f, f.toLowerCase(), f);
 });
@@ -187,7 +188,7 @@ test("normalizeText", () => {
 });
 
 test("няма думи със смесени латински и кирилски букви в текстовете", () => {
-    const files = ["index.html", "data/schools.json", "js/app.js", "js/calc.js", "js/schools.js", "js/dates.js", "js/exams.js", "js/ics.js"];
+    const files = ["index.html", "data/schools.json", "js/app.js", "js/calc.js", "js/schools.js", "js/dates.js", "js/exams.js", "js/ics.js", "js/private.js"];
     const mixed = /[A-Za-z]+[А-Яа-яЁё]|[А-Яа-яЁё]+[A-Za-z]/;
     for (const file of files) {
         readFileSync(root + file, "utf8").split("\n").forEach((line, i) => {
