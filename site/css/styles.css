@@ -700,3 +700,6 @@ input:focus, select:focus { border-color: var(--blue); }
 .private-details li { display: flex; gap: 9px; align-items: flex-start; }
 .private-details .icon { margin-top: 3px; color: var(--blue); }
 .private-card .card-actions { margin-top: 10px; }
+
+/* Спрайтът с иконите не заема място (без style="" заради Content-Security-Policy) */
+.icon-sprite { position: absolute; }

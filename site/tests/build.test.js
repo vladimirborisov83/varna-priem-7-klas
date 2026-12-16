@@ -18,7 +18,7 @@ test("production: версията в долната част, GoatCounter ос�
 
 test("staging: без GoatCounter, с noindex и лента", () => {
     const out = transformHtml(html, { target: "staging", version: "abc1234" });
-    assert.doesNotMatch(out, /goatcounter\.com\/count|gc\.zgo\.at/);
+    assert.doesNotMatch(out, /goatcounter\.com\/count|goatcounter\.js/);
     assert.match(out, /<meta name="robots" content="noindex, nofollow">/);
     assert.match(out, /<body[^>]*>\n<div class="staging-banner"/);
     assert.match(out, /тестова \(abc1234\)/);
@@ -38,7 +38,7 @@ test("build копира само публичните файлове", () => {
         for (const p of ["index.html", "data/schools.json", "js/app.js", "css/styles.css", "fonts/sofia-sans-cyrillic.woff2", "fonts/OFL.txt", "calendar/all.ics", "calendar/nvo.ics", "robots.txt", "CNAME", ".nojekyll"]) assert.ok(existsSync(join(out, p)), p);
         const page = readFileSync(join(out, "index.html"), "utf8");
         assert.ok(page.includes('href="css/styles.css?v=abc1234"') && page.includes('src="js/app.js?v=abc1234"'));
-        for (const f of readdirSync(join(out, "js"))) {
+        for (const f of readdirSync(join(out, "js")).filter(n => n.endsWith(".js"))) {
             assert.doesNotMatch(readFileSync(join(out, "js", f), "utf8"), /["']\.\/[\w-]+\.js["']/, f + ": import без версия");
         }
         for (const p of ["tests", "tools", "package.json", "README.md"]) assert.ok(!existsSync(join(out, p)), p);
