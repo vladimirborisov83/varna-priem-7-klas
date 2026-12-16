@@ -670,7 +670,7 @@ input:focus, select:focus { border-color: var(--blue); }
     .nvo-facts > div { padding: 10px; }
     .nvo-facts dd { font-size: 17px; }
     .nvo-part .exams-table :is(th, td) { padding: 8px 7px; }
-    .nvo-part .exams-table td { overflow-wrap: anywhere; hyphens: auto; }
+    .nvo-part:first-of-type .exams-table td { overflow-wrap: anywhere; hyphens: auto; }
     .nvo-part .exams-table td:last-child { min-width: 3.4em; }
 }
 
