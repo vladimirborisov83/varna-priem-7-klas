@@ -1063,7 +1063,7 @@
       "website": "https://itpg-varna.bg/",
       "address": "ул. „Студентска“ № 1, Варна",
       "addressSource": "https://itpg-varna.bg/",
-      "location": {"lat": 43.22289, "lon": 27.93709, "approximate": true}
+      "location": {"lat": 43.222955, "lon": 27.93713}
     },
     {
       "id": "yavorov",
@@ -1223,7 +1223,7 @@
       "code": "400043",
       "address": "кв. „Чайка“, Варна",
       "addressSource": "https://5eg.org/wp-content/uploads/2024/10/%D0%93%D0%BE%D0%B4%D0%B8%D1%88%D0%B5%D0%BD-%D0%BF%D0%BB%D0%B0%D0%BD-2024-2025.pdf",
-      "location": {"lat": 43.2159, "lon": 27.9397, "approximate": true},
+      "location": {"lat": 43.216778, "lon": 27.935139},
       "classes": [
         {"name": "Профил „Чужди езици“ (английски и немски), интензивен английски", "code": "02056", "officialName": "Чужди езици - ИИЧЕ_ АЕ - профил.предм. - АЕ-НЕ", "places": 26, "minScore": 424, "maxScore": 465, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "https://5eg.org/wp-content/uploads/2026/08/%D0%94%D0%AA%D0%A0%D0%96%D0%90%D0%92%D0%95%D0%9D-%D0%9F%D0%9B%D0%90%D0%9D-%D0%9F%D0%A0%D0%98%D0%95%D0%9C-2026_27-%D1%81%D0%B0%D0%B9%D1%82_1_Page_1.jpg"},
         {"name": "Профил „Чужди езици“ (английски и френски), интензивен английски", "code": "02054", "officialName": "Чужди езици - ИИЧЕ_ АЕ - профил.предм. - АЕ-ФЕ", "places": 26, "minScore": 408.5, "maxScore": 470.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "https://5eg.org/wp-content/uploads/2026/08/%D0%94%D0%AA%D0%A0%D0%96%D0%90%D0%92%D0%95%D0%9D-%D0%9F%D0%9B%D0%90%D0%9D-%D0%9F%D0%A0%D0%98%D0%95%D0%9C-2026_27-%D1%81%D0%B0%D0%B9%D1%82_1_Page_1.jpg"},
