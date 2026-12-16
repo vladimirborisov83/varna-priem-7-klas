@@ -76,6 +76,11 @@ export function prepareData(data) {
             throw new Error(`${s.id}: address изисква непразен текст и addressSource (адрес на страница)`);
         }
 
+        // Мястото на картата; approximate – когато точната сграда не е потвърдена.
+        if (s.location != null && !(Number.isFinite(s.location.lat) && Number.isFinite(s.location.lon))) {
+            throw new Error(`${s.id}: location изисква числа lat и lon`);
+        }
+
         // Специалностите се извеждат от паралелките; пишат се на ръка само за училища без паралелки.
         if (classes.length && s.specialties) throw new Error(`${s.id}: specialties се извежда от паралелките – премахни го`);
         const specialties = classes.length ? programNames(classes) : s.specialties ?? [];
@@ -84,6 +89,7 @@ export function prepareData(data) {
             aliases: [],
             address: null,
             addressSource: null,
+            location: null,
             image: null,
             imageCredit: null,
             logoSource: null,

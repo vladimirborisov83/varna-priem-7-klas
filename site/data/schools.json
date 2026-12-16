@@ -62,8 +62,8 @@
         "url": "https://ruo.mon.bg/files/sites/15/2026/07/obiava-priem_2026.pdf"
       },
       {
-        "title": "Наредба № 10 от 2016 г., чл. 57–59 – балообразуване (МОН)",
-        "url": "https://www.mon.bg/nfs/2024/01/nrdb10-2016_dejnosti-uchobr_izm1223_150124.pdf"
+        "title": "Наредба № 10 от 2016 г. – балообразуване, класиране и записване, чл. 54–72 (МОН)",
+        "url": "https://www.mon.bg/nfs/2025/06/naredba10-2016-organizacziya-dejnostite_21102025-1.pdf"
       },
       {
         "title": "Заповед РД09-3339/31.08.2026 г. – дати и график на НВО в IV, VII и X клас през 2026/2027 г. (МОН)",
@@ -76,7 +76,8 @@
       {
         "title": "Заповед РД09-3341/31.08.2026 г. – изпити за проверка на способностите за VIII и XI клас, 2027/2028 г. (МОН)",
         "url": "https://www.mon.bg/nfs/2026/08/1-ministar_zapoved_competitions-31082026.pdf"
-      }
+      },
+      {"title": "Място на училищата и основа на картата – © участниците в OpenStreetMap (ODbL)", "url": "https://www.openstreetmap.org/copyright"}
     ]
   },
   "types": [
@@ -98,6 +99,7 @@
       "website": "https://mgberon.com/",
       "address": "кв. „Чайка“, алея „Академик Никола Обрешков“, Варна",
       "addressSource": "https://mgberon.com/%d0%ba%d0%be%d0%bd%d1%82%d0%b0%d0%ba%d1%82%d0%b8/",
+      "location": {"lat": 43.21707, "lon": 27.93855},
       "description": "Профили по математика, информатика и информационни технологии с интензивен или разширен английски или с интензивен немски.",
       "code": "400046",
       "classes": [
@@ -159,6 +161,7 @@
       "website": "https://1eg.eu/",
       "address": "ул. „Подвис“ № 29, Варна",
       "addressSource": "https://1eg.eu/",
+      "location": {"lat": 43.22439, "lon": 27.91691},
       "description": "Профили „Чужди езици“ с интензивен немски или английски и профил „Математически“ с интензивен немски.",
       "code": "400045",
       "classes": [
@@ -211,6 +214,7 @@
       "website": "https://4egvarna.com/",
       "address": "ул. „Д-р Василаки Пападопулу“ № 54, Варна",
       "addressSource": "https://4egvarna.com/view.php?id=20",
+      "location": {"lat": 43.21876, "lon": 27.9519},
       "description": "Профили „Чужди езици“ и „Природни науки“ с интензивен испански или френски.",
       "code": "400042",
       "classes": [
@@ -328,7 +332,8 @@
       ],
       "website": "https://www.sueovarna.com/",
       "address": "ул. „Проф. Н. Державин“ № 12, Варна",
-      "addressSource": "https://www.sueovarna.com/"
+      "addressSource": "https://www.sueovarna.com/",
+      "location": {"lat": 43.21073, "lon": 27.91467}
     },
     {
       "id": "third-pmg",
@@ -391,7 +396,8 @@
       ],
       "website": "https://www.pmg3-varna.org/",
       "address": "бул. „Владислав Варненчик“ № 80, Варна",
-      "addressSource": "https://www.pmg3-varna.org/"
+      "addressSource": "https://www.pmg3-varna.org/",
+      "location": {"lat": 43.21182, "lon": 27.90779}
     },
     {
       "id": "trade",
@@ -403,6 +409,7 @@
       "website": "https://www.vtg-rakovski.eu/",
       "address": "бул. „Княз Борис I“ № 55, Варна",
       "addressSource": "https://www.vtg-rakovski.eu/",
+      "location": {"lat": 43.20673, "lon": 27.92039},
       "description": "Мениджмънт и икономика, икономическа информатика, търговия и митническо обслужване с разширен английски или немски.",
       "code": "402030",
       "classes": [
@@ -533,7 +540,8 @@
       ],
       "website": "http://pgtvarna.com/",
       "address": "ул. „Найден Геров“ № 1, Варна",
-      "addressSource": "http://pgtvarna.com/contact.html"
+      "addressSource": "http://pgtvarna.com/contact.html",
+      "location": {"lat": 43.21037, "lon": 27.92931}
     },
     {
       "id": "technical",
@@ -616,7 +624,8 @@
       ],
       "website": "https://ptgvarna.com/",
       "address": "бул. „Сливница“ № 158А, Варна",
-      "addressSource": "https://ptgvarna.com/bg/Contacts"
+      "addressSource": "https://ptgvarna.com/bg/Contacts",
+      "location": {"lat": 43.22095, "lon": 27.9015}
     },
     {
       "id": "electrical",
@@ -694,7 +703,8 @@
       ],
       "website": "https://pgevarna.com/",
       "address": "ул. „Върба“ № 24, Варна",
-      "addressSource": "https://pgevarna.com/old/%d0%ba%d0%be%d0%bd%d1%82%d0%b0%d0%ba%d1%82%d0%b8.html"
+      "addressSource": "https://pgevarna.com/old/%d0%ba%d0%be%d0%bd%d1%82%d0%b0%d0%ba%d1%82%d0%b8.html",
+      "location": {"lat": 43.22195, "lon": 27.90377}
     },
     {
       "id": "textile",
@@ -771,7 +781,8 @@
       ],
       "website": "https://pgtmd-varna.com/",
       "address": "бул. „Осми приморски полк“ № 113, Варна",
-      "addressSource": "https://pgtmd-varna.com/"
+      "addressSource": "https://pgtmd-varna.com/",
+      "location": {"lat": 43.21357, "lon": 27.92463}
     },
     {
       "id": "forest",
@@ -833,7 +844,8 @@
       ],
       "website": "https://pggsd-varna.com/",
       "address": "ул. „Орех“ № 11, Варна",
-      "addressSource": "https://pggsd-varna.com/"
+      "addressSource": "https://pggsd-varna.com/",
+      "location": {"lat": 43.22362, "lon": 27.89944}
     },
     {
       "id": "maritime",
@@ -906,7 +918,8 @@
       ],
       "website": "https://vmg.bg/",
       "address": "бул. „Народни будители“ № 4, Варна",
-      "addressSource": "https://vmg.bg/"
+      "addressSource": "https://vmg.bg/",
+      "location": {"lat": 43.18453, "lon": 27.89069}
     },
     {
       "id": "construction",
@@ -984,7 +997,8 @@
       ],
       "website": "https://pgsag-varna.com/",
       "address": "бул. „Сливница“ № 189, Варна",
-      "addressSource": "https://pgsag-varna.com/"
+      "addressSource": "https://pgsag-varna.com/",
+      "location": {"lat": 43.22808, "lon": 27.87215}
     },
     {
       "id": "computer",
@@ -1048,7 +1062,8 @@
       ],
       "website": "https://itpg-varna.bg/",
       "address": "ул. „Студентска“ № 1, Варна",
-      "addressSource": "https://itpg-varna.bg/"
+      "addressSource": "https://itpg-varna.bg/",
+      "location": {"lat": 43.22289, "lon": 27.93709, "approximate": true}
     },
     {
       "id": "yavorov",
@@ -1096,7 +1111,8 @@
       ],
       "website": "http://souyavorov-varna.com/",
       "address": "ж.к. „Владислав Варненчик“, Варна",
-      "addressSource": "http://souyavorov-varna.com/contact/"
+      "addressSource": "http://souyavorov-varna.com/contact/",
+      "location": {"lat": 43.24318, "lon": 27.84556}
     },
     {
       "id": "karavelov",
@@ -1140,7 +1156,8 @@
       ],
       "website": "https://soukaravelov.com/",
       "address": "кв. „Аспарухово“, бул. „Народни будители“ № 17А, Варна",
-      "addressSource": "https://soukaravelov.com/"
+      "addressSource": "https://soukaravelov.com/",
+      "location": {"lat": 43.18289, "lon": 27.89258}
     },
     {
       "id": "bozveli",
@@ -1192,7 +1209,8 @@
       ],
       "website": "https://neofit-bozveli.bg/",
       "address": "кв. „Младост“, ул. „Любчо Патронов“ № 3, Варна",
-      "addressSource": "https://neofit-bozveli.bg/kontakti/"
+      "addressSource": "https://neofit-bozveli.bg/kontakti/",
+      "location": {"lat": 43.23077, "lon": 27.88684}
     },
     {
       "id": "yoan",
@@ -1205,6 +1223,7 @@
       "code": "400043",
       "address": "кв. „Чайка“, Варна",
       "addressSource": "https://5eg.org/wp-content/uploads/2024/10/%D0%93%D0%BE%D0%B4%D0%B8%D1%88%D0%B5%D0%BD-%D0%BF%D0%BB%D0%B0%D0%BD-2024-2025.pdf",
+      "location": {"lat": 43.2159, "lon": 27.9397, "approximate": true},
       "classes": [
         {"name": "Профил „Чужди езици“ (английски и немски), интензивен английски", "code": "02056", "officialName": "Чужди езици - ИИЧЕ_ АЕ - профил.предм. - АЕ-НЕ", "places": 26, "minScore": 424, "maxScore": 465, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "https://5eg.org/wp-content/uploads/2026/08/%D0%94%D0%AA%D0%A0%D0%96%D0%90%D0%92%D0%95%D0%9D-%D0%9F%D0%9B%D0%90%D0%9D-%D0%9F%D0%A0%D0%98%D0%95%D0%9C-2026_27-%D1%81%D0%B0%D0%B9%D1%82_1_Page_1.jpg"},
         {"name": "Профил „Чужди езици“ (английски и френски), интензивен английски", "code": "02054", "officialName": "Чужди езици - ИИЧЕ_ АЕ - профил.предм. - АЕ-ФЕ", "places": 26, "minScore": 408.5, "maxScore": 470.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "https://5eg.org/wp-content/uploads/2026/08/%D0%94%D0%AA%D0%A0%D0%96%D0%90%D0%92%D0%95%D0%9D-%D0%9F%D0%9B%D0%90%D0%9D-%D0%9F%D0%A0%D0%98%D0%95%D0%9C-2026_27-%D1%81%D0%B0%D0%B9%D1%82_1_Page_1.jpg"},
@@ -1329,7 +1348,8 @@
       "imageCredit": {"author": "nike233242 (DeviantArt), от сайта на училището", "url": "https://hnivarna.eu/%d1%81%d1%83-%d0%b7%d0%b0-%d1%85%d1%83%d0%bc%d0%b0%d0%bd%d0%b8%d1%82%d0%b0%d1%80%d0%bd%d0%b8-%d0%bd%d0%b0%d1%83%d0%ba%d0%b8-%d0%b8-%d0%b8%d0%b7%d0%ba%d1%83%d1%81%d1%82%d0%b2%d0%b0-%d0%ba%d0%be%d0%bd/"},
       "website": "https://hnivarna.eu/",
       "address": "ул. „Атанас Георгиев“ № 20, Варна",
-      "addressSource": "https://hnivarna.eu/%D0%B4%D0%B5%D0%BA%D0%BB%D0%B0%D1%80%D0%B0%D1%86%D0%B8%D0%B8-%D0%B7%D0%B0-%D0%B4%D0%BE%D1%81%D1%82%D0%B8%D0%BF%D0%BD%D0%BE%D1%81%D1%82/"
+      "addressSource": "https://hnivarna.eu/%D0%B4%D0%B5%D0%BA%D0%BB%D0%B0%D1%80%D0%B0%D1%86%D0%B8%D0%B8-%D0%B7%D0%B0-%D0%B4%D0%BE%D1%81%D1%82%D0%B8%D0%BF%D0%BD%D0%BE%D1%81%D1%82/",
+      "location": {"lat": 43.20873, "lon": 27.91092}
     },
     {
       "id": "bogorov",
@@ -1400,7 +1420,8 @@
       "imageCredit": {"author": "Powerfox", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "url": "https://commons.wikimedia.org/wiki/File:Bogorov%60s_economic_school,Varna.jpg"},
       "website": "https://pgi-varna.com/",
       "address": "ж.к. „Младост“, ул. „Васил Чекаларов“, Варна",
-      "addressSource": "https://pgi-varna.com/"
+      "addressSource": "https://pgi-varna.com/",
+      "location": {"lat": 43.23148, "lon": 27.87499}
     },
     {
       "id": "mendeleev",
@@ -1469,7 +1490,8 @@
       "imageCredit": {"author": "сайт на училището", "url": "https://pghhvt-varna.com/nosht-na-himiyata/"},
       "website": "https://pghhvt-varna.com/",
       "address": "ул. „Ген. Цимерман“ № 33, Варна",
-      "addressSource": "https://pghhvt-varna.com/"
+      "addressSource": "https://pghhvt-varna.com/",
+      "location": {"lat": 43.21881, "lon": 27.95381}
     },
     {
       "id": "nayden-gerov",
@@ -1517,7 +1539,8 @@
       "imageCredit": {"author": "сайт на училището", "url": "https://7suvarna.com/about/"},
       "website": "https://7suvarna.com/",
       "address": "ул. „Царевец“ № 1, Варна",
-      "addressSource": "https://7suvarna.com/"
+      "addressSource": "https://7suvarna.com/",
+      "location": {"lat": 43.21643, "lon": 27.92616}
     },
     {
       "id": "geo-milev",
@@ -1565,7 +1588,8 @@
       "imageCredit": {"author": "сайт на училището", "url": "https://www.geomilev.info/gallery"},
       "website": "https://www.geomilev.info/",
       "address": "бул. „Република“ № 124А, Варна",
-      "addressSource": "https://www.geomilev.info/"
+      "addressSource": "https://www.geomilev.info/",
+      "location": {"lat": 43.23091, "lon": 27.88088}
     },
     {
       "id": "debelyanov",
@@ -1612,6 +1636,7 @@
       "website": "http://sou-ddeb.com/",
       "address": "ул. „Русе“ № 2, Варна",
       "addressSource": "http://sou-ddeb.com/pages/kontakti.php",
+      "location": {"lat": 43.2041, "lon": 27.9078},
       "image": "debelyanov",
       "imageCredit": {"author": "сайт на училището", "url": "http://sou-ddeb.com/pages/modernizacija.php"}
     },
@@ -1657,7 +1682,8 @@
       "imageCredit": {"author": "сайт на училището", "url": "https://elinpelin-varna.com/"},
       "website": "https://elinpelin-varna.com/",
       "address": "ул. „Тодор Влайков“ № 18, Варна",
-      "addressSource": "https://elinpelin-varna.com/"
+      "addressSource": "https://elinpelin-varna.com/",
+      "location": {"lat": 43.20778, "lon": 27.89628}
     },
     {
       "id": "sports",
@@ -1672,7 +1698,8 @@
       "specialties": ["Спортна подготовка"],
       "website": "https://www.sportno-varna.com/",
       "address": "кв. „Чайка“, ул. „Рупи“ № 1, Варна",
-      "addressSource": "https://www.sportno-varna.com/contacts/"
+      "addressSource": "https://www.sportno-varna.com/contacts/",
+      "location": {"lat": 43.21719, "lon": 27.94433}
     },
     {
       "id": "dobri-hristov",
@@ -1687,7 +1714,8 @@
       "specialties": ["Музикално изкуство", "Изпълнителски изкуства"],
       "website": "https://artschool-varna.com/",
       "address": "ул. „Стефан Караджа“ № 34, Варна",
-      "addressSource": "https://artschool-varna.com/"
+      "addressSource": "https://artschool-varna.com/",
+      "location": {"lat": 43.20612, "lon": 27.92322}
     }
   ],
   "privateSchools": {

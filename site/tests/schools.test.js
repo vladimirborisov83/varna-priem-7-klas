@@ -192,7 +192,7 @@ test("normalizeText", () => {
 });
 
 test("няма думи със смесени латински и кирилски букви в текстовете", () => {
-    const files = ["index.html", "data/schools.json", "js/app.js", "js/calc.js", "js/schools.js", "js/dates.js", "js/exams.js", "js/ics.js", "js/private.js"];
+    const files = ["index.html", "data/schools.json", "js/app.js", "js/calc.js", "js/schools.js", "js/dates.js", "js/exams.js", "js/ics.js", "js/private.js", "js/map.js", "data/map.json"];
     const mixed = /[A-Za-z]+[А-Яа-яЁё]|[А-Яа-яЁё]+[A-Za-z]/;
     for (const file of files) {
         readFileSync(root + file, "utf8").split("\n").forEach((line, i) => {
