@@ -2,6 +2,8 @@
 <html lang="bg">
 <head>
 <meta charset="UTF-8">
+<!-- Позволени са само нашите файлове и броячът на посещения. sha256 е на скрипта за темата по-долу (проверява се в tests/security.test.js). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-q2CN9o4RqGG+L39rTm1P1gb5ftS10J2Esz3F2jPuDPA='; img-src 'self' https://vborisov.goatcounter.com; connect-src 'self' https://vborisov.goatcounter.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Прием след 7-ми клас във Варна</title>
 <meta name="description" content="Училищата във Варна след 7. клас: специалности, минимални балове от първия етап на класиране, важни дати и ориентировъчен калкулатор на бала. Неофициален справочник.">
@@ -32,14 +34,14 @@
 </script>
 <link rel="stylesheet" href="css/styles.css">
 <script type="module" src="js/app.js"></script>
-<!-- Анонимна статистика на посещенията, без бисквитки (GoatCounter). Не брои localhost. -->
-<script data-goatcounter="https://vborisov.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<!-- Анонимна статистика на посещенията, без бисквитки (GoatCounter). Скриптът е копие при нас. Не брои localhost. -->
+<script data-goatcounter="https://vborisov.goatcounter.com/count" async src="js/vendor/goatcounter.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Към съдържанието</a>
 
 <!-- Икони: Lucide (lucide.dev), лиценз ISC -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg class="icon-sprite" width="0" height="0" aria-hidden="true">
     <symbol id="i-calendar-plus" viewBox="0 0 24 24"><path d="M8 2v4" /><path d="M16 2v4" /><path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8" /><path d="M3 10h18" /><path d="M16 19h6" /><path d="M19 16v6" /></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>

@@ -1,7 +1,7 @@
 /* „Къде да кандидатствам?“: балът на ученика за всяка паралелка по нейната формула
    и сравнение с минималния бал. Чисти функции без DOM, за да се тестват с `node --test`. */
 
-import { computeScore, EDGE_MARGIN } from "./calc.js";
+import { computeScore, EDGE_MARGIN, assessAgainstMinimum, assessAgainstRange } from "./calc.js";
 
 /* Предметите от свидетелството, които паралелките ползват. `aliases` – други имена
    в данните за същия предмет (в 7. клас ИТ се изучава като КМИТ). */
@@ -67,6 +67,20 @@ export function assessClass(school, cls, input, margin = EDGE_MARGIN) {
     const harderYears = history.filter(h => score.total < h.minScore + margin).map(h => h.year);
     if (level === "above" && harderYears.length) level = "edge";
     return { ...base, level, score, diff, harderYears };
+}
+
+/**
+ * Сравнение на един бал с минималните балове от предходните години (най-новата година първа).
+ * С паралелка: същата паралелка по код; без: диапазонът „най-нисък – най-висок минимум“ на училището.
+ * Редовете: { year, min, max, level, diff }, level – above | edge | below | within.
+ */
+export function compareWithHistory(school, cls, total, margin = EDGE_MARGIN) {
+    if (cls) {
+        return classHistory(school, cls).map(({ year, minScore }) =>
+            ({ year, min: minScore, max: minScore, ...assessAgainstMinimum(total, minScore, margin) }));
+    }
+    return school.history.filter(h => h.minScores).map(h =>
+        ({ year: h.year, min: h.minScores.min, max: h.minScores.max, ...assessAgainstRange(total, h.minScores.min, h.minScores.max, margin) }));
 }
 
 const ORDER = { above: 0, edge: 1, below: 2, missing: 3, unknown: 4, aptitude: 5 };

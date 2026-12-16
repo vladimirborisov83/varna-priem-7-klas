@@ -338,7 +338,6 @@
       "type": "math",
       "typeName": "Природоматематическа гимназия",
       "image": "treta_pmg",
-      "imageCredit": {"author": "Spiritia", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "url": "https://commons.wikimedia.org/wiki/File:Varna_Third_High_School.jpg"},
       "description": "Профили „Природни науки“ (биология и химия) с интензивен английски, немски или френски и профил „Икономическо развитие“ (география и английски).",
       "code": "400041",
       "classes": [

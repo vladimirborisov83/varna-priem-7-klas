@@ -591,6 +591,11 @@ input:focus, select:focus { border-color: var(--blue); }
 
 .dates-next { margin: 12px 0; }
 .dates-filters { margin-bottom: 14px; }
+.history-compare h3 { font-size: 16px; margin: 18px 0 6px; }
+.history-above { color: var(--ok); font-weight: bold; }
+.history-edge { color: var(--warn); font-weight: bold; }
+.history-below { color: var(--err); font-weight: bold; }
+.history-within { color: var(--info); font-weight: bold; }
 .exams-table { width: 100%; border-collapse: collapse; }
 .exams-table th, .exams-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border, #ddd); vertical-align: top; }
 .exams-table thead th { font-size: 14px; }
@@ -700,3 +705,6 @@ input:focus, select:focus { border-color: var(--blue); }
 .private-details li { display: flex; gap: 9px; align-items: flex-start; }
 .private-details .icon { margin-top: 3px; color: var(--blue); }
 .private-card .card-actions { margin-top: 10px; }
+
+/* Спрайтът с иконите не заема място (без style="" заради Content-Security-Policy) */
+.icon-sprite { position: absolute; }

@@ -6,7 +6,7 @@ import {
     prepareData, filterSchools, sortSchools, SORT_MODES, scoreSummary, scoreBadge, parseSchoolHash, formulaDefaults,
     yearRanges, chartScale, mapsUrl, schoolGroups, formatPlaces
 } from "./schools.js";
-import { DIPLOMA_SUBJECTS, assessAll, countLevels, classKey } from "./chances.js";
+import { DIPLOMA_SUBJECTS, assessAll, countLevels, classKey, compareWithHistory } from "./chances.js";
 import { EXAM_SUBJECTS, isMonUrl } from "./exams.js";
 import { phoneHref } from "./private.js";
 import { EVENT_GROUPS, formatEventDate, eventStatus, nextEvent, countdown, daysBetween, formatDaysLeft, groupByMonth, todayIso } from "./dates.js";
@@ -568,8 +568,51 @@ function calculate() {
     } else {
         out.push(el("p", "verdict verdict-within", "За това училище няма въведени минимални балове за сравнение."));
     }
+    out.push(historyComparison(score.total, school, cls));
     result.replaceChildren(...out);
     track("calc/" + (cls ? `${school.id}/${cls.code ?? cls.name}` : school.id), `Калкулатор: ${school.name}`);
+}
+
+const HISTORY_LEVELS = {
+    above: "Над минимума", edge: `Близо (±${EDGE_MARGIN} т.)`, below: "Под минимума", within: "В диапазона"
+};
+
+/* Таблица: твоят бал спрямо минималните балове от предходните години (по паралелка, ако е избрана). */
+function historyComparison(total, school, cls) {
+    const rows = compareWithHistory(school, cls, total);
+    const box = el("div", "history-compare");
+    box.append(el("h3", null, "Спрямо предходните години"));
+    if (!rows.length) {
+        box.append(el("p", "hint", cls
+            ? "За тази паралелка няма минимален бал от предходни години със същия код – специалностите често се преименуват и преномерират."
+            : "За това училище няма данни за предходни години."));
+        return box;
+    }
+
+    const table = el("table", "class-table");
+    const head = el("tr");
+    head.append(el("th", null, "Година"), el("th", "num", cls ? "Минимален бал" : "Минимални балове"),
+        el("th", "num", "Разлика"), el("th", null, "Спрямо твоя бал"));
+    const thead = el("thead");
+    thead.append(head);
+    const body = el("tbody");
+    for (const r of rows) {
+        const tr = el("tr");
+        const th = el("th", null, String(r.year));
+        th.scope = "row";
+        const sign = r.diff > 0 ? "+" : r.diff < 0 ? "−" : "";
+        tr.append(th, el("td", "num", formatRange(r)),
+            el("td", "num", `${sign}${formatPoints(Math.abs(r.diff))} т.`),
+            el("td", `history-${r.level}`, HISTORY_LEVELS[r.level]));
+        body.append(tr);
+    }
+    table.append(thead, body);
+    const wrap = el("div", "table-wrap");
+    wrap.append(table);
+    box.append(wrap, el("p", "hint",
+        `Разликата е между твоя бал (${formatPoints(total)} т.) и ${cls ? "минимума" : "най-ниския минимум"} за годината. ` +
+        "Сравнението е ориентир: формулата, местата и кандидатите се променят всяка година."));
+    return box;
 }
 
 function verdict(level, label, text) {
@@ -987,7 +1030,7 @@ $("clear-filters").addEventListener("click", () => {
     searchInput.value = "";
     typeFilter = "all";
     maxScoreInput.value = maxScoreInput.max;
-    sortSelect.value = "name";
+    sortSelect.value = "default";
     renderSchools();
     searchInput.focus();
 });
