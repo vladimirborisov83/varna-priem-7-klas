@@ -4,7 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "node
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { build, transformHtml } from "../tools/build.mjs";
+import { build, sitemap, transformHtml } from "../tools/build.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const html = readFileSync(root + "index.html", "utf8");
@@ -43,5 +43,23 @@ test("build копира само публичните файлове", () => {
         }
         for (const p of ["tests", "tools", "package.json", "README.md"]) assert.ok(!existsSync(join(out, p)), p);
         assert.equal(readFileSync(join(out, "CNAME"), "utf8").trim(), "staging.gimnazii.eu");
+        assert.match(readFileSync(join(out, "robots.txt"), "utf8"), /Disallow: \/\n/);
+        assert.ok(!existsSync(join(out, "sitemap.xml")), "тестовият сайт не се дава на търсачките");
     } finally { rmSync(tmp, { recursive: true, force: true }); }
+});
+
+test("production: sitemap.xml с адреса от canonical и robots.txt, който не спира търсачките", () => {
+    const tmp = mkdtempSync(join(tmpdir(), "varna-build-"));
+    try {
+        const out = join(tmp, "site");
+        build({ root, out, target: "production", version: "2026.12.15.2" });
+        const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)[1];
+        const xml = readFileSync(join(out, "sitemap.xml"), "utf8");
+        assert.ok(xml.includes(`<loc>${canonical}</loc><lastmod>2026-12-15</lastmod>`));
+        const robots = readFileSync(join(out, "robots.txt"), "utf8");
+        assert.ok(robots.includes(`Sitemap: ${canonical}sitemap.xml`));
+        assert.doesNotMatch(robots, /Disallow/);
+        assert.ok(!existsSync(join(out, "CNAME")));
+    } finally { rmSync(tmp, { recursive: true, force: true }); }
+    assert.doesNotMatch(sitemap("abc1234"), /lastmod/);
 });

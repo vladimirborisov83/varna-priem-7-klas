@@ -2,7 +2,7 @@
 //   node tools/build.mjs --out ../_site --target production --version 2026.12.15
 //   node tools/build.mjs --out ../_site --target staging --version abc1234
 // И двете: „?v=версия“ към CSS и JS, за да не смесва браузърът нова страница със стари файлове от кеша (10 мин.).
-// production: вписва версията в долната част на страницата.
+// production: вписва версията в долната част на страницата; добавя sitemap.xml и robots.txt за търсачките.
 // staging: освен това маха GoatCounter, добавя noindex, robots.txt, лента „Тестова версия“ и CNAME.
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -46,6 +46,17 @@ export function transformHtml(html, { target, version }) {
         .replace(/<body([^>]*)>/, `<body$1>\n<div class="staging-banner" role="note">Тестова версия – може да има грешки. Истинският сайт е <a href="${PRODUCTION_URL}">varna.gimnazii.eu</a>.</div>`);
 }
 
+/** Карта на сайта за търсачките; датата на промяна е от версията (2026.12.15.2 → 2026-12-15). */
+export function sitemap(version) {
+    const day = /^(\d{4})\.(\d{2})\.(\d{2})(\.\d+)?$/.exec(version);
+    const lastmod = day ? `<lastmod>${day[1]}-${day[2]}-${day[3]}</lastmod>` : "";
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${PRODUCTION_URL}</loc>${lastmod}</url>
+</urlset>
+`;
+}
+
 export function build({ root, out, target, version }) {
     rmSync(out, { recursive: true, force: true });
     mkdirSync(out, { recursive: true });
@@ -57,6 +68,10 @@ export function build({ root, out, target, version }) {
         writeFileSync(file, versionImports(readFileSync(file, "utf8"), version));
     }
     writeCalendar(root, out);
+    if (target === "production") {
+        writeFileSync(join(out, "sitemap.xml"), sitemap(version));
+        writeFileSync(join(out, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${PRODUCTION_URL}sitemap.xml\n`);
+    }
     if (target === "staging") {
         writeFileSync(join(out, "robots.txt"), "User-agent: *\nDisallow: /\n");
         writeFileSync(join(out, "CNAME"), STAGING_DOMAIN + "\n");
