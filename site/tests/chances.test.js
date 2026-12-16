@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { prepareData } from "../js/schools.js";
-import { DIPLOMA_SUBJECTS, subjectFor, classHistory, assessClass, assessAll, countLevels, classKey } from "../js/chances.js";
+import { DIPLOMA_SUBJECTS, subjectFor, classHistory, assessClass, assessAll, countLevels, classKey, compareWithHistory } from "../js/chances.js";
 
 const data = prepareData(JSON.parse(readFileSync(new URL("../data/schools.json", import.meta.url), "utf8")));
 const school = id => data.schools.find(s => s.id === id);
@@ -89,4 +89,22 @@ test("всички паралелки: подредба и броене", () => 
 test("ключът на паралелка е уникален", () => {
     const keys = data.schools.flatMap(s => s.classes.map(c => classKey(s, c)));
     assert.equal(new Set(keys).size, keys.length);
+});
+
+test("сравнение с предходните години: по паралелка и по диапазон на училището", () => {
+    const sch = school("nayden-gerov");
+    const cls = sch.classes.find(c => c.code === "01788");   // профил „Софтуерни и хардуерни науки“
+    const byClass = compareWithHistory(sch, cls, 340);
+    assert.deepEqual(byClass.map(r => r.year), [2025, 2024, 2023, 2022]);          // най-новата първа
+    assert.deepEqual(byClass.map(r => [r.min, r.diff, r.level]),
+        [[325.75, 14.25, "above"], [343.75, -3.75, "edge"], [309, 31, "above"], [313.5, 26.5, "above"]]);
+
+    const bySchool = compareWithHistory(sch, null, 340);
+    assert.deepEqual(bySchool.map(r => r.year), [2025, 2024, 2023, 2022]);
+    assert.equal(bySchool[0].min, 325.75);
+    assert.equal(bySchool[0].max, 329);
+    assert.equal(bySchool[0].level, "above");
+
+    // паралелка без съвпадение по код в предходните години → празен списък, не грешка
+    assert.deepEqual(compareWithHistory(school("computer"), school("computer").classes[0], 300), []);
 });
