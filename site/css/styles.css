@@ -640,6 +640,46 @@ input:focus, select:focus { border-color: var(--blue); }
 }
 .staging-banner a { color: inherit; }
 
+/* НВО: какво се изисква */
+.nvo-subject { font-size: 20px; margin: 4px 0 12px; }
+.nvo-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; }
+.nvo-facts > div { background: var(--blue-soft); border-radius: 10px; padding: 12px 14px; }
+.nvo-facts dt { font-size: 13px; color: var(--text-2); }
+.nvo-facts dd { margin: 2px 0 0; font-size: 20px; font-weight: bold; line-height: 1.25; color: var(--blue); }
+.nvo-facts dd span { display: block; margin-top: 3px; font-size: 13px; font-weight: normal; color: var(--text-2); }
+.nvo-part { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 4px; }
+.nvo-part + .nvo-part { margin-top: 4px; }
+.nvo-part summary { cursor: pointer; padding: 10px 0; font-size: 17px; font-weight: bold; color: var(--blue); }
+.nvo-part[open] { padding-bottom: 12px; }
+.nvo-part > :is(p, .table-wrap, ul, ol) { margin: 0 0 10px; }
+.nvo-part h4 { margin: 14px 0 6px; }
+.nvo-part :is(ol, ul) { padding-left: 24px; }
+.nvo-part li { margin-bottom: 6px; }
+.nvo-part .exams-table td:last-child { font-variant-numeric: tabular-nums; }
+.nvo-part .exams-table th[scope="row"] { white-space: nowrap; }
+.nvo-part tbody tr:last-child > * { border-bottom: 0; }
+.nvo-group > * { background: var(--surface-2); font-weight: bold; }
+.nvo-topics { columns: 2 320px; column-gap: 32px; }
+.nvo-topics li { break-inside: avoid; }
+.nvo-works { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px 28px; margin: 0 0 12px; }
+.nvo-works dt { font-weight: bold; }
+.nvo-works dd { margin: 3px 0 0; color: var(--text-2); }
+.nvo-jump { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+#nvo-math { margin-top: 34px; }
+.nvo-areas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 4px 28px; }
+.nvo-part .nvo-answer { margin-top: 2px; }
+.nvo-part .nvo-answer summary { width: fit-content; padding: 4px 0; font-size: 14px; }
+.nvo-part .nvo-answer p { margin: 0; font-weight: bold; }
+.nvo-sources { margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px; }
+@media (max-width: 760px) {
+    .nvo-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .nvo-facts > div { padding: 10px; }
+    .nvo-facts dd { font-size: 17px; }
+    .nvo-part .exams-table :is(th, td) { padding: 8px 7px; }
+    .nvo-tasks td { overflow-wrap: anywhere; hyphens: auto; }
+    .nvo-part .exams-table td:last-child { min-width: 3.4em; }
+}
+
 /* Речник */
 .glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px 28px; margin: 0; }
 .glossary dt { font-weight: bold; color: var(--blue); }

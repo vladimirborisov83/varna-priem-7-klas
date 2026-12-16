@@ -7,7 +7,7 @@ import {
     yearRanges, chartScale, mapsUrl, schoolGroups, formatPlaces
 } from "./schools.js";
 import { DIPLOMA_SUBJECTS, assessAll, countLevels, classKey } from "./chances.js";
-import { EXAM_SUBJECTS } from "./exams.js";
+import { EXAM_SUBJECTS, isMonUrl } from "./exams.js";
 import { phoneHref } from "./private.js";
 import { EVENT_GROUPS, formatEventDate, eventStatus, nextEvent, countdown, daysBetween, formatDaysLeft, groupByMonth, todayIso } from "./dates.js";
 
@@ -1143,48 +1143,50 @@ function renderDates() {
     src.append(". Датите може да бъдат променени – проверявай в сайта на МОН и РУО – Варна.");
 }
 
-/* ---------- НВО от предишни години ---------- */
+/* ---------- НВО: тестове от предишни години ---------- */
 
+/* Таблица с тестовете в частта за всеки предмет (#exams-bel и #exams-math). */
 function renderExams() {
-    const section = $("exams");
     const exams = data.exams;
-    if (!exams) { section.hidden = true; return; }
-    $("exams-heading").textContent = exams.title;
-
-    const table = el("table", "exams-table");
-    const head = el("tr");
-    head.append(...["Година", ...Object.values(EXAM_SUBJECTS)].map(label => {
-        const th = el("th", "", label);
-        th.scope = "col";
-        return th;
-    }));
-    const thead = el("thead");
-    thead.append(head);
-    table.append(thead);
-    const body = el("tbody");
-    for (const y of exams.years) {
-        const row = el("tr");
-        const yearCell = el("th", "", String(y.year));
-        yearCell.scope = "row";
-        if (y.minutes) yearCell.append(el("div", "hint", `1. част: ${y.minutes} мин.`));
-        if (y.note) yearCell.append(el("div", "hint", y.note));
-        row.append(yearCell);
-        for (const key of Object.keys(EXAM_SUBJECTS)) {
+    for (const key of Object.keys(EXAM_SUBJECTS)) {
+        const list = $(`exams-${key}`);
+        if (!exams) { list.closest("details").hidden = true; continue; }
+        const table = el("table", "exams-table");
+        const head = el("tr");
+        head.append(...["Година", "Тест с отговори"].map(label => {
+            const th = el("th", "", label);
+            th.scope = "col";
+            return th;
+        }));
+        const thead = el("thead");
+        thead.append(head);
+        const body = el("tbody");
+        for (const y of exams.years) {
+            const row = el("tr");
+            const yearCell = el("th", "", String(y.year));
+            yearCell.scope = "row";
             const cell = el("td");
-            cell.append(y[key]
-                ? externalLink(y[key], "Тест с отговори (PDF)")
-                : externalLink(exams.archiveUrl, "В архива на МОН"));
-            row.append(cell);
+            const url = y[key];
+            cell.append(url ? externalLink(url, `Тест от ${y.year} г. (PDF)`) : externalLink(exams.archiveUrl, "В архива на МОН"));
+            const hints = [y.minutes[key] && `първа част: ${y.minutes[key]} мин.`, y.note, url && !isMonUrl(url) && `копие в ${new URL(url).hostname}`].filter(Boolean);
+            if (hints.length) cell.append(el("div", "hint", hints.join(" · ")));
+            row.append(yearCell, cell);
+            body.append(row);
         }
-        body.append(row);
-    }
-    table.append(body);
-    $("exams-list").replaceChildren(table);
+        table.append(thead, body);
+        list.replaceChildren(table);
 
-    const note = $("exams-note");
-    note.replaceChildren("Всички изпитни материали и ключове: ");
-    note.append(externalLink(exams.archiveUrl, "архив на МОН"));
-    note.append(". Файловете не се съхраняват в този сайт.");
+        const note = $(`exams-${key}-note`);
+        note.replaceChildren("Всички изпитни материали и ключове: ");
+        note.append(externalLink(exams.archiveUrl, "архив на МОН"));
+        note.append(". Файловете не се съхраняват в този сайт.");
+    }
+    // Връзка към нещо в затворен подраздел го отваря (не всички браузъри го правят сами).
+    $("nvo").addEventListener("click", ev => {
+        const link = ev.target.closest('a[href^="#"]');
+        const details = link && $(link.hash.slice(1))?.closest("details");
+        if (details) details.open = true;
+    });
 }
 
 /* ---------- Меню ---------- */
@@ -1274,6 +1276,8 @@ async function init() {
     renderSchools();
     syncDialogWithHash();
     window.addEventListener("hashchange", syncDialogWithHash);
+    // Браузърът е скочил към #раздела, преди картите да се заредят и да го избутат надолу – отиваме пак.
+    if (location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
     trackSection();
 }
 
