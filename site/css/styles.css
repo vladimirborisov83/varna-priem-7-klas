@@ -587,29 +587,6 @@ input:focus, select:focus { border-color: var(--blue); }
     .dialog-body { padding: 14px 17px 20px; }
 }
 
-/* ---------- Коледна украса ---------- */
-/* Гирлянди от двете страни на страницата, които остават на място при скролване. Само там, където има място
-   извън съдържанието (1180px + 2 × 72px); не пречат на кликове и се скриват при печат. */
-
-.site-decor { display: none; }
-
-@media (min-width: 1320px) {
-    .site-decor {
-        display: block;
-        position: fixed;
-        top: 0;
-        bottom: 0;
-        width: 64px;
-        z-index: 50;
-        pointer-events: none;
-        background: url("../img/christmas-garland.svg") repeat-y center top / 64px 320px;
-    }
-    .site-decor-left { left: max(4px, calc((100vw - 1180px) / 2 - 76px)); }
-    .site-decor-right { right: max(4px, calc((100vw - 1180px) / 2 - 76px)); transform: scaleX(-1); }
-}
-
-@media print { .site-decor { display: none !important; } }
-
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: .01ms !important; }
