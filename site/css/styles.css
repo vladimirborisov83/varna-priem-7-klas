@@ -589,20 +589,19 @@ input:focus, select:focus { border-color: var(--blue); }
 }
 
 /* ---------- Коледна украса ---------- */
-/* Гирлянда по горния ръб на заглавната част, падащ сняг (canvas, js/festive.js) и шапка върху логото през декември. */
+/* Гирлянда по горния ръб на заглавната част и шапка върху логото през декември (js/festive.js). */
 
 .top-garland {
     position: absolute; top: 0; left: 0; right: 0; height: 46px;
     background: url("../img/top-garland.svg") repeat-x center top / 160px 46px;
     pointer-events: none;
 }
-.snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
 .site-brand { position: relative; }
 .santa-hat {
     position: absolute; top: -13px; left: -7px; width: 30px; height: 25px; z-index: 1; pointer-events: none;
     background: url("../img/santa-hat.svg") no-repeat center / contain; transform: rotate(-16deg);
 }
-@media print { .snow, .top-garland, .santa-hat { display: none !important; } }
+@media print { .top-garland, .santa-hat { display: none !important; } }
 
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -679,6 +678,7 @@ input:focus, select:focus { border-color: var(--blue); }
 
 /* ---------- Версия и тестова среда ---------- */
 
+.site-footer .site-rights { margin-top: 8px; }
 .site-footer .site-version { margin-top: 8px; font-size: 12px; }
 .staging-banner {
     background: var(--warn-bg); color: var(--warn); border-bottom: 2px solid var(--warn);
