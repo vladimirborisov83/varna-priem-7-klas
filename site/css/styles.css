@@ -662,6 +662,7 @@ input:focus, select:focus { border-color: var(--blue); }
 
 /* ---------- Версия и тестова среда ---------- */
 
+.site-footer .site-author { margin-top: 8px; }
 .site-footer .site-version { margin-top: 8px; font-size: 12px; }
 .staging-banner {
     background: var(--warn-bg); color: var(--warn); border-bottom: 2px solid var(--warn);
