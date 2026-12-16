@@ -27,7 +27,7 @@ test("всяко училище има място на картата, без п
         assert.ok(MAP_VIEWS.slice(1).some(v => inView(v, place(s.id))), s.id + " не е в никой близък изглед");
     }
     assert.equal(new Set(schools.map(s => place(s.id).join())).size, schools.length);
-    assert.deepEqual(schools.filter(s => s.location.approximate).map(s => s.id).sort(), ["computer", "yoan"]);
+    assert.deepEqual(schools.filter(s => s.location.approximate).map(s => s.id).sort(), []);
 });
 
 test("взаимно разположение: Аспарухово е на юг, Чайка – на изток от центъра", () => {

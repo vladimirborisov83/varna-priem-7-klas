@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8").replace(/\r\n/g, "\n");
 const html = read("index.html");
@@ -31,4 +31,17 @@ test("копието на GoatCounter е непроменената официа
     // Кодът е от https://www.goatcounter.com/help/countjs-versions
     const hash = createHash("sha384").update(read("js/vendor/goatcounter.js")).digest("base64");
     assert.equal(hash, "atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ");
+});
+
+test("формите не се изпращат от браузъра – оценките не влизат в адреса, дори app.js да не се зареди", () => {
+    assert.match(csp, /form-action 'none'/);
+});
+
+test("компонентите в GitHub Actions са фиксирани към точен commit", () => {
+    const dir = new URL("../../.github/workflows/", import.meta.url);
+    for (const file of readdirSync(dir)) {
+        for (const [, ref] of readFileSync(new URL(file, dir), "utf8").matchAll(/uses:\s*(\S+)/g)) {
+            assert.match(ref, /@[0-9a-f]{40}$/, `${file}: ${ref}`);
+        }
+    }
 });
