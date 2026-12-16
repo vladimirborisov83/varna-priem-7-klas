@@ -15,7 +15,7 @@ export function prepareData(data) {
     const historyYears = new Set((data.meta.history ?? []).map(h => h.year));
     if (historyYears.has(data.meta.minScores.year)) throw new Error("meta.history повтаря текущата година");
 
-    const schools = data.schools.map(s => {
+    const schools = data.schools.map((s, order) => {
         if (ids.has(s.id)) throw new Error(`Повторено id: ${s.id}`);
         ids.add(s.id);
         if (!types.has(s.type)) throw new Error(`${s.id}: непознат вид „${s.type}“`);
@@ -91,6 +91,7 @@ export function prepareData(data) {
             admission: "",
             aptitudeExam: false,
             ...s,
+            order,   // място във файла – за подредба „По подразбиране“
             specialties,
             minScores,
             classes,
@@ -159,6 +160,7 @@ export function filterSchools(schools, { query = "", type = "all", maxScore = nu
 }
 
 export const SORT_MODES = [
+    { id: "default", label: "По подразбиране" },
     { id: "name", label: "По азбучен ред" },
     { id: "top-desc", label: "По най-висок минимален бал" },
     { id: "entry-asc", label: "По най-нисък минимален бал" }
@@ -168,6 +170,7 @@ export function sortSchools(list, mode) {
     const byName = (a, b) => a.name.localeCompare(b.name, "bg");
     const copy = [...list];
     if (mode === "name") return copy.sort(byName);
+    if (mode === "default") return copy.sort((a, b) => a.order - b.order);
     if (mode !== "top-desc" && mode !== "entry-asc") return copy;
 
     const key = mode === "top-desc" ? s => -s.minScores.max : s => s.minScores.min;

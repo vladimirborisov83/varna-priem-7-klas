@@ -63,6 +63,10 @@ test("подредба по минимален бал; училищата без
     assert.deepEqual(ids(entry.slice(-2)).sort(), ["dobri-hristov", "sports"]);
 
     assert.notEqual(sortSchools(data.schools, "name"), data.schools, "не мутира оригинала");
+
+    // „По подразбиране“ е редът във файла, дори списъкът вече да е подреден по азбука
+    const fileOrder = raw.schools.map(s => s.id);
+    assert.deepEqual(ids(sortSchools(sortSchools(data.schools, "name"), "default")), fileOrder);
 });
 
 test("текстът за бала се генерира от числата", () => {

@@ -987,7 +987,7 @@ $("clear-filters").addEventListener("click", () => {
     searchInput.value = "";
     typeFilter = "all";
     maxScoreInput.value = maxScoreInput.max;
-    sortSelect.value = "name";
+    sortSelect.value = "default";
     renderSchools();
     searchInput.focus();
 });
