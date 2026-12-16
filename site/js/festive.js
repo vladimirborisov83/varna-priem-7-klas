@@ -1,7 +1,7 @@
-/* Празнична украса (DOM): шапка върху логото през декември. Кога се показва – в season.js.
-   Не пречи на кликове (pointer-events: none) и е скрита за екранни четци. */
+/* Празнична украса (DOM): гирлянд горе и шапка върху логото. Кога се показват – в season.js.
+   Не пречат на кликове (pointer-events: none) и са скрити за екранни четци. */
 
-import { isDecember } from "./season.js";
+import { isFestive } from "./season.js";
 
 function addSantaHat() {
     const brand = document.querySelector(".site-brand");
@@ -13,5 +13,8 @@ function addSantaHat() {
 }
 
 export function startFestive() {
-    if (isDecember()) addSantaHat();
+    if (!isFestive()) return;
+    const garland = document.querySelector(".top-garland");
+    if (garland) garland.hidden = false;
+    addSantaHat();
 }
