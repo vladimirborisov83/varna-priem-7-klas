@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 
 const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
 const html = read("index.html");
-const section = html.slice(html.indexOf(`<section id="nvo"`), html.indexOf(`<section id="exams"`));
+const section = html.slice(html.indexOf(`<section id="nvo"`), html.indexOf(`<section id="chances"`));
 const [bel, math] = section.split(/(?=<h3 class="nvo-subject" id="nvo-math">)/);
 const tables = part => [...part.matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)].map(m => m[1]);
 const sum = list => list.reduce((a, b) => a + Number(b), 0);

@@ -1797,13 +1797,12 @@
     ]
   },
   "exams": {
-    "title": "НВО от предишни години",
     "archiveUrl": "https://www.mon.bg/obshto-obrazovanie/natsionalno-vanshno-otsenyavane-nvo/nvo-za-vii-klas/testove-i-verni-otgovori-ot-nvo-za-vii-klas-po-godini/",
     "years": [
-      {"year": 2026},
+      {"year": 2026, "minutes": {"bel": 75, "math": 90}, "math": "https://bntnews.bg/f/news/o/1399/94b254cba26b68b32e1d54dff382c79a.pdf"},
       {"year": 2025},
       {"year": 2024, "minutes": 75, "bel": "https://www.mon.bg/nfs/2024/06/nvo_bel-7klotgovori_19062024.pdf", "math": "https://www.mon.bg/nfs/2024/06/nvo_math-7klotgovori_21062024.pdf"},
-      {"year": 2023, "minutes": 60, "bel": "https://www.mon.bg/nfs/2023/06/nvo_bel_7klas_13062023.pdf", "math": "https://www.mon.bg/nfs/2023/06/nvo_math_7klas_variant2_16.06.2023.pdf", "note": "И двата теста са вариант 2."},
+      {"year": 2023, "minutes": 60, "bel": "https://www.mon.bg/nfs/2023/06/nvo_bel_7klas_13062023.pdf", "math": "https://www.mon.bg/nfs/2023/06/nvo_math_7klas_variant2_16.06.2023.pdf", "note": "вариант 2"},
       {"year": 2022, "minutes": 60, "bel": "https://www.mon.bg/nfs/2022/06/7kl_nvo_bel_14062022.pdf", "math": "https://www.mon.bg/nfs/2022/06/7kl_nvo_math_16062022.pdf"}
     ]
   },

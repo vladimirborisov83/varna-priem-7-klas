@@ -227,8 +227,8 @@
     <!-- Изисквания за НВО. Статичен текст: провери го всяка есен по новия модел на МОН (датата се сверява с calendar в tests/nvo.test.js). -->
     <section id="nvo" class="panel" aria-labelledby="nvo-heading">
         <h2 id="nvo-heading">НВО: какво се изисква</h2>
-        <p class="muted">Какво включват двата изпита след 7. клас през 2027 г., как протичат и как се оценяват. За упражнение: <a href="#exams">тестовете от предишни години</a>.</p>
-        <p class="nvo-jump"><a class="button button-secondary" href="#nvo-bel">Български език</a> <a class="button button-secondary" href="#nvo-math">Математика</a></p>
+        <p class="muted">Какво включват двата изпита след 7. клас през 2027 г., как протичат и как се оценяват. Във всяка част има и тестове от предишни години за упражнение.</p>
+        <p class="nvo-jump" id="exams"><!-- #exams: адресът на бившия раздел „НВО от предишни години“ --><a class="button button-secondary" href="#nvo-bel">Български език</a> <a class="button button-secondary" href="#nvo-math">Математика</a></p>
 
         <h3 class="nvo-subject" id="nvo-bel">Български език и литература (БЕЛ)</h3>
         <dl class="nvo-facts">
@@ -341,6 +341,13 @@
         </details>
 
         <details class="nvo-part">
+            <summary>Тестове по БЕЛ от предишни години</summary>
+            <p>За упражнение. Отговорите са в края на всеки файл.</p>
+            <div id="exams-bel" class="table-wrap"></div>
+            <p class="hint" id="exams-bel-note"></p>
+        </details>
+
+        <details class="nvo-part">
             <summary>Резултати по БЕЛ и текстове от предишни години</summary>
             <h4>Среден резултат по БЕЛ (от 100 точки)</h4>
             <div class="table-wrap">
@@ -369,7 +376,7 @@
                     </tbody>
                 </table>
             </div>
-            <p class="hint">Текстовете от 2022, 2023 и 2024 г. са в <a href="#exams">тестовете от предишни години</a>.</p>
+            <p class="hint">Текстовете от 2022, 2023 и 2024 г. са в <a href="#exams-bel">тестовете от предишни години</a>.</p>
         </details>
 
         <p class="hint nvo-sources">Източници за БЕЛ:
@@ -482,6 +489,13 @@
         </details>
 
         <details class="nvo-part">
+            <summary>Тестове по математика от предишни години</summary>
+            <p>За упражнение. Отговорите са в края на всеки файл. Тестовете от 2022, 2023 и 2024 г. са в по-стар формат, с повече задачи с избираем отговор.</p>
+            <div id="exams-math" class="table-wrap"></div>
+            <p class="hint" id="exams-math-note"></p>
+        </details>
+
+        <details class="nvo-part">
             <summary>Резултати по математика от предишни години</summary>
             <h4>Среден резултат по математика (от 100 точки)</h4>
             <div class="table-wrap">
@@ -507,13 +521,6 @@
             <a href="https://www.mon.bg/nfs/2026/08/zapoved-org-prov-nvo-iv-vii-x-klas-2026-2027-31082026.pdf" target="_blank" rel="noopener noreferrer">заповед за датите (МОН)</a>;
             <a href="https://www.toest.bg/nvo-endgame/" target="_blank" rel="noopener noreferrer">средни резултати за страната („Тоест“)</a>.
         </p>
-    </section>
-
-    <section id="exams" class="panel" aria-labelledby="exams-heading">
-        <h2 id="exams-heading">НВО от предишни години</h2>
-        <p class="muted">Тестовете от НВО в 7. клас по български език и литература и по математика, за упражнение. Отговорите са в края на всеки файл. Файловете са в сайта на МОН.</p>
-        <div id="exams-list" class="table-wrap"></div>
-        <p class="hint" id="exams-note"></p>
     </section>
 
     <section id="chances" class="panel" aria-labelledby="chances-heading">
