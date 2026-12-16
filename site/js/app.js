@@ -9,6 +9,7 @@ import {
 import { DIPLOMA_SUBJECTS, assessAll, countLevels, classKey, compareWithHistory } from "./chances.js";
 import { EXAM_SUBJECTS, isMonUrl } from "./exams.js";
 import { phoneHref } from "./private.js";
+import { startFestive } from "./festive.js";
 import { MAP_VIEWS, project, inView, spread, placeLabel } from "./map.js";
 import { EVENT_GROUPS, formatEventDate, eventStatus, nextEvent, countdown, daysBetween, formatDaysLeft, groupByMonth, todayIso } from "./dates.js";
 
@@ -1427,6 +1428,7 @@ function setupTheme() {
 }
 
 setupTheme();
+startFestive();
 
 /* ---------- Старт ---------- */
 
