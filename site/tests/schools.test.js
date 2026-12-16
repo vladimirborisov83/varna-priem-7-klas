@@ -220,9 +220,9 @@ test("калкулаторът взема коефициентите от учи
     assert.equal(formulaDefaults(byId("sports")), null);
 });
 
-test("адресите на училищата са с източник; липсва само този на ЕГ „Йоан Екзарх“", () => {
+test("всички училища имат адрес с източник", () => {
     const missing = data.schools.filter(s => !s.address).map(s => s.id);
-    assert.deepEqual(missing, ["yoan"]);
+    assert.deepEqual(missing, []);
     for (const s of data.schools.filter(s => s.address)) {
         assert.match(s.address, /Варна$/, s.id);
         assert.match(s.addressSource, /^https?:\/\//, s.id);
