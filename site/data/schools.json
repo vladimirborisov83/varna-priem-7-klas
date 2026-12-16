@@ -465,24 +465,24 @@
     },
     {
       "id": "tourism",
-      "logoSource": "http://pgtvarna.com/",
+      "logoSource": "https://pgtvarna.com/",
       "name": "ПГ по туризъм „Проф. д-р Асен Златаров“",
       "aliases": [],
       "type": "vocational",
       "image": "turizam",
-      "imageCredit": {"author": "сайт на училището", "url": "http://pgtvarna.com/school_books/index.html"},
+      "imageCredit": {"author": "сайт на училището", "url": "https://pgtvarna.com/school_books/index.html"},
       "description": "Хотелиерство, ресторантьорство, готварство, хлебни и сладкарски изделия, организиране на пътувания и събития.",
       "code": "403534",
       "classes": [
-        {"name": "Хотелиерство, разширен английски", "code": "30079", "officialName": "Хотелиерство - РИЧЕ_АЕ", "places": 26, "minScore": 279, "maxScore": 356, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "http://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
-        {"name": "Готварство, разширен руски", "code": "29821", "officialName": "Готварство - РИЧЕ_РЕ", "places": 26, "minScore": 275.5, "maxScore": 391, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "http://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
-        {"name": "Ресторантьорство и кетъринг, разширен английски", "code": "29829", "officialName": "Ресторантьорство и кетъринг - РИЧЕ_АЕ", "places": 26, "minScore": 271, "maxScore": 399, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "http://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
-        {"name": "Производство на хляб, хлебни и сладкарски изделия, разширен английски", "code": "29815", "officialName": "Производство на хляб хлебни и сладкарски изделия - РИЧЕ_АЕ", "places": 26, "minScore": 259.5, "maxScore": 403.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "http://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
-        {"name": "Организиране на туристически пътувания, разширен английски", "code": "29838", "officialName": "Организиране на туристически пътувания - РИЧЕ_АЕ", "places": 26, "minScore": 240, "maxScore": 347, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "http://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
-        {"name": "Организиране на събития, разширен английски", "code": "29841", "officialName": "Организиране на събития - РИЧЕ_АЕ", "places": 26, "minScore": 232.5, "maxScore": 342.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "http://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
-        {"name": "Производство на хляб, хлебни и сладкарски изделия, разширен руски", "code": "29817", "officialName": "Производство на хляб хлебни и сладкарски изделия - РИЧЕ_РЕ", "places": 26, "minScore": 228, "maxScore": 362.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "http://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
-        {"name": "Хотелиерство, разширен немски", "code": "29833", "officialName": "Хотелиерство - РИЧЕ_НЕ", "places": 26, "minScore": 214, "maxScore": 370.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "http://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
-        {"name": "Ресторантьорство и кетъринг, разширен немски", "code": "29830", "officialName": "Ресторантьорство и кетъринг - РИЧЕ_НЕ", "places": 26, "minScore": 205, "maxScore": 325.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "http://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"}
+        {"name": "Хотелиерство, разширен английски", "code": "30079", "officialName": "Хотелиерство - РИЧЕ_АЕ", "places": 26, "minScore": 279, "maxScore": 356, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "https://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
+        {"name": "Готварство, разширен руски", "code": "29821", "officialName": "Готварство - РИЧЕ_РЕ", "places": 26, "minScore": 275.5, "maxScore": 391, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "https://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
+        {"name": "Ресторантьорство и кетъринг, разширен английски", "code": "29829", "officialName": "Ресторантьорство и кетъринг - РИЧЕ_АЕ", "places": 26, "minScore": 271, "maxScore": 399, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "https://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
+        {"name": "Производство на хляб, хлебни и сладкарски изделия, разширен английски", "code": "29815", "officialName": "Производство на хляб хлебни и сладкарски изделия - РИЧЕ_АЕ", "places": 26, "minScore": 259.5, "maxScore": 403.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "https://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
+        {"name": "Организиране на туристически пътувания, разширен английски", "code": "29838", "officialName": "Организиране на туристически пътувания - РИЧЕ_АЕ", "places": 26, "minScore": 240, "maxScore": 347, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "https://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
+        {"name": "Организиране на събития, разширен английски", "code": "29841", "officialName": "Организиране на събития - РИЧЕ_АЕ", "places": 26, "minScore": 232.5, "maxScore": 342.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "https://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
+        {"name": "Производство на хляб, хлебни и сладкарски изделия, разширен руски", "code": "29817", "officialName": "Производство на хляб хлебни и сладкарски изделия - РИЧЕ_РЕ", "places": 26, "minScore": 228, "maxScore": 362.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "https://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
+        {"name": "Хотелиерство, разширен немски", "code": "29833", "officialName": "Хотелиерство - РИЧЕ_НЕ", "places": 26, "minScore": 214, "maxScore": 370.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "https://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"},
+        {"name": "Ресторантьорство и кетъринг, разширен немски", "code": "29830", "officialName": "Ресторантьорство и кетъринг - РИЧЕ_НЕ", "places": 26, "minScore": 205, "maxScore": 325.5, "weights": {"bel": 2, "math": 2}, "certificateSubjects": ["Български език и литература", "Математика"], "source": "https://pgtvarna.com/images/articles/spec/2026_priem_spec.jpg"}
       ],
       "history": [
         {
@@ -538,9 +538,9 @@
           ]
         }
       ],
-      "website": "http://pgtvarna.com/",
+      "website": "https://pgtvarna.com/",
       "address": "ул. „Найден Геров“ № 1, Варна",
-      "addressSource": "http://pgtvarna.com/contact.html",
+      "addressSource": "https://pgtvarna.com/contact.html",
       "location": {"lat": 43.21037, "lon": 27.92931}
     },
     {
@@ -1067,7 +1067,7 @@
     },
     {
       "id": "yavorov",
-      "logoSource": "http://souyavorov-varna.com/",
+      "logoSource": "https://souyavorov-varna.com/",
       "name": "СУ „Пейо Крачолов Яворов“",
       "aliases": [],
       "type": "secondary",
@@ -1075,9 +1075,9 @@
       "description": "Софтуер, дигитален дизайн и профил „Софтуерни и хардуерни науки“ с разширен английски.",
       "code": "400039",
       "classes": [
-        {"name": "Разработка на софтуер, разширен английски", "code": "29908", "officialName": "Разработка на софтуер - РИЧЕ_АЕ", "places": 26, "minScore": 114.5, "maxScore": 250.5, "weights": {"bel": 3, "math": 1}, "certificateSubjects": ["Компютърно моделиране и информационни технологии", "Чужд език"], "source": "http://souyavorov-varna.com/priem/priemza8klas/"},
-        {"name": "Дизайн на дигитални и печатни медии, разширен английски", "code": "30074", "officialName": "Дизайн на дигитални и печатни медии - РИЧЕ_АЕ", "places": 26, "minScore": 111.5, "maxScore": 335.75, "weights": {"bel": 3, "math": 1}, "certificateSubjects": ["Компютърно моделиране и информационни технологии", "Изобразително изкуство"], "source": "http://souyavorov-varna.com/priem/priemza8klas/"},
-        {"name": "Профил „Софтуерни и хардуерни науки“ (информатика и информационни технологии), разширен английски", "code": "02035", "officialName": "Софтуерни и хардуерни науки - РИЧЕ_АЕ профил. предмети_ИНФ_ИТ", "places": 26, "minScore": 30, "maxScore": 344, "weights": {"bel": 3, "math": 1}, "certificateSubjects": ["Компютърно моделиране и информационни технологии", "Биология и здравно образование"], "source": "http://souyavorov-varna.com/priem/priemza8klas/"}
+        {"name": "Разработка на софтуер, разширен английски", "code": "29908", "officialName": "Разработка на софтуер - РИЧЕ_АЕ", "places": 26, "minScore": 114.5, "maxScore": 250.5, "weights": {"bel": 3, "math": 1}, "certificateSubjects": ["Компютърно моделиране и информационни технологии", "Чужд език"], "source": "https://souyavorov-varna.com/priem/priemza8klas/"},
+        {"name": "Дизайн на дигитални и печатни медии, разширен английски", "code": "30074", "officialName": "Дизайн на дигитални и печатни медии - РИЧЕ_АЕ", "places": 26, "minScore": 111.5, "maxScore": 335.75, "weights": {"bel": 3, "math": 1}, "certificateSubjects": ["Компютърно моделиране и информационни технологии", "Изобразително изкуство"], "source": "https://souyavorov-varna.com/priem/priemza8klas/"},
+        {"name": "Профил „Софтуерни и хардуерни науки“ (информатика и информационни технологии), разширен английски", "code": "02035", "officialName": "Софтуерни и хардуерни науки - РИЧЕ_АЕ профил. предмети_ИНФ_ИТ", "places": 26, "minScore": 30, "maxScore": 344, "weights": {"bel": 3, "math": 1}, "certificateSubjects": ["Компютърно моделиране и информационни технологии", "Биология и здравно образование"], "source": "https://souyavorov-varna.com/priem/priemza8klas/"}
       ],
       "history": [
         {
@@ -1109,9 +1109,9 @@
           ]
         }
       ],
-      "website": "http://souyavorov-varna.com/",
+      "website": "https://souyavorov-varna.com/",
       "address": "ж.к. „Владислав Варненчик“, Варна",
-      "addressSource": "http://souyavorov-varna.com/contact/",
+      "addressSource": "https://souyavorov-varna.com/contact/",
       "location": {"lat": 43.24318, "lon": 27.84556}
     },
     {
