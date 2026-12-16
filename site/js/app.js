@@ -9,6 +9,7 @@ import {
 import { DIPLOMA_SUBJECTS, assessAll, countLevels, classKey, compareWithHistory } from "./chances.js";
 import { EXAM_SUBJECTS, isMonUrl } from "./exams.js";
 import { phoneHref } from "./private.js";
+import { MAP_VIEWS, project, inView, spread, placeLabel } from "./map.js";
 import { EVENT_GROUPS, formatEventDate, eventStatus, nextEvent, countdown, daysBetween, formatDaysLeft, groupByMonth, todayIso } from "./dates.js";
 
 const DATA_URL = "data/schools.json";
@@ -102,6 +103,7 @@ const maxScoreInput = $("max-score");
 const sortSelect = $("sort");
 const resultsCount = $("results-count");
 let typeFilter = "all";
+let schoolView = "list";   // list | map
 
 /* Накратко за картата: места, брой класове и коефициентите на НВО. */
 function schoolFacts(school) {
@@ -190,11 +192,152 @@ function renderSchools() {
         }
         grid.replaceChildren(empty);
     }
+    renderMap(list);
     const noScores = limit == null ? 0 : filterSchools(data.schools, criteria).filter(s => !s.minScores).length;
     resultsCount.textContent = `Показани: ${list.length} от ${data.schools.length} училища.`
         + (limit == null ? "" : ` Поне една паралелка с минимален бал до ${limit} т. през ${data.meta.minScores.year} г.`)
         + (noScores ? " Училищата с изпит за способности нямат минимален бал и не са включени." : "");
 }
+
+/* ---------- Карта ---------- */
+
+const mapBox = $("map-box");
+const mapSelected = $("map-selected");
+let mapData = null;          // основата, зарежда се при първото отваряне
+let mapView = MAP_VIEWS[0];
+let mapSchools = [];
+let mapSchoolId = null;
+
+function svgEl(tag, attributes = {}, text) {
+    const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k, v] of Object.entries(attributes)) e.setAttribute(k, v);
+    if (text != null) e.textContent = text;
+    return e;
+}
+
+async function showView(view) {
+    schoolView = view;
+    for (const b of $("view-switch").children) b.setAttribute("aria-pressed", String(b.dataset.view === view));
+    grid.hidden = view === "map";
+    $("map").hidden = view !== "map";
+    sortSelect.closest(".field").hidden = view === "map";   // на картата няма подредба
+    if (view !== "map") return;
+    if (!mapData) {
+        try {
+            const response = await fetch("data/map.json", { cache: "no-cache" });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            mapData = await response.json();
+        } catch (err) {
+            console.error("Грешка при зареждане на картата:", err);
+            mapBox.replaceChildren(el("p", "notice notice-error", "Картата не можа да се зареди. Опитай пак или виж училищата в списъка."));
+            return;
+        }
+    }
+    renderMap();
+}
+
+/* Рисува основата и знаците за избраните от филтрите училища. Размерите са в пиксели при всяко приближаване. */
+function renderMap(list = mapSchools) {
+    mapSchools = list;
+    if (schoolView !== "map" || !mapData || !mapBox.clientWidth) return;
+    const { x, y, width, height } = mapView;
+    const scale = mapBox.clientWidth / width;            // px за единица от картата
+    const w = mapBox.clientWidth, h = height * scale;
+    const toPx = ([px, py]) => [(px - x) * scale, (py - y) * scale];
+    const small = w < 560;
+    const pinSize = small ? 25 : 30;
+
+    const svg = svgEl("svg", { viewBox: `${x} ${y} ${width} ${height}`, "aria-hidden": "true", class: "map-base" });
+    svg.append(
+        svgEl("path", { class: "map-park", d: mapData.parks }),
+        svgEl("path", { class: "map-water", d: mapData.water }),
+        svgEl("path", { class: "map-land", d: mapData.islands }),
+        svgEl("path", { class: "map-road", d: mapData.roads, "stroke-width": (small ? 1 : 1.5) / scale }),
+        svgEl("path", { class: "map-road map-road-main", d: mapData.mainRoads, "stroke-width": (small ? 2 : 3) / scale })
+    );
+
+    const shown = mapSchools.filter(s => s.location && inView(mapView, project(s.location.lat, s.location.lon)));
+    const places = shown.map(s => toPx(project(s.location.lat, s.location.lon)));
+    const pins = spread(places, pinSize + 1, w, h, pinSize / 2 + 2);
+    const font = small ? 11 : 14;
+    const taken = pins.map(([px, py]) => [px - pinSize / 2, py - pinSize / 2, px + pinSize / 2, py + pinSize / 2]);
+    for (const l of mapData.labels) {
+        const at = placeLabel(toPx([l.x, l.y]), l.text.length * font * 0.58, font, taken, w, h);
+        if (at) svg.append(svgEl("text", { class: `map-label map-label-${l.kind}`, x: x + at[0] / scale, y: y + at[1] / scale, "font-size": font / scale, "stroke-width": 3 / scale }, l.text));
+    }
+    const lines = svgEl("svg", { viewBox: `0 0 ${w} ${h}`, "aria-hidden": "true", class: "map-lines" });
+    const buttons = shown.map((s, i) => {
+        const [px, py] = pins[i], [tx, ty] = places[i];
+        if (Math.hypot(px - tx, py - ty) > pinSize / 2) {
+            lines.append(svgEl("line", { x1: px, y1: py, x2: tx, y2: ty }), svgEl("circle", { cx: tx, cy: ty, r: 2.5 }));
+        }
+        const pin = el("button", `map-pin type-${s.type}`);
+        pin.type = "button";
+        pin.title = s.name;
+        pin.setAttribute("aria-label", s.name);
+        pin.setAttribute("aria-pressed", String(s.id === mapSchoolId));
+        pin.dataset.school = s.id;
+        pin.style.width = pin.style.height = pinSize + "px";
+        pin.style.left = px + "px";
+        pin.style.top = py + "px";
+        pin.append(icon(s.type));
+        pin.addEventListener("click", () => selectOnMap(s.id));
+        return pin;
+    });
+    const focused = mapBox.contains(document.activeElement) ? document.activeElement.dataset.school : null;
+    mapBox.style.height = h + "px";
+    mapBox.replaceChildren(svg, lines, ...buttons);
+    if (focused) buttons.find(b => b.dataset.school === focused)?.focus();
+
+    for (const b of $("map-views").children) b.setAttribute("aria-pressed", String(b.dataset.view === mapView.id));
+    if (!shown.some(s => s.id === mapSchoolId)) mapSchoolId = null;
+    renderMapSelected(shown.length);
+}
+
+function selectOnMap(id) {
+    mapSchoolId = id;
+    for (const pin of mapBox.querySelectorAll(".map-pin")) pin.setAttribute("aria-pressed", String(pin.dataset.school === id));
+    renderMapSelected();
+}
+
+function renderMapSelected(count = 1) {
+    const school = schoolsById?.get(mapSchoolId);
+    if (!school) {
+        mapSelected.replaceChildren(el("p", "muted", count ? "Избери знак, за да видиш кое е училището." : "В тази част от града няма училища, които отговарят на филтрите."));
+        return;
+    }
+    const tags = el("div", "school-meta");
+    tags.append(typeTag(school));
+    const badge = scoreBadge(school);
+    if (badge) tags.append(el("span", "badge", badge));
+    else if (school.aptitudeExam) tags.append(el("span", "badge", "изпит за способности"));
+    const more = el("button", "button button-primary", "Повече информация");
+    more.type = "button";
+    more.setAttribute("aria-label", "Повече информация за " + school.name);
+    more.addEventListener("click", () => openSchool(school.id));
+    const text = el("div", "map-selected-text");
+    text.append(el("h3", null, school.name), tags, el("p", "school-address", school.address));
+    if (school.location.approximate) text.append(el("p", "hint", "Мястото на картата е приблизително."));
+    mapSelected.replaceChildren(text, more);
+}
+
+$("map-views").append(...MAP_VIEWS.map(v => {
+    const chip = el("button", "chip", v.label);
+    chip.type = "button";
+    chip.dataset.view = v.id;
+    chip.addEventListener("click", () => { mapView = v; renderMap(); });
+    return chip;
+}));
+$("view-switch").addEventListener("click", e => {
+    const button = e.target.closest("button");
+    if (button) showView(button.dataset.view);
+});
+let mapWidth = 0;
+new ResizeObserver(() => {
+    if (mapBox.clientWidth === mapWidth) return;
+    mapWidth = mapBox.clientWidth;
+    renderMap();
+}).observe(mapBox);
 
 /* ---------- Прозорец с детайли ---------- */
 
@@ -1319,6 +1462,7 @@ async function init() {
     renderSchools();
     syncDialogWithHash();
     window.addEventListener("hashchange", syncDialogWithHash);
+    if (location.hash === "#map") await showView("map");   // връзка направо към картата
     // Браузърът е скочил към #раздела, преди картите да се заредят и да го избутат надолу – отиваме пак.
     if (location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
     trackSection();

@@ -128,7 +128,22 @@
             <button type="button" class="button button-secondary" id="clear-filters">Изчисти филтрите</button>
         </div>
 
+        <div class="chip-group view-switch" id="view-switch" role="group" aria-label="Покажи училищата като">
+            <button type="button" class="chip" data-view="list" aria-pressed="true">Списък</button>
+            <button type="button" class="chip" data-view="map" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-map-pin"/></svg>Карта</button>
+        </div>
+
         <div id="school-grid" class="school-grid"></div>
+
+        <div id="map" class="school-map" hidden>
+            <div class="chip-group" id="map-views" role="group" aria-label="Част от града"></div>
+            <div class="map-layout">
+                <div class="map-box" id="map-box"></div>
+                <div class="map-selected" id="map-selected" aria-live="polite"></div>
+            </div>
+            <p class="hint">Опростена схема, не е за ориентиране по улиците. Близките знаци са раздалечени, а линийка сочи точното място.
+                Карта: © участниците в <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> (ODbL).</p>
+        </div>
         <noscript><p class="notice notice-error">За търсенето и калкулатора е нужен JavaScript.</p></noscript>
     </section>
 
