@@ -4,7 +4,7 @@
 import { computeScore, EDGE_MARGIN, assessAgainstMinimum, assessAgainstRange } from "./calc.js";
 
 /* Предметите от свидетелството, които паралелките ползват. `aliases` – други имена
-   в данните за същия предмет (в 7. клас ИТ се изучава като КМИТ). */
+   в данните за същия предмет (в 7-ми клас ИТ се изучава като КМИТ). */
 export const DIPLOMA_SUBJECTS = [
     { id: "bel", name: "Български език и литература" },
     { id: "math", name: "Математика" },
