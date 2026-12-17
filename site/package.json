@@ -2,7 +2,7 @@
   "name": "varna-priem-7-klas",
   "private": true,
   "type": "module",
-  "description": "Неофициален справочник за прием след 7. клас във Варна – статичен сайт без компилиране.",
+  "description": "Неофициален справочник за прием след 7-ми клас във Варна – статичен сайт без компилиране.",
   "scripts": {
     "test": "node --test",
     "start": "node tools/calendar.mjs && npx --yes serve -l 8000 ."

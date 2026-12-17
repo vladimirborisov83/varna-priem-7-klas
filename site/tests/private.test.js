@@ -7,7 +7,7 @@ import { phoneHref, preparePrivateSchools } from "../js/private.js";
 const raw = JSON.parse(readFileSync(new URL("../data/schools.json", import.meta.url), "utf8"));
 const list = prepareData(raw).privateSchools;
 
-test("шестте частни училища с потвърден прием в 8. клас, по азбучен ред", () => {
+test("шестте частни училища с потвърден прием в 8-ми клас, по азбучен ред", () => {
     assert.equal(list.schools.length, 6);
     const names = list.schools.map(s => s.name);
     assert.deepEqual(names, [...names].sort((a, b) => a.localeCompare(b, "bg")));
