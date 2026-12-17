@@ -1156,9 +1156,8 @@ function fillSources() {
         `Данните са обновени на ${date.replace(/\.$/, "")}. Баловете са минималните след ${minScores.round}. етап на класиране през ${minScores.year} г. ${minScores.note}`;
     // Паралелките са от последния прием; за следващия план-приемът още може да се промени.
     const next = data.calendar && data.calendar.year > minScores.year ? `За приема през ${data.calendar.year} г.` : "За следващия прием";
-    for (const id of ["schools-year", "chances-year"]) {
-        $(id).textContent = `Паралелките, баловете и формулите са от приема през ${minScores.year} г. ${next} може да са други – провери новия план-прием на РУО – Варна.`;
-    }
+    $("schools-year").textContent = `Показаните паралелки, балове и формули са от кандидатстването през ${minScores.year} г. Тази година те може да са различни, затова провери актуалния план-прием на РУО – Варна.`;
+    $("chances-year").textContent = `Паралелките, баловете и формулите са от приема през ${minScores.year} г. ${next} може да са други – провери новия план-прием на РУО – Варна.`;
     $("source-list").replaceChildren(...sources.map(s => {
         const li = el("li");
         li.append(externalLink(s.url, s.title));
