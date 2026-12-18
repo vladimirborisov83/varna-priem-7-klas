@@ -14,7 +14,7 @@ export const PUBLIC = ["index.html", "css", "js", "data", "images", "img", "font
 export const PRODUCTION_URL = "https://varna.gimnazii.eu/";
 export const STAGING_DOMAIN = "staging.gimnazii.eu";
 /* Сървърът на бота (bot/). Празно – ботът не се добавя никъде. Истинският сайт винаги се сглобява без него. */
-export const BOT_URL = "";
+export const BOT_URL = "https://belma.gimnazii.workers.dev/ask";
 export const BOT_FILES = ["js/bot.js", "js/bot-ui.js", "css/bot.css"];
 const RELEASES = "https://github.com/vladimirborisov83/varna-priem-7-klas/releases/tag/";
 const VERSION_SLOT = `<span id="site-version">локално копие</span>`;
