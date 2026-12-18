@@ -46,6 +46,14 @@ test("търсене по съкращения", () => {
     assert.ok(ids(filterSchools(data.schools, { query: "мг" })).includes("mg"));
 });
 
+test("скритите имена (aliases) се търсят, но не се показват в текста на училището", () => {
+    assert.deepEqual(ids(filterSchools(data.schools, { query: "Сендов" })), ["computer"]);
+    assert.deepEqual(ids(filterSchools(data.schools, { query: "сендов компютърно" })), ["computer"]);
+    const computer = data.schools.find(s => s.id === "computer");
+    const visible = [computer.name, computer.description, computer.typeName, ...computer.specialties].join(" ");
+    assert.ok(!/сендов/i.test(visible), "псевдонимът не е част от видимите текстове");
+});
+
 test("търсене с няколко думи в произволен ред, без значение от кавички", () => {
     assert.deepEqual(ids(filterSchools(data.schools, { query: "пушкин езиково" })), ["pushkin"]);
     assert.deepEqual(ids(filterSchools(data.schools, { query: "„Яворов“" })), ["yavorov"]);
