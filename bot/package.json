@@ -1,0 +1,18 @@
+{
+  "name": "belma-bot",
+  "private": true,
+  "type": "module",
+  "description": "Cloudflare Worker на БЕЛМА – бота на сайта за прием след 7-ми клас във Варна.",
+  "scripts": {
+    "check": "wrangler deploy --dry-run --outdir dist",
+    "dev": "wrangler dev --port 8787 --var ALLOWED_ORIGINS:http://localhost:8000",
+    "deploy": "wrangler deploy",
+    "eval": "node eval/run.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.176.0"
+  }
+}
