@@ -1,4 +1,4 @@
-/* Прозорецът на БЕЛМА. Добавя се само от tools/build.mjs (засега само в тестовата версия). */
+/* Прозорецът на БЕЛМА. Добавя се от tools/build.mjs (index.html не го споменава). */
 
 import { MAX_QUESTION, conversation, errorText, parseAnswer, personalData } from "./bot.js";
 
