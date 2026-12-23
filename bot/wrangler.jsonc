@@ -1,0 +1,19 @@
+{
+  // БЕЛМА – сървърът на бота. Качване: „npm run deploy“ в bot/. Ключът е тайна: „npx wrangler secret put ANTHROPIC_API_KEY“.
+  "name": "belma",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
+  "vars": {
+    // Истинският и тестовият сайт (истинският – одобрен от собственика на 23.12.2026).
+    "ALLOWED_ORIGINS": "https://varna.gimnazii.eu,https://staging.gimnazii.eu",
+    "PER_MINUTE": "15",
+    "PER_HOUR": "80",
+    "PER_DAY": "300"
+  },
+  "durable_objects": { "bindings": [{ "name": "LIMITER", "class_name": "Limiter" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Limiter"] }]
+}

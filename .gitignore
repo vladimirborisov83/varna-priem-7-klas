@@ -4,3 +4,6 @@ site/calendar/
 .claude/settings.local.json
 Thumbs.db
 Desktop.ini
+bot/dist/
+.wrangler/
+.dev.vars*

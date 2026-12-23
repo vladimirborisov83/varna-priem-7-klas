@@ -65,6 +65,15 @@ Two branches, two sites. Both run the tests first and assemble files with `site/
 - Analytics: GoatCounter (`vborisov.goatcounter.com`, no cookies; it ignores localhost). Its script is an unmodified copy of `count.v5.js` in `js/vendor/goatcounter.js`, pinned by hash in a test; to update, take a newer version and hash from goatcounter.com/help/countjs-versions. `track(path, title)` in app.js sends anonymous events only: `school/<id>`, `calc/<school>[/<class>]`, `chances/show`, `wish/<key>`. Never send grades, НВО or scores; the footer promises that input stays in the browser.
 - All DOM text goes through `textContent` (the `el()` helper) – no `innerHTML`.
 
+## Bot БЕЛМА (`bot/`)
+
+A chat bot that answers free-text questions from the site's data. On both sites since 23.12.2026 (owner's approval). The worker accepts only the origins in `ALLOWED_ORIGINS` (both sites; pinned in `tests/bot.test.js`); to switch the bot off, set `BOT_URL` to "" in `build.mjs`. Still open before promoting it: Anthropic's requirements for apps used by minors.
+- `bot/src/worker.js` – Cloudflare Worker `belma` (free plan): origin check, limits (`PER_MINUTE`/`PER_HOUR` per visitor in memory, `PER_DAY` for everyone in a Durable Object), calls Claude. It must never log or store questions, answers or IP addresses. The key is the Worker secret `ANTHROPIC_API_KEY`, entered by the owner with `npx wrangler secret put`; never in code, chat or a committed file.
+- `bot/src/core.js` – rules (system prompt), knowledge text built from `schools.json` + `index.html`, and tools that compute scores with the site's own `chances.js`/`calc.js` (the model never does the arithmetic). No SDK or Cloudflare imports, so `site/tests/bot.test.js` covers it without packages.
+- `site/js/bot.js` (pure, shared by page and worker), `site/js/bot-ui.js`, `site/css/bot.css` – the chat window. `index.html` does not mention them; `addBot` in `build.mjs` adds them, the CSP origin and `<meta name="bot-url">` to both builds when `BOT_URL` is set (try it with `--bot-url`).
+- **The data is bundled into the worker**: after changing `schools.json`, `index.html` or the shared JS, run `npm run deploy` in `bot/` too, or the bot answers from old data.
+- In `bot/`: `npm install` once, `npm run check` (bundle without deploying), `npm run dev` (needs `.dev.vars`, ignored by git), `npm run eval -- <out.json> [ids]` (73 questions, about $0.07; key in `BELMA_API_KEY`). After a change of model, rules or data run the eval and **read the answers** – its regex checks are rough; it also lists numbers that are not in the data.
+
 ## Conventions
 
 - All user-visible text is Bulgarian; numbers use a decimal comma (`formatPoints`, Intl `bg-BG`). Score inputs are `type="text" inputmode="decimal"` and accept `,` or `.`.
