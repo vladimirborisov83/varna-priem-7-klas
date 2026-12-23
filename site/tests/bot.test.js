@@ -15,28 +15,36 @@ const html = readFileSync(root + "index.html", "utf8");
 const bot = createBot(raw, html);
 const botUrl = "https://belma.example.workers.dev/ask";
 
-test("истинският сайт се сглобява без бота, дори да има адрес", () => {
-    const page = transformHtml(html, { target: "production", version: "2026.12.18", botUrl });
-    assert.doesNotMatch(page, /bot-ui|bot\.css|bot-url|workers\.dev|БЕЛМА/);
+test("ботът е в двете версии само когато има адрес", () => {
     const tmp = mkdtempSync(join(tmpdir(), "varna-bot-"));
     try {
         build({ root, out: join(tmp, "p"), target: "production", version: "2026.12.18", botUrl });
         build({ root, out: join(tmp, "s"), target: "staging", version: "abc1234", botUrl });
-        build({ root, out: join(tmp, "n"), target: "staging", version: "abc1234", botUrl: "" });
+        build({ root, out: join(tmp, "n"), target: "production", version: "2026.12.18", botUrl: "" });
         for (const f of BOT_FILES) {
-            assert.ok(!existsSync(join(tmp, "p", f)), "production: " + f);
+            assert.ok(existsSync(join(tmp, "p", f)), "production: " + f);
             assert.ok(existsSync(join(tmp, "s", f)), "staging: " + f);
-            assert.ok(!existsSync(join(tmp, "n", f)), "staging без адрес: " + f);
+            assert.ok(!existsSync(join(tmp, "n", f)), "без адрес: " + f);
         }
+        assert.doesNotMatch(readFileSync(join(tmp, "n", "index.html"), "utf8"), /bot-ui|bot\.css|bot-url|workers\.dev/);
     } finally { rmSync(tmp, { recursive: true, force: true }); }
 });
 
-test("staging: Content-Security-Policy разрешава само сървъра на бота", () => {
-    const page = transformHtml(html, { target: "staging", version: "abc1234", botUrl });
-    const csp = /http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(page)[1];
-    assert.match(csp, /connect-src 'self' https:\/\/belma\.example\.workers\.dev /);
-    assert.doesNotMatch(csp, /\*|unsafe-/);
-    assert.ok(page.includes('src="js/bot-ui.js?v=abc1234"'));
+for (const target of ["production", "staging"]) {
+    test(`${target}: Content-Security-Policy разрешава само сървъра на бота`, () => {
+        const page = transformHtml(html, { target, version: "2026.12.18", botUrl });
+        const csp = /http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(page)[1];
+        assert.match(csp, /connect-src 'self' https:\/\/belma\.example\.workers\.dev /);
+        assert.doesNotMatch(csp, /\*|unsafe-/);
+        assert.ok(page.includes('src="js/bot-ui.js?v=2026.12.18"'));
+        assert.ok(page.includes('<meta name="bot-url" content="https://belma.example.workers.dev/ask">'));
+    });
+}
+
+test("сървърът приема истинския и тестовия сайт", () => {
+    const config = readFileSync(root + "../bot/wrangler.jsonc", "utf8");
+    const origins = /"ALLOWED_ORIGINS": "([^"]+)"/.exec(config)[1].split(",");
+    assert.deepEqual(origins.sort(), ["https://staging.gimnazii.eu", "https://varna.gimnazii.eu"]);
 });
 
 test("данните за бота: всички училища и дати, без празни места", () => {

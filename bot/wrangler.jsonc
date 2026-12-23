@@ -8,8 +8,8 @@
   "observability": { "enabled": false },
   "rules": [{ "type": "Text", "globs": ["**/*.html"], "fallthrough": true }],
   "vars": {
-    // Само тестовият сайт. Адресът на истинския се добавя едва след одобрение от собственика.
-    "ALLOWED_ORIGINS": "https://staging.gimnazii.eu",
+    // Истинският и тестовият сайт (истинският – одобрен от собственика на 23.12.2026).
+    "ALLOWED_ORIGINS": "https://varna.gimnazii.eu,https://staging.gimnazii.eu",
     "PER_MINUTE": "15",
     "PER_HOUR": "80",
     "PER_DAY": "300"

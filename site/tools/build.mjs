@@ -3,7 +3,8 @@
 //   node tools/build.mjs --out ../_site --target staging --version abc1234
 // И двете: „?v=версия“ към CSS и JS, за да не смесва браузърът нова страница със стари файлове от кеша (10 мин.).
 // production: вписва версията в долната част на страницата; добавя sitemap.xml и robots.txt за търсачките.
-// staging: освен това маха GoatCounter, добавя noindex, robots.txt, лента „Тестова версия“, бота БЕЛМА и CNAME.
+// И двете добавят бота БЕЛМА, ако има адрес (BOT_URL).
+// staging: освен това маха GoatCounter, добавя noindex, robots.txt, лента „Тестова версия“ и CNAME.
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,7 +14,7 @@ import { writeCalendar } from "./calendar.mjs";
 export const PUBLIC = ["index.html", "css", "js", "data", "images", "img", "fonts"];
 export const PRODUCTION_URL = "https://varna.gimnazii.eu/";
 export const STAGING_DOMAIN = "staging.gimnazii.eu";
-/* Сървърът на бота (bot/). Празно – ботът не се добавя никъде. Истинският сайт винаги се сглобява без него. */
+/* Сървърът на бота (bot/). Празно – ботът не се добавя никъде. */
 export const BOT_URL = "https://belma.gimnazii.workers.dev/ask";
 export const BOT_FILES = ["js/bot.js", "js/bot-ui.js", "css/bot.css"];
 const RELEASES = "https://github.com/vladimirborisov83/varna-priem-7-klas/releases/tag/";
@@ -50,11 +51,11 @@ export function transformHtml(html, { target, version, botUrl = BOT_URL }) {
         if (!html.includes(asset)) throw new Error("липсва в index.html: " + asset);
         html = html.replace(asset, `${asset.slice(0, -1)}?v=${version}"`);
     }
+    if (botUrl) html = addBot(html, botUrl, version);
     if (target === "production") {
         return html.replace(VERSION_SLOT, `<a id="site-version" href="${RELEASES}v${version}">${escape(version)}</a>`);
     }
     if (!GOATCOUNTER.test(html)) throw new Error("липсва скриптът на GoatCounter в index.html");
-    if (botUrl) html = addBot(html, botUrl, version);
     return html
         .replace(VERSION_SLOT, `<span id="site-version">тестова (${escape(version)})</span>`)
         .replace(GOATCOUNTER, "")
@@ -79,7 +80,7 @@ export function build({ root, out, target, version, botUrl = BOT_URL }) {
     for (const p of PUBLIC) cpSync(join(root, p), join(out, p), { recursive: true });
     const html = readFileSync(join(root, "index.html"), "utf8");
     writeFileSync(join(out, "index.html"), transformHtml(html, { target, version, botUrl }));
-    if (target === "production" || !botUrl) for (const f of BOT_FILES) rmSync(join(out, f));
+    if (!botUrl) for (const f of BOT_FILES) rmSync(join(out, f));
     for (const name of readdirSync(join(out, "js")).filter(n => n.endsWith(".js"))) {
         const file = join(out, "js", name);
         writeFileSync(file, versionImports(readFileSync(file, "utf8"), version));
